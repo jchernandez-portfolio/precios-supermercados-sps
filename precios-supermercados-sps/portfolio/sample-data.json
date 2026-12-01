@@ -1,7 +1,7 @@
 {
   "comparison_policy": "fail_closed_strong_identity_and_commercial_consistency",
   "currency": "HNL",
-  "published_at_utc": "2026-11-29T00:10:36Z",
+  "published_at_utc": "2026-12-01T05:01:18Z",
   "row_count": 10,
   "rows": [
     {
@@ -203,6 +203,72 @@
       "savings_vs_highest_pct": "16.18"
     },
     {
+      "best_price": "160.76",
+      "best_supermarket_id": "la_colonia",
+      "canonical_gtin": "07421001641338",
+      "canonical_product_id": "prod_gtin_07421001641338",
+      "highest_price": "190.00",
+      "offers": [
+        {
+          "current_price": "160.76",
+          "is_best_price": true,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Limpiox",
+          "source_category": "Limpieza",
+          "source_name": "Desinfectante Limpiox Lavanda 5 Lt",
+          "source_presentation": "5 Lt",
+          "source_record_id": "la_colonia:4848",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "190.00",
+          "is_best_price": false,
+          "location_id": "walmart_sps",
+          "source_brand": "LIMPIOX",
+          "source_category": "Limpieza",
+          "source_name": "Desinfectante Limpiox Lavanda - 5000 ml",
+          "source_presentation": null,
+          "source_record_id": "walmart:31901",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "29.24",
+      "savings_vs_highest_pct": "15.39"
+    },
+    {
+      "best_price": "231.30",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "07500435155922",
+      "canonical_product_id": "prod_gtin_07500435155922",
+      "highest_price": "254.50",
+      "offers": [
+        {
+          "current_price": "254.50",
+          "is_best_price": false,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Pantene",
+          "source_category": "Cuidado personal",
+          "source_name": "Acondicionador Pantene Pro-V Bambu Nutre Y Crece 400 Ml",
+          "source_presentation": "400 Ml",
+          "source_record_id": "la_colonia:1962",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "231.30",
+          "is_best_price": true,
+          "location_id": "walmart_sps",
+          "source_brand": "PANTENE",
+          "source_category": "Cuidado personal",
+          "source_name": "Acondicionador Pantene Pro-V Bambú Nutre & Crece - 400 ml",
+          "source_presentation": null,
+          "source_record_id": "walmart:19221",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "23.20",
+      "savings_vs_highest_pct": "9.12"
+    },
+    {
       "best_price": "420.95",
       "best_supermarket_id": "la_colonia",
       "canonical_gtin": "04022025811030",
@@ -236,103 +302,37 @@
       "savings_vs_highest_pct": "5.15"
     },
     {
-      "best_price": "48.10",
-      "best_supermarket_id": "walmart",
-      "canonical_gtin": "00099176120834",
-      "canonical_product_id": "prod_gtin_00099176120834",
-      "highest_price": "67.95",
+      "best_price": "284.35",
+      "best_supermarket_id": "la_colonia",
+      "canonical_gtin": "07610113025239",
+      "canonical_product_id": "prod_gtin_07610113025239",
+      "highest_price": "306.50",
       "offers": [
         {
-          "current_price": "67.95",
-          "is_best_price": false,
+          "current_price": "284.35",
+          "is_best_price": true,
           "location_id": "la_colonia_sps",
-          "source_brand": "Ajax",
-          "source_category": "Limpieza",
-          "source_name": "Limpiador Multiusos Ajax Triclorín con Cloro en Polvo 600 g",
-          "source_presentation": "600 g",
-          "source_record_id": "la_colonia:8062",
+          "source_brand": "Bacardi",
+          "source_category": "Bebidas",
+          "source_name": "Ron Bacardí Spiced 700 Ml",
+          "source_presentation": "700 Ml",
+          "source_record_id": "la_colonia:6301",
           "supermarket_id": "la_colonia"
         },
         {
-          "current_price": "48.10",
-          "is_best_price": true,
-          "location_id": "walmart_sps",
-          "source_brand": "AJAX",
-          "source_category": "Limpieza",
-          "source_name": "Limpiador en Polvo Multiusos Ajax Triclorín con Cloro - 600 g",
-          "source_presentation": null,
-          "source_record_id": "walmart:22987",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "19.85",
-      "savings_vs_highest_pct": "29.21"
-    },
-    {
-      "best_price": "104.40",
-      "best_supermarket_id": "walmart",
-      "canonical_gtin": "00750894621217",
-      "canonical_product_id": "prod_gtin_00750894621217",
-      "highest_price": "121.90",
-      "offers": [
-        {
-          "current_price": "121.90",
+          "current_price": "306.50",
           "is_best_price": false,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Mazola",
-          "source_category": "Alimentos",
-          "source_name": "Aceite De Canola Mazola 946 Ml",
-          "source_presentation": "946 Ml",
-          "source_record_id": "la_colonia:4441",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "104.40",
-          "is_best_price": true,
           "location_id": "walmart_sps",
-          "source_brand": "MAZOLA",
-          "source_category": "Alimentos",
-          "source_name": "Aceite Mazola canola - 946 ml",
+          "source_brand": "BACARDI",
+          "source_category": "Bebidas",
+          "source_name": "Ron Bacardi Spiced 700 Ml",
           "source_presentation": null,
-          "source_record_id": "walmart:28321",
+          "source_record_id": "walmart:27279",
           "supermarket_id": "walmart"
         }
       ],
-      "savings_vs_highest": "17.50",
-      "savings_vs_highest_pct": "14.36"
-    },
-    {
-      "best_price": "146.50",
-      "best_supermarket_id": "walmart",
-      "canonical_gtin": "00795893303221",
-      "canonical_product_id": "prod_gtin_00795893303221",
-      "highest_price": "163.00",
-      "offers": [
-        {
-          "current_price": "163.00",
-          "is_best_price": false,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Leyde",
-          "source_category": "Alimentos",
-          "source_name": "Mantequilla Amarilla Leyde 454 Gr",
-          "source_presentation": "454 Gr",
-          "source_record_id": "la_colonia:863",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "146.50",
-          "is_best_price": true,
-          "location_id": "walmart_sps",
-          "source_brand": "LEYDE",
-          "source_category": "Alimentos",
-          "source_name": "Mantequilla Leyde Amarilla - 454 g",
-          "source_presentation": null,
-          "source_record_id": "walmart:26149",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "16.50",
-      "savings_vs_highest_pct": "10.12"
+      "savings_vs_highest": "22.15",
+      "savings_vs_highest_pct": "7.23"
     }
   ],
   "schema": "precios-sps-safe-portfolio-sample/v1",
@@ -347,8 +347,8 @@
     }
   ],
   "selection_rule": "highest_absolute_savings_within_safe_common_comparable_universe",
-  "source_as_of": "2026-11-29T00:05:38.730804Z",
+  "source_as_of": "2026-12-01T04:56:23.081095Z",
   "source_head_sha": "aba85ccc4ce9ae5cbe14ce9549f113ce7690d90e",
   "source_schema": "rpi-consumer-mart/v2",
-  "source_workflow_run_id": 46204691366
+  "source_workflow_run_id": 46579295724
 }
