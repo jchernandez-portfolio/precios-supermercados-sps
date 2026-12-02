@@ -1,6 +1,6 @@
 # Errores de datos en Súper Compras
 
-Actualizado automáticamente el 2026-12-01 a partir del catálogo publicado (San Pedro Sula: 2026-11-29T00:06:03.321622Z; Tegucigalpa: 2026-11-29T00:08:05.612788Z).
+Actualizado automáticamente el 2026-12-02 a partir del catálogo publicado (San Pedro Sula: 2026-12-01T11:45:27.262302Z; Tegucigalpa: 2026-12-01T11:48:01.732415Z).
 
 - [`errores_detectados.csv`](errores_detectados.csv): todo lo que la revisión automática encuentra hoy, una fila por producto y supermercado, con enlace al producto.
 - [`errores_confirmados.csv`](errores_confirmados.csv): errores revisados a mano, de dónde vienen (súper o Súper Compras) y su estado.
@@ -14,56 +14,57 @@ Actualizado automáticamente el 2026-12-01 a partir del catálogo publicado (San
 
 | Ciudad | Supermercado | Sucursal | Última captura (UTC) | Horas | Estado |
 |---|---|---|---|---:|---|
-| San Pedro Sula | La Colonia | la_colonia_sps | 2026-11-27 11:28 | 36 | Al día |
-| San Pedro Sula | Colonial | colonial_sps | 2026-11-27 11:25 | 36 | Al día |
-| San Pedro Sula | Walmart | walmart_sps | 2026-11-27 11:25 | 36 | Al día |
-| San Pedro Sula | PriceSmart | pricesmart_sps | 2026-11-27 11:17 | 36 | Al día |
-| San Pedro Sula | Los Andes | comisariato_los_andes_sps | 2026-11-27 11:18 | 36 | Al día |
-| Tegucigalpa | La Colonia | la_colonia_tgu | 2026-11-27 11:39 | 36 | Al día |
-| Tegucigalpa | Walmart | walmart_tgu_ffaa | 2026-11-27 11:32 | 36 | Al día |
-| Tegucigalpa | Walmart | walmart_tgu_el_sauce | 2026-11-27 11:39 | 36 | Al día |
-| Tegucigalpa | PriceSmart | pricesmart_tgu | 2026-11-27 11:18 | 36 | Al día |
-| Tegucigalpa | Paiz | paiz_tgu_multiplaza | 2026-11-27 11:22 | 36 | Al día |
-| Tegucigalpa | Paiz | paiz_tgu_proceres | 2026-11-27 11:27 | 36 | Al día |
+| San Pedro Sula | La Colonia | la_colonia_sps | 2026-12-01 11:27 | 0 | Al día |
+| San Pedro Sula | Colonial | colonial_sps | 2026-12-01 11:26 | 0 | Al día |
+| San Pedro Sula | Walmart | walmart_sps | 2026-12-01 08:39 | 3 | Al día |
+| San Pedro Sula | PriceSmart | pricesmart_sps | 2026-12-01 11:18 | 0 | Al día |
+| San Pedro Sula | Los Andes | comisariato_los_andes_sps | 2026-12-01 11:19 | 0 | Al día |
+| Tegucigalpa | La Colonia | la_colonia_tgu | 2026-12-01 11:39 | 0 | Al día |
+| Tegucigalpa | Walmart | walmart_tgu_ffaa | 2026-12-01 08:46 | 3 | Al día |
+| Tegucigalpa | Walmart | walmart_tgu_el_sauce | 2026-12-01 08:53 | 2 | Al día |
+| Tegucigalpa | PriceSmart | pricesmart_tgu | 2026-12-01 11:19 | 0 | Al día |
+| Tegucigalpa | Paiz | paiz_tgu_multiplaza | 2026-12-01 08:36 | 3 | Al día |
+| Tegucigalpa | Paiz | paiz_tgu_proceres | 2026-12-01 08:39 | 3 | Al día |
 
 ## Fotos de producto
 
-52,122 de 56,399 productos con foto (92 %). Las fotos v2 se publican en dos tamaños; hd = detalle real para 800 px, sd = suficiente para tarjetas, low = foto chica.
+52,077 de 56,779 productos con foto (92 %). Las fotos v2 se publican en dos tamaños; hd = detalle real para 800 px, sd = suficiente para tarjetas, low = foto chica.
 
 | Ciudad | Supermercado | Productos | Con foto | Sin foto | % | hd | sd | low |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| San Pedro Sula | Total | 31288 | 28601 | 2687 | 91 % | 21563 | 6828 | 131 |
-| San Pedro Sula | Colonial | 7904 | 6788 | 1116 | 86 % |  |  |  |
-| San Pedro Sula | Los Andes | 6376 | 6125 | 251 | 96 % |  |  |  |
-| San Pedro Sula | La Colonia | 7201 | 7121 | 80 | 99 % |  |  |  |
-| San Pedro Sula | PriceSmart | 1834 | 1616 | 218 | 88 % |  |  |  |
-| San Pedro Sula | Walmart | 14648 | 13614 | 1034 | 93 % |  |  |  |
-| Tegucigalpa | Total | 25111 | 23521 | 1590 | 94 % | 20810 | 2645 | 4 |
-| Tegucigalpa | La Colonia | 7668 | 7558 | 110 | 99 % |  |  |  |
-| Tegucigalpa | Paiz | 9438 | 9209 | 229 | 98 % |  |  |  |
-| Tegucigalpa | PriceSmart | 1866 | 1649 | 217 | 88 % |  |  |  |
-| Tegucigalpa | Walmart | 16841 | 15632 | 1209 | 93 % |  |  |  |
+| San Pedro Sula | Total | 31681 | 28765 | 2916 | 91 % | 21673 | 6883 | 130 |
+| San Pedro Sula | Colonial | 8354 | 7130 | 1224 | 85 % |  |  |  |
+| San Pedro Sula | Los Andes | 6353 | 6122 | 231 | 96 % |  |  |  |
+| San Pedro Sula | La Colonia | 7230 | 7128 | 102 | 99 % |  |  |  |
+| San Pedro Sula | PriceSmart | 1839 | 1590 | 249 | 86 % |  |  |  |
+| San Pedro Sula | Walmart | 14680 | 13554 | 1126 | 92 % |  |  |  |
+| Tegucigalpa | Total | 25098 | 23312 | 1786 | 93 % | 20624 | 2622 | 4 |
+| Tegucigalpa | La Colonia | 7675 | 7538 | 137 | 98 % |  |  |  |
+| Tegucigalpa | Paiz | 9443 | 9135 | 308 | 97 % |  |  |  |
+| Tegucigalpa | PriceSmart | 1853 | 1602 | 251 | 86 % |  |  |  |
+| Tegucigalpa | Walmart | 16830 | 15529 | 1301 | 92 % |  |  |  |
 
 ## San Pedro Sula
 
 | Problema | Colonial | La Colonia | Los Andes | PriceSmart | Walmart | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| Peso o volumen imposible | 0 | 0 | 0 | 7 | 13 | 20 |
-| Precio por unidad: probable error | 7 | 8 | 6 | 7 | 23 | 51 |
-| Precio por unidad: revisar | 21 | 23 | 16 | 3 | 25 | 88 |
-| Sin presentación | 86 | 49 | 114 | 22 | 359 | 630 |
-| Corregido en la web | 7 | 5 | 1 | 3 | 6 | 22 |
+| Peso o volumen imposible | 0 | 0 | 0 | 8 | 13 | 21 |
+| Precio por unidad: probable error | 7 | 8 | 6 | 7 | 25 | 53 |
+| Precio por unidad: revisar | 26 | 24 | 17 | 3 | 30 | 100 |
+| Medida mal escrita por el súper | 0 | 0 | 0 | 0 | 1 | 1 |
+| Sin presentación | 90 | 47 | 113 | 22 | 369 | 641 |
+| Corregido en la web | 7 | 5 | 1 | 5 | 7 | 25 |
 
 ## Tegucigalpa
 
 | Problema | La Colonia | Paiz | PriceSmart | Walmart | Total |
 |---|---:|---:|---:|---:|---:|
-| Peso o volumen imposible | 0 | 1 | 7 | 13 | 21 |
-| Precio por unidad: probable error | 15 | 28 | 8 | 32 | 83 |
-| Precio por unidad: revisar | 22 | 17 | 2 | 22 | 63 |
+| Peso o volumen imposible | 0 | 1 | 8 | 13 | 22 |
+| Precio por unidad: probable error | 14 | 29 | 8 | 32 | 83 |
+| Precio por unidad: revisar | 28 | 24 | 2 | 28 | 82 |
 | Medida mal escrita por el súper | 0 | 0 | 0 | 1 | 1 |
-| Sin presentación | 29 | 39 | 24 | 356 | 448 |
-| Corregido en la web | 5 | 27 | 3 | 25 | 60 |
+| Sin presentación | 30 | 40 | 25 | 361 | 456 |
+| Corregido en la web | 5 | 29 | 3 | 30 | 67 |
 
 ## Qué significa cada problema
 
