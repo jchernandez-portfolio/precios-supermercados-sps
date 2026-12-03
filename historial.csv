@@ -573,3 +573,17 @@ fecha,ciudad,catalogo,problema,cantidad
 2026-12-02,Tegucigalpa,2026-12-01T11:48:01.732415Z,Distinto entre ciudades,0
 2026-12-02,Tegucigalpa,2026-12-01T11:48:01.732415Z,Sin presentación,456
 2026-12-02,Tegucigalpa,2026-12-01T11:48:01.732415Z,Corregido en la web,67
+2026-12-03,San Pedro Sula,2026-12-03T11:45:09.652355Z,Peso o volumen imposible,21
+2026-12-03,San Pedro Sula,2026-12-03T11:45:09.652355Z,Precio por unidad: probable error,53
+2026-12-03,San Pedro Sula,2026-12-03T11:45:09.652355Z,Precio por unidad: revisar,100
+2026-12-03,San Pedro Sula,2026-12-03T11:45:09.652355Z,Medida mal escrita por el súper,1
+2026-12-03,San Pedro Sula,2026-12-03T11:45:09.652355Z,Distinto entre ciudades,0
+2026-12-03,San Pedro Sula,2026-12-03T11:45:09.652355Z,Sin presentación,643
+2026-12-03,San Pedro Sula,2026-12-03T11:45:09.652355Z,Corregido en la web,25
+2026-12-03,Tegucigalpa,2026-12-03T11:47:08.712280Z,Peso o volumen imposible,22
+2026-12-03,Tegucigalpa,2026-12-03T11:47:08.712280Z,Precio por unidad: probable error,79
+2026-12-03,Tegucigalpa,2026-12-03T11:47:08.712280Z,Precio por unidad: revisar,72
+2026-12-03,Tegucigalpa,2026-12-03T11:47:08.712280Z,Medida mal escrita por el súper,1
+2026-12-03,Tegucigalpa,2026-12-03T11:47:08.712280Z,Distinto entre ciudades,0
+2026-12-03,Tegucigalpa,2026-12-03T11:47:08.712280Z,Sin presentación,456
+2026-12-03,Tegucigalpa,2026-12-03T11:47:08.712280Z,Corregido en la web,66
