@@ -1,42 +1,9 @@
 {
   "comparison_policy": "fail_closed_strong_identity_and_commercial_consistency",
   "currency": "HNL",
-  "published_at_utc": "2026-12-03T20:03:41Z",
+  "published_at_utc": "2026-12-04T11:53:31Z",
   "row_count": 10,
   "rows": [
-    {
-      "best_price": "346.52",
-      "best_supermarket_id": "la_colonia",
-      "canonical_gtin": "07501199413242",
-      "canonical_product_id": "prod_gtin_07501199413242",
-      "highest_price": "438.00",
-      "offers": [
-        {
-          "current_price": "346.52",
-          "is_best_price": true,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Mas Color",
-          "source_category": "Limpieza",
-          "source_name": "Detergente Líquido Mas Color Cuidado&Renovación 4.65 Lt",
-          "source_presentation": "4.65 Lt",
-          "source_record_id": "la_colonia:7329",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "438.00",
-          "is_best_price": false,
-          "location_id": "walmart_sps",
-          "source_brand": "MAS COLOR",
-          "source_category": "Limpieza",
-          "source_name": "Detergente líquido Más Color cuidado y renovación - 4.65 L",
-          "source_presentation": null,
-          "source_record_id": "walmart:23281",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "91.48",
-      "savings_vs_highest_pct": "20.89"
-    },
     {
       "best_price": "272.20",
       "best_supermarket_id": "la_colonia",
@@ -236,39 +203,6 @@
       "savings_vs_highest_pct": "16.18"
     },
     {
-      "best_price": "160.76",
-      "best_supermarket_id": "la_colonia",
-      "canonical_gtin": "07421001641338",
-      "canonical_product_id": "prod_gtin_07421001641338",
-      "highest_price": "190.00",
-      "offers": [
-        {
-          "current_price": "160.76",
-          "is_best_price": true,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Limpiox",
-          "source_category": "Limpieza",
-          "source_name": "Desinfectante Limpiox Lavanda 5 Lt",
-          "source_presentation": "5 Lt",
-          "source_record_id": "la_colonia:4848",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "190.00",
-          "is_best_price": false,
-          "location_id": "walmart_sps",
-          "source_brand": "LIMPIOX",
-          "source_category": "Limpieza",
-          "source_name": "Desinfectante Limpiox Lavanda - 5000 ml",
-          "source_presentation": null,
-          "source_record_id": "walmart:31901",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "29.24",
-      "savings_vs_highest_pct": "15.39"
-    },
-    {
       "best_price": "231.30",
       "best_supermarket_id": "walmart",
       "canonical_gtin": "07500435155922",
@@ -333,6 +267,72 @@
       ],
       "savings_vs_highest": "22.85",
       "savings_vs_highest_pct": "5.15"
+    },
+    {
+      "best_price": "416.95",
+      "best_supermarket_id": "la_colonia",
+      "canonical_gtin": "00086785000084",
+      "canonical_product_id": "prod_gtin_00086785000084",
+      "highest_price": "439.20",
+      "offers": [
+        {
+          "current_price": "416.95",
+          "is_best_price": true,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Cavit",
+          "source_category": "Bebidas",
+          "source_name": "Vino Blanco Cavit Pinot Grigio 750 Ml",
+          "source_presentation": "750 Ml",
+          "source_record_id": "la_colonia:8606",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "439.20",
+          "is_best_price": false,
+          "location_id": "walmart_sps",
+          "source_brand": "CAVIT",
+          "source_category": "Bebidas",
+          "source_name": "Vino Blanco Cavit Pinot Grigio - 750 ml",
+          "source_presentation": null,
+          "source_record_id": "walmart:22856",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "22.25",
+      "savings_vs_highest_pct": "5.07"
+    },
+    {
+      "best_price": "175.20",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "00099176231813",
+      "canonical_product_id": "prod_gtin_00099176231813",
+      "highest_price": "196.95",
+      "offers": [
+        {
+          "current_price": "196.95",
+          "is_best_price": false,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Suavitel",
+          "source_category": "Limpieza",
+          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera 1.9 L",
+          "source_presentation": "1.9 L",
+          "source_record_id": "la_colonia:3868",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "175.20",
+          "is_best_price": true,
+          "location_id": "walmart_sps",
+          "source_brand": "SUAVITEL",
+          "source_category": "Limpieza",
+          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera -1.9 L",
+          "source_presentation": null,
+          "source_record_id": "walmart:23045",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "21.75",
+      "savings_vs_highest_pct": "11.04"
     }
   ],
   "schema": "precios-sps-safe-portfolio-sample/v1",
@@ -347,8 +347,8 @@
     }
   ],
   "selection_rule": "highest_absolute_savings_within_safe_common_comparable_universe",
-  "source_as_of": "2026-12-03T19:58:16.229320Z",
+  "source_as_of": "2026-12-04T11:48:41.539171Z",
   "source_head_sha": "aba85ccc4ce9ae5cbe14ce9549f113ce7690d90e",
   "source_schema": "rpi-consumer-mart/v2",
-  "source_workflow_run_id": 47190729332
+  "source_workflow_run_id": 47328489099
 }
