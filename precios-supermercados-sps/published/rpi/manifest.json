@@ -1,25 +1,25 @@
 {
-  "as_of": "2026-12-06T22:09:01.381118Z",
+  "as_of": "2026-12-07T11:49:15.657029Z",
   "business_schema": "rpi-business-mart/v1",
   "comparison_status": "COMPARABLE",
   "consumer_schema": "rpi-consumer-mart/v2",
   "files_sha256": {
-    "business-mart.json": "3b98f6042dddf4e3352e5ebb9aa9fae85aeecc567f54748014f7f53774c65001",
+    "business-mart.json": "23d5ede0a0b650f6e07e2bf9184977f77408ef01a1256b80210d7b646b7c1a7a",
     "business/dim_brand.csv": "b6e6a0331e07fb33c69d7ecb1412fb807b6bd6c14d7be818929397f1a3f33ffa",
     "business/dim_category.csv": "0ceb5155345f2e789f2895ce1c156395a40352874d3d3f5d3fafa7a4ee9597f6",
     "business/dim_location.csv": "6f175ad42c74963066a926b216128df0ee070ba0d5f3d13240c0121929312c8b",
-    "business/dim_product.csv": "ac5d8b10f8b3265996e80a579361fb72f325d2d175d069c9328bb04f08207fca",
+    "business/dim_product.csv": "a201d172cd19dff479118254bc9f664ed69e4cc9a3f2ebefa2f4e1e5884cdca0",
     "business/dim_retailer.csv": "86dbe9a105aedeb14753388495fcecf66589219babbddd0394a2556f84553cbf",
-    "business/fact_basket_cost.csv": "eddaf4e109802e7021fa8b6a27e7b1e50daeaf0b9784611ca96b61a6fe3c775f",
-    "business/fact_current_comparison.csv": "14bcc35fd713698593f2202652a4131e6192f6d5107c466380b466151643c878",
-    "business/fact_metric_coverage.csv": "116dfeeb028cd50bd88a8b01fe527f741e9778b5c7f77c248a01bed53df4f563",
-    "business/fact_price_history.csv": "21d8537671dce349f681bd8f0f2165a36208e6923d3a4d48c6eda11ea1ac8a81",
-    "business/fact_promotion_analysis.csv": "c550d8419dd50fcc4df9db40347148740f1724909cea19ba570ba5cd66592291",
-    "consumer-mart.json": "c9d474a24a0fc81329182e9be337069ddac3bdb1996e6197b92e0249500473a5"
+    "business/fact_basket_cost.csv": "a2459418f5565d1732fb3be43783623389278ff27d27cafc19d93cf1451c4891",
+    "business/fact_current_comparison.csv": "ed50812d7c9fceaf64f8e6acf2c8ad86037639ca324cbb203611f82391d9bb03",
+    "business/fact_metric_coverage.csv": "ec0b5f2c2d0f418a1f5241f63573e4a28f69d81a67e1d08f534ac3f5c02fd55f",
+    "business/fact_price_history.csv": "9851205b271e8e115b6d8097eea455223a31a1817b3a709b1f1207d71866fff9",
+    "business/fact_promotion_analysis.csv": "c86ca045e05eb2bde709da363c4f9e17d214e7c70d6e12231b98e8e741f51561",
+    "consumer-mart.json": "a660f098433919a5cbd620fe09fc4609f5f4632be745027ef990c990774688a5"
   },
-  "generated_at_utc": "2026-12-06T22:09:15.322663Z",
-  "safe_offers": 198,
-  "safe_products": 99,
+  "generated_at_utc": "2026-12-07T11:49:24.033141Z",
+  "safe_offers": 196,
+  "safe_products": 98,
   "schema": "rpi-marts-manifest/v1",
   "scope": [
     {
