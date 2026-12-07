@@ -1,6 +1,6 @@
 # Errores de datos en Súper Compras
 
-Actualizado automáticamente el 2026-12-06 a partir del catálogo publicado (San Pedro Sula: 2026-12-06T11:46:35.554242Z; Tegucigalpa: 2026-12-06T11:48:34.774280Z).
+Actualizado automáticamente el 2026-12-07 a partir del catálogo publicado (San Pedro Sula: 2026-12-06T22:09:16.567814Z; Tegucigalpa: 2026-12-06T22:11:30.182892Z).
 
 - [`errores_detectados.csv`](errores_detectados.csv): todo lo que la revisión automática encuentra hoy, una fila por producto y supermercado, con enlace al producto.
 - [`errores_confirmados.csv`](errores_confirmados.csv): errores revisados a mano, de dónde vienen (súper o Súper Compras) y su estado.
@@ -14,21 +14,21 @@ Actualizado automáticamente el 2026-12-06 a partir del catálogo publicado (San
 
 | Ciudad | Supermercado | Sucursal | Última captura (UTC) | Horas | Estado |
 |---|---|---|---|---:|---|
-| San Pedro Sula | La Colonia | la_colonia_sps | 2026-12-06 11:27 | 0 | Al día |
-| San Pedro Sula | Colonial | colonial_sps | 2026-12-06 11:26 | 0 | Al día |
-| San Pedro Sula | Walmart | walmart_sps | 2026-12-06 11:24 | 0 | Al día |
-| San Pedro Sula | PriceSmart | pricesmart_sps | 2026-12-06 11:18 | 0 | Al día |
-| San Pedro Sula | Los Andes | comisariato_los_andes_sps | 2026-12-06 11:18 | 0 | Al día |
-| Tegucigalpa | La Colonia | la_colonia_tgu | 2026-12-06 11:39 | 0 | Al día |
-| Tegucigalpa | Walmart | walmart_tgu_ffaa | 2026-12-06 11:31 | 0 | Al día |
-| Tegucigalpa | Walmart | walmart_tgu_el_sauce | 2026-12-06 11:38 | 0 | Al día |
-| Tegucigalpa | PriceSmart | pricesmart_tgu | 2026-12-06 11:18 | 0 | Al día |
-| Tegucigalpa | Paiz | paiz_tgu_multiplaza | 2026-12-05 11:22 | 24 | Al día |
-| Tegucigalpa | Paiz | paiz_tgu_proceres | 2026-12-05 11:26 | 24 | Al día |
+| San Pedro Sula | La Colonia | la_colonia_sps | 2026-12-06 11:27 | 10 | Al día |
+| San Pedro Sula | Colonial | colonial_sps | 2026-12-06 11:26 | 10 | Al día |
+| San Pedro Sula | Walmart | walmart_sps | 2026-12-06 11:24 | 10 | Al día |
+| San Pedro Sula | PriceSmart | pricesmart_sps | 2026-12-06 11:18 | 10 | Al día |
+| San Pedro Sula | Los Andes | comisariato_los_andes_sps | 2026-12-06 11:18 | 10 | Al día |
+| Tegucigalpa | La Colonia | la_colonia_tgu | 2026-12-06 11:39 | 10 | Al día |
+| Tegucigalpa | Walmart | walmart_tgu_ffaa | 2026-12-06 11:31 | 10 | Al día |
+| Tegucigalpa | Walmart | walmart_tgu_el_sauce | 2026-12-06 11:38 | 10 | Al día |
+| Tegucigalpa | PriceSmart | pricesmart_tgu | 2026-12-06 11:18 | 10 | Al día |
+| Tegucigalpa | Paiz | paiz_tgu_multiplaza | 2026-12-06 21:57 | 0 | Al día |
+| Tegucigalpa | Paiz | paiz_tgu_proceres | 2026-12-06 22:01 | 0 | Al día |
 
 ## Fotos de producto
 
-51,164 de 56,336 productos con foto (91 %). Las fotos v2 se publican en dos tamaños; hd = detalle real para 800 px, sd = suficiente para tarjetas, low = foto chica.
+51,157 de 56,327 productos con foto (91 %). Las fotos v2 se publican en dos tamaños; hd = detalle real para 800 px, sd = suficiente para tarjetas, low = foto chica.
 
 | Ciudad | Supermercado | Productos | Con foto | Sin foto | % | hd | sd | low |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -38,11 +38,11 @@ Actualizado automáticamente el 2026-12-06 a partir del catálogo publicado (San
 | San Pedro Sula | La Colonia | 7374 | 7197 | 177 | 98 % |  |  |  |
 | San Pedro Sula | PriceSmart | 1893 | 1588 | 305 | 84 % |  |  |  |
 | San Pedro Sula | Walmart | 14552 | 13318 | 1234 | 92 % |  |  |  |
-| Tegucigalpa | Total | 24930 | 22868 | 2062 | 92 % | 20229 | 2574 | 4 |
+| Tegucigalpa | Total | 24921 | 22861 | 2060 | 92 % | 20222 | 2574 | 4 |
 | Tegucigalpa | La Colonia | 7845 | 7627 | 218 | 97 % |  |  |  |
-| Tegucigalpa | Paiz | 9468 | 9091 | 377 | 96 % |  |  |  |
+| Tegucigalpa | Paiz | 9447 | 9074 | 373 | 96 % |  |  |  |
 | Tegucigalpa | PriceSmart | 1873 | 1581 | 292 | 84 % |  |  |  |
-| Tegucigalpa | Walmart | 16526 | 15097 | 1429 | 91 % |  |  |  |
+| Tegucigalpa | Walmart | 16526 | 15096 | 1430 | 91 % |  |  |  |
 
 ## San Pedro Sula
 
@@ -64,7 +64,7 @@ Actualizado automáticamente el 2026-12-06 a partir del catálogo publicado (San
 | Precio por unidad: revisar | 30 | 24 | 2 | 27 | 83 |
 | Medida mal escrita por el súper | 0 | 0 | 0 | 1 | 1 |
 | Sin presentación | 29 | 40 | 25 | 358 | 452 |
-| Corregido en la web | 5 | 30 | 3 | 30 | 68 |
+| Corregido en la web | 5 | 29 | 3 | 30 | 67 |
 
 ## Qué significa cada problema
 
