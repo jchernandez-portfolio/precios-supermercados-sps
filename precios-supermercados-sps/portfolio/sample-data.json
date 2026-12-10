@@ -1,7 +1,7 @@
 {
   "comparison_policy": "fail_closed_strong_identity_and_commercial_consistency",
   "currency": "HNL",
-  "published_at_utc": "2026-12-09T11:54:41Z",
+  "published_at_utc": "2026-12-10T11:50:56Z",
   "row_count": 10,
   "rows": [
     {
@@ -170,6 +170,72 @@
       "savings_vs_highest_pct": "10.26"
     },
     {
+      "best_price": "447.00",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "00750894621200",
+      "canonical_product_id": "prod_gtin_00750894621200",
+      "highest_price": "489.50",
+      "offers": [
+        {
+          "current_price": "489.50",
+          "is_best_price": false,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Mazola",
+          "source_category": "Alimentos",
+          "source_name": "Aceite De Canola Mazola 3.780 Lt",
+          "source_presentation": "3.780 Lt",
+          "source_record_id": "la_colonia:4440",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "447.00",
+          "is_best_price": true,
+          "location_id": "walmart_sps",
+          "source_brand": "MAZOLA",
+          "source_category": "Alimentos",
+          "source_name": "Aceite de Canola Mazola - 3780 ml",
+          "source_presentation": null,
+          "source_record_id": "walmart:24969",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "42.50",
+      "savings_vs_highest_pct": "8.68"
+    },
+    {
+      "best_price": "528.10",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "08007150902781",
+      "canonical_product_id": "prod_gtin_08007150902781",
+      "highest_price": "566.95",
+      "offers": [
+        {
+          "current_price": "566.95",
+          "is_best_price": false,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Olitalia",
+          "source_category": "Alimentos",
+          "source_name": "Aceite De Oliva Olitalia Extra Virgen 1000 Ml",
+          "source_presentation": "1000 Ml",
+          "source_record_id": "la_colonia:7037",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "528.10",
+          "is_best_price": true,
+          "location_id": "walmart_sps",
+          "source_brand": "OLITALIA",
+          "source_category": "Alimentos",
+          "source_name": "Aceite de Oliva Olitalia Extra Virgen - 1000 ml",
+          "source_presentation": null,
+          "source_record_id": "walmart:20269",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "38.85",
+      "savings_vs_highest_pct": "6.85"
+    },
+    {
       "best_price": "218.41",
       "best_supermarket_id": "la_colonia",
       "canonical_gtin": "07891024136119",
@@ -203,6 +269,39 @@
       "savings_vs_highest_pct": "14.11"
     },
     {
+      "best_price": "498.80",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "00657738000156",
+      "canonical_product_id": "prod_gtin_00657738000156",
+      "highest_price": "529.95",
+      "offers": [
+        {
+          "current_price": "529.95",
+          "is_best_price": false,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Olitalia",
+          "source_category": "Alimentos",
+          "source_name": "Aceite Olitalia Oliva Puro 1 Lt",
+          "source_presentation": "1 Lt",
+          "source_record_id": "la_colonia:7041",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "498.80",
+          "is_best_price": true,
+          "location_id": "walmart_sps",
+          "source_brand": "OLITALIA",
+          "source_category": "Alimentos",
+          "source_name": "Aceite de Oliva Olitalia Puro - 1000 ml",
+          "source_presentation": null,
+          "source_record_id": "walmart:24097",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "31.15",
+      "savings_vs_highest_pct": "5.88"
+    },
+    {
       "best_price": "420.95",
       "best_supermarket_id": "la_colonia",
       "canonical_gtin": "04022025811030",
@@ -234,105 +333,6 @@
       ],
       "savings_vs_highest": "22.85",
       "savings_vs_highest_pct": "5.15"
-    },
-    {
-      "best_price": "416.95",
-      "best_supermarket_id": "la_colonia",
-      "canonical_gtin": "00086785000084",
-      "canonical_product_id": "prod_gtin_00086785000084",
-      "highest_price": "439.20",
-      "offers": [
-        {
-          "current_price": "416.95",
-          "is_best_price": true,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Cavit",
-          "source_category": "Bebidas",
-          "source_name": "Vino Blanco Cavit Pinot Grigio 750 Ml",
-          "source_presentation": "750 Ml",
-          "source_record_id": "la_colonia:8606",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "439.20",
-          "is_best_price": false,
-          "location_id": "walmart_sps",
-          "source_brand": "CAVIT",
-          "source_category": "Bebidas",
-          "source_name": "Vino Blanco Cavit Pinot Grigio - 750 ml",
-          "source_presentation": null,
-          "source_record_id": "walmart:22856",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "22.25",
-      "savings_vs_highest_pct": "5.07"
-    },
-    {
-      "best_price": "284.35",
-      "best_supermarket_id": "la_colonia",
-      "canonical_gtin": "07610113025239",
-      "canonical_product_id": "prod_gtin_07610113025239",
-      "highest_price": "306.50",
-      "offers": [
-        {
-          "current_price": "284.35",
-          "is_best_price": true,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Bacardi",
-          "source_category": "Bebidas",
-          "source_name": "Ron Bacardí Spiced 700 Ml",
-          "source_presentation": "700 Ml",
-          "source_record_id": "la_colonia:6301",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "306.50",
-          "is_best_price": false,
-          "location_id": "walmart_sps",
-          "source_brand": "BACARDI",
-          "source_category": "Bebidas",
-          "source_name": "Ron Bacardi Spiced - 700 ml",
-          "source_presentation": null,
-          "source_record_id": "walmart:27279",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "22.15",
-      "savings_vs_highest_pct": "7.23"
-    },
-    {
-      "best_price": "48.10",
-      "best_supermarket_id": "walmart",
-      "canonical_gtin": "00099176120834",
-      "canonical_product_id": "prod_gtin_00099176120834",
-      "highest_price": "67.95",
-      "offers": [
-        {
-          "current_price": "67.95",
-          "is_best_price": false,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Ajax",
-          "source_category": "Limpieza",
-          "source_name": "Limpiador Multiusos Ajax Triclorín con Cloro en Polvo 600 g",
-          "source_presentation": "600 g",
-          "source_record_id": "la_colonia:8062",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "48.10",
-          "is_best_price": true,
-          "location_id": "walmart_sps",
-          "source_brand": "AJAX",
-          "source_category": "Limpieza",
-          "source_name": "Limpiador en Polvo Multiusos Ajax Triclorín con Cloro - 600 g",
-          "source_presentation": null,
-          "source_record_id": "walmart:22987",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "19.85",
-      "savings_vs_highest_pct": "29.21"
     }
   ],
   "schema": "precios-sps-safe-portfolio-sample/v1",
@@ -347,8 +347,8 @@
     }
   ],
   "selection_rule": "highest_absolute_savings_within_safe_common_comparable_universe",
-  "source_as_of": "2026-12-09T11:49:45.915681Z",
+  "source_as_of": "2026-12-10T11:47:20.194430Z",
   "source_head_sha": "aba85ccc4ce9ae5cbe14ce9549f113ce7690d90e",
   "source_schema": "rpi-consumer-mart/v2",
-  "source_workflow_run_id": 48295295304
+  "source_workflow_run_id": 48538853074
 }
