@@ -1,7 +1,7 @@
 {
   "comparison_policy": "fail_closed_strong_identity_and_commercial_consistency",
   "currency": "HNL",
-  "published_at_utc": "2026-12-10T11:50:56Z",
+  "published_at_utc": "2026-12-11T11:53:34Z",
   "row_count": 10,
   "rows": [
     {
@@ -104,6 +104,39 @@
       "savings_vs_highest_pct": "25.60"
     },
     {
+      "best_price": "435.00",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "00099176231837",
+      "canonical_product_id": "prod_gtin_00099176231837",
+      "highest_price": "487.95",
+      "offers": [
+        {
+          "current_price": "487.95",
+          "is_best_price": false,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Suavitel",
+          "source_category": "Limpieza",
+          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera 5 L",
+          "source_presentation": "5 L",
+          "source_record_id": "la_colonia:3869",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "435.00",
+          "is_best_price": true,
+          "location_id": "walmart_sps",
+          "source_brand": "SUAVITEL",
+          "source_category": "Limpieza",
+          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera - 5 L",
+          "source_presentation": null,
+          "source_record_id": "walmart:23047",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "52.95",
+      "savings_vs_highest_pct": "10.85"
+    },
+    {
       "best_price": "63.00",
       "best_supermarket_id": "walmart",
       "canonical_gtin": "08410352910391",
@@ -135,39 +168,6 @@
       ],
       "savings_vs_highest": "45.95",
       "savings_vs_highest_pct": "42.18"
-    },
-    {
-      "best_price": "390.36",
-      "best_supermarket_id": "la_colonia",
-      "canonical_gtin": "00099176231837",
-      "canonical_product_id": "prod_gtin_00099176231837",
-      "highest_price": "435.00",
-      "offers": [
-        {
-          "current_price": "390.36",
-          "is_best_price": true,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Suavitel",
-          "source_category": "Limpieza",
-          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera 5 L",
-          "source_presentation": "5 L",
-          "source_record_id": "la_colonia:3869",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "435.00",
-          "is_best_price": false,
-          "location_id": "walmart_sps",
-          "source_brand": "SUAVITEL",
-          "source_category": "Limpieza",
-          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera - 5 L",
-          "source_presentation": null,
-          "source_record_id": "walmart:23047",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "44.64",
-      "savings_vs_highest_pct": "10.26"
     },
     {
       "best_price": "447.00",
@@ -236,37 +236,37 @@
       "savings_vs_highest_pct": "6.85"
     },
     {
-      "best_price": "218.41",
-      "best_supermarket_id": "la_colonia",
-      "canonical_gtin": "07891024136119",
-      "canonical_product_id": "prod_gtin_07891024136119",
-      "highest_price": "254.30",
+      "best_price": "180.00",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "08410010826699",
+      "canonical_product_id": "prod_gtin_08410010826699",
+      "highest_price": "215.95",
       "offers": [
         {
-          "current_price": "218.41",
-          "is_best_price": true,
+          "current_price": "215.95",
+          "is_best_price": false,
           "location_id": "la_colonia_sps",
-          "source_brand": "Colgate",
-          "source_category": "Cuidado personal",
-          "source_name": "Enjuague Bucal Colgate Plax Ice 1 Lt",
-          "source_presentation": "1 Lt",
-          "source_record_id": "la_colonia:1703",
+          "source_brand": "Carbonell",
+          "source_category": "Alimentos",
+          "source_name": "Aceite De Oliva Carbonell Extra Virgen 250 Ml",
+          "source_presentation": "250 Ml",
+          "source_record_id": "la_colonia:7034",
           "supermarket_id": "la_colonia"
         },
         {
-          "current_price": "254.30",
-          "is_best_price": false,
+          "current_price": "180.00",
+          "is_best_price": true,
           "location_id": "walmart_sps",
-          "source_brand": "COLGATE",
-          "source_category": "Cuidado personal",
-          "source_name": "Enjuague Bucal Colgate Plax Ice - 1 L",
+          "source_brand": "CARBONELL",
+          "source_category": "Alimentos",
+          "source_name": "Aceite de Oliva Carbonell Extra Virgen - 250 ml",
           "source_presentation": null,
-          "source_record_id": "walmart:20195",
+          "source_record_id": "walmart:20277",
           "supermarket_id": "walmart"
         }
       ],
-      "savings_vs_highest": "35.89",
-      "savings_vs_highest_pct": "14.11"
+      "savings_vs_highest": "35.95",
+      "savings_vs_highest_pct": "16.65"
     },
     {
       "best_price": "498.80",
@@ -302,37 +302,37 @@
       "savings_vs_highest_pct": "5.88"
     },
     {
-      "best_price": "420.95",
-      "best_supermarket_id": "la_colonia",
-      "canonical_gtin": "04022025811030",
-      "canonical_product_id": "prod_gtin_04022025811030",
-      "highest_price": "443.80",
+      "best_price": "80.00",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "07411000204818",
+      "canonical_product_id": "prod_gtin_07411000204818",
+      "highest_price": "105.00",
       "offers": [
         {
-          "current_price": "420.95",
-          "is_best_price": true,
+          "current_price": "105.00",
+          "is_best_price": false,
           "location_id": "la_colonia_sps",
-          "source_brand": "Blue Nun",
-          "source_category": "Bebidas",
-          "source_name": "Vino Tinto Blue Nun Merlot 750 Ml",
-          "source_presentation": "750 Ml",
-          "source_record_id": "la_colonia:6857",
+          "source_brand": "McCormick",
+          "source_category": "Alimentos",
+          "source_name": "Mayonesa Mccormick 800 Gr",
+          "source_presentation": "800 Gr",
+          "source_record_id": "la_colonia:2299",
           "supermarket_id": "la_colonia"
         },
         {
-          "current_price": "443.80",
-          "is_best_price": false,
+          "current_price": "80.00",
+          "is_best_price": true,
           "location_id": "walmart_sps",
-          "source_brand": "BLUE NUN",
-          "source_category": "Bebidas",
-          "source_name": "Vino Blue Nun Tinto Merlot - 750 ml",
+          "source_brand": "MCCORMICK",
+          "source_category": "Alimentos",
+          "source_name": "Mayonesa McCormick  - 800 g",
           "source_presentation": null,
-          "source_record_id": "walmart:28213",
+          "source_record_id": "walmart:23499",
           "supermarket_id": "walmart"
         }
       ],
-      "savings_vs_highest": "22.85",
-      "savings_vs_highest_pct": "5.15"
+      "savings_vs_highest": "25.00",
+      "savings_vs_highest_pct": "23.81"
     }
   ],
   "schema": "precios-sps-safe-portfolio-sample/v1",
@@ -347,8 +347,8 @@
     }
   ],
   "selection_rule": "highest_absolute_savings_within_safe_common_comparable_universe",
-  "source_as_of": "2026-12-10T11:47:20.194430Z",
+  "source_as_of": "2026-12-11T11:48:12.050126Z",
   "source_head_sha": "aba85ccc4ce9ae5cbe14ce9549f113ce7690d90e",
   "source_schema": "rpi-consumer-mart/v2",
-  "source_workflow_run_id": 48538853074
+  "source_workflow_run_id": 48776395356
 }
