@@ -1,7 +1,7 @@
 {
   "comparison_policy": "fail_closed_strong_identity_and_commercial_consistency",
   "currency": "HNL",
-  "published_at_utc": "2026-12-15T11:56:32Z",
+  "published_at_utc": "2026-12-16T11:58:18Z",
   "row_count": 10,
   "rows": [
     {
@@ -302,37 +302,37 @@
       "savings_vs_highest_pct": "6.85"
     },
     {
-      "best_price": "80.00",
+      "best_price": "498.80",
       "best_supermarket_id": "walmart",
-      "canonical_gtin": "07411000204818",
-      "canonical_product_id": "prod_gtin_07411000204818",
-      "highest_price": "105.00",
+      "canonical_gtin": "00657738000156",
+      "canonical_product_id": "prod_gtin_00657738000156",
+      "highest_price": "529.95",
       "offers": [
         {
-          "current_price": "105.00",
+          "current_price": "529.95",
           "is_best_price": false,
           "location_id": "la_colonia_sps",
-          "source_brand": "McCormick",
+          "source_brand": "Olitalia",
           "source_category": "Alimentos",
-          "source_name": "Mayonesa Mccormick 800 Gr",
-          "source_presentation": "800 Gr",
-          "source_record_id": "la_colonia:2299",
+          "source_name": "Aceite Olitalia Oliva Puro 1 Lt",
+          "source_presentation": "1 Lt",
+          "source_record_id": "la_colonia:7041",
           "supermarket_id": "la_colonia"
         },
         {
-          "current_price": "80.00",
+          "current_price": "498.80",
           "is_best_price": true,
           "location_id": "walmart_sps",
-          "source_brand": "MCCORMICK",
+          "source_brand": "OLITALIA",
           "source_category": "Alimentos",
-          "source_name": "Mayonesa McCormick  - 800 g",
+          "source_name": "Aceite de Oliva Olitalia Puro - 1000 ml",
           "source_presentation": null,
-          "source_record_id": "walmart:23499",
+          "source_record_id": "walmart:24097",
           "supermarket_id": "walmart"
         }
       ],
-      "savings_vs_highest": "25.00",
-      "savings_vs_highest_pct": "23.81"
+      "savings_vs_highest": "31.15",
+      "savings_vs_highest_pct": "5.88"
     }
   ],
   "schema": "precios-sps-safe-portfolio-sample/v1",
@@ -347,8 +347,8 @@
     }
   ],
   "selection_rule": "highest_absolute_savings_within_safe_common_comparable_universe",
-  "source_as_of": "2026-12-15T11:50:29.501490Z",
+  "source_as_of": "2026-12-16T11:52:16.227045Z",
   "source_head_sha": "aba85ccc4ce9ae5cbe14ce9549f113ce7690d90e",
   "source_schema": "rpi-consumer-mart/v2",
-  "source_workflow_run_id": 49533269029
+  "source_workflow_run_id": 49790087289
 }
