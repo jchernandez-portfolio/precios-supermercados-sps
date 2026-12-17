@@ -1,7 +1,7 @@
 {
   "comparison_policy": "fail_closed_strong_identity_and_commercial_consistency",
   "currency": "HNL",
-  "published_at_utc": "2026-12-17T11:51:15Z",
+  "published_at_utc": "2026-12-17T19:38:19Z",
   "row_count": 10,
   "rows": [
     {
@@ -170,39 +170,6 @@
       "savings_vs_highest_pct": "10.85"
     },
     {
-      "best_price": "63.00",
-      "best_supermarket_id": "walmart",
-      "canonical_gtin": "08410352910391",
-      "canonical_product_id": "prod_gtin_08410352910391",
-      "highest_price": "108.95",
-      "offers": [
-        {
-          "current_price": "108.95",
-          "is_best_price": false,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Elmigo",
-          "source_category": "Alimentos",
-          "source_name": "Aceite De Canola Elmigo 1 Lt",
-          "source_presentation": "1 Lt",
-          "source_record_id": "la_colonia:3308",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "63.00",
-          "is_best_price": true,
-          "location_id": "walmart_sps",
-          "source_brand": "ELMIGO",
-          "source_category": "Alimentos",
-          "source_name": "Aceite Elmigo de Canola - 1 L",
-          "source_presentation": null,
-          "source_record_id": "walmart:25630",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "45.95",
-      "savings_vs_highest_pct": "42.18"
-    },
-    {
       "best_price": "447.00",
       "best_supermarket_id": "walmart",
       "canonical_gtin": "00750894621200",
@@ -302,6 +269,39 @@
       "savings_vs_highest_pct": "6.85"
     },
     {
+      "best_price": "281.90",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "07610113025239",
+      "canonical_product_id": "prod_gtin_07610113025239",
+      "highest_price": "315.95",
+      "offers": [
+        {
+          "current_price": "315.95",
+          "is_best_price": false,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Bacardi",
+          "source_category": "Bebidas",
+          "source_name": "Ron Bacardí Spiced 700 Ml",
+          "source_presentation": "700 Ml",
+          "source_record_id": "la_colonia:6301",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "281.90",
+          "is_best_price": true,
+          "location_id": "walmart_sps",
+          "source_brand": "BACARDI",
+          "source_category": "Bebidas",
+          "source_name": "Ron Bacardi Spiced - 700 ml",
+          "source_presentation": null,
+          "source_record_id": "walmart:27279",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "34.05",
+      "savings_vs_highest_pct": "10.78"
+    },
+    {
       "best_price": "498.80",
       "best_supermarket_id": "walmart",
       "canonical_gtin": "00657738000156",
@@ -347,8 +347,8 @@
     }
   ],
   "selection_rule": "highest_absolute_savings_within_safe_common_comparable_universe",
-  "source_as_of": "2026-12-17T11:45:27.621543Z",
+  "source_as_of": "2026-12-17T19:32:19.798404Z",
   "source_head_sha": "aba85ccc4ce9ae5cbe14ce9549f113ce7690d90e",
   "source_schema": "rpi-consumer-mart/v2",
-  "source_workflow_run_id": 50045193262
+  "source_workflow_run_id": 50139109600
 }
