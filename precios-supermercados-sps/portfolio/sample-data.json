@@ -1,75 +1,9 @@
 {
   "comparison_policy": "fail_closed_strong_identity_and_commercial_consistency",
   "currency": "HNL",
-  "published_at_utc": "2026-12-17T19:38:19Z",
+  "published_at_utc": "2026-12-18T12:10:52Z",
   "row_count": 10,
   "rows": [
-    {
-      "best_price": "346.52",
-      "best_supermarket_id": "la_colonia",
-      "canonical_gtin": "07501199413242",
-      "canonical_product_id": "prod_gtin_07501199413242",
-      "highest_price": "438.00",
-      "offers": [
-        {
-          "current_price": "346.52",
-          "is_best_price": true,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Mas Color",
-          "source_category": "Limpieza",
-          "source_name": "Detergente Líquido Mas Color Cuidado&Renovación 4.65 Lt",
-          "source_presentation": "4.65 Lt",
-          "source_record_id": "la_colonia:7329",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "438.00",
-          "is_best_price": false,
-          "location_id": "walmart_sps",
-          "source_brand": "MAS COLOR",
-          "source_category": "Limpieza",
-          "source_name": "Detergente líquido Más Color cuidado y renovación - 4.65 L",
-          "source_presentation": null,
-          "source_record_id": "walmart:23281",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "91.48",
-      "savings_vs_highest_pct": "20.89"
-    },
-    {
-      "best_price": "107.97",
-      "best_supermarket_id": "la_colonia",
-      "canonical_gtin": "08410010826699",
-      "canonical_product_id": "prod_gtin_08410010826699",
-      "highest_price": "180.00",
-      "offers": [
-        {
-          "current_price": "107.97",
-          "is_best_price": true,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Carbonell",
-          "source_category": "Alimentos",
-          "source_name": "Aceite De Oliva Carbonell Extra Virgen 250 Ml",
-          "source_presentation": "250 Ml",
-          "source_record_id": "la_colonia:7034",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "180.00",
-          "is_best_price": false,
-          "location_id": "walmart_sps",
-          "source_brand": "CARBONELL",
-          "source_category": "Alimentos",
-          "source_name": "Aceite de Oliva Carbonell Extra Virgen - 250 ml",
-          "source_presentation": null,
-          "source_record_id": "walmart:20277",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "72.03",
-      "savings_vs_highest_pct": "40.02"
-    },
     {
       "best_price": "272.20",
       "best_supermarket_id": "la_colonia",
@@ -135,39 +69,6 @@
       ],
       "savings_vs_highest": "61.95",
       "savings_vs_highest_pct": "25.60"
-    },
-    {
-      "best_price": "435.00",
-      "best_supermarket_id": "walmart",
-      "canonical_gtin": "00099176231837",
-      "canonical_product_id": "prod_gtin_00099176231837",
-      "highest_price": "487.95",
-      "offers": [
-        {
-          "current_price": "487.95",
-          "is_best_price": false,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Suavitel",
-          "source_category": "Limpieza",
-          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera 5 L",
-          "source_presentation": "5 L",
-          "source_record_id": "la_colonia:3869",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "435.00",
-          "is_best_price": true,
-          "location_id": "walmart_sps",
-          "source_brand": "SUAVITEL",
-          "source_category": "Limpieza",
-          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera - 5 L",
-          "source_presentation": null,
-          "source_record_id": "walmart:23047",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "52.95",
-      "savings_vs_highest_pct": "10.85"
     },
     {
       "best_price": "447.00",
@@ -269,6 +170,39 @@
       "savings_vs_highest_pct": "6.85"
     },
     {
+      "best_price": "180.00",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "08410010826699",
+      "canonical_product_id": "prod_gtin_08410010826699",
+      "highest_price": "215.95",
+      "offers": [
+        {
+          "current_price": "215.95",
+          "is_best_price": false,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Carbonell",
+          "source_category": "Alimentos",
+          "source_name": "Aceite De Oliva Carbonell Extra Virgen 250 Ml",
+          "source_presentation": "250 Ml",
+          "source_record_id": "la_colonia:7034",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "180.00",
+          "is_best_price": true,
+          "location_id": "walmart_sps",
+          "source_brand": "CARBONELL",
+          "source_category": "Alimentos",
+          "source_name": "Aceite de Oliva Carbonell Extra Virgen - 250 ml",
+          "source_presentation": null,
+          "source_record_id": "walmart:20277",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "35.95",
+      "savings_vs_highest_pct": "16.65"
+    },
+    {
       "best_price": "281.90",
       "best_supermarket_id": "walmart",
       "canonical_gtin": "07610113025239",
@@ -333,6 +267,72 @@
       ],
       "savings_vs_highest": "31.15",
       "savings_vs_highest_pct": "5.88"
+    },
+    {
+      "best_price": "80.00",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "07411000204818",
+      "canonical_product_id": "prod_gtin_07411000204818",
+      "highest_price": "105.00",
+      "offers": [
+        {
+          "current_price": "105.00",
+          "is_best_price": false,
+          "location_id": "la_colonia_sps",
+          "source_brand": "McCormick",
+          "source_category": "Alimentos",
+          "source_name": "Mayonesa Mccormick 800 Gr",
+          "source_presentation": "800 Gr",
+          "source_record_id": "la_colonia:2299",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "80.00",
+          "is_best_price": true,
+          "location_id": "walmart_sps",
+          "source_brand": "MCCORMICK",
+          "source_category": "Alimentos",
+          "source_name": "Mayonesa McCormick  - 800 g",
+          "source_presentation": null,
+          "source_record_id": "walmart:23499",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "25.00",
+      "savings_vs_highest_pct": "23.81"
+    },
+    {
+      "best_price": "416.95",
+      "best_supermarket_id": "la_colonia",
+      "canonical_gtin": "00086785000084",
+      "canonical_product_id": "prod_gtin_00086785000084",
+      "highest_price": "439.20",
+      "offers": [
+        {
+          "current_price": "416.95",
+          "is_best_price": true,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Cavit",
+          "source_category": "Bebidas",
+          "source_name": "Vino Blanco Cavit Pinot Grigio 750 Ml",
+          "source_presentation": "750 Ml",
+          "source_record_id": "la_colonia:8606",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "439.20",
+          "is_best_price": false,
+          "location_id": "walmart_sps",
+          "source_brand": "CAVIT",
+          "source_category": "Bebidas",
+          "source_name": "Vino Blanco Cavit Pinot Grigio - 750 ml",
+          "source_presentation": null,
+          "source_record_id": "walmart:22856",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "22.25",
+      "savings_vs_highest_pct": "5.07"
     }
   ],
   "schema": "precios-sps-safe-portfolio-sample/v1",
@@ -347,8 +347,8 @@
     }
   ],
   "selection_rule": "highest_absolute_savings_within_safe_common_comparable_universe",
-  "source_as_of": "2026-12-17T19:32:19.798404Z",
+  "source_as_of": "2026-12-18T12:04:05.857701Z",
   "source_head_sha": "aba85ccc4ce9ae5cbe14ce9549f113ce7690d90e",
   "source_schema": "rpi-consumer-mart/v2",
-  "source_workflow_run_id": 50139109600
+  "source_workflow_run_id": 50291344048
 }
