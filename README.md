@@ -1,6 +1,6 @@
 # Errores de datos en Súper Compras
 
-Actualizado automáticamente el 2026-12-20 a partir del catálogo publicado (San Pedro Sula: 2026-12-19T18:44:19.211000Z; Tegucigalpa: 2026-12-19T18:45:57.189217Z).
+Actualizado automáticamente el 2026-12-20 a partir del catálogo publicado (San Pedro Sula: 2026-12-20T11:47:48.739592Z; Tegucigalpa: 2026-12-20T11:50:04.257671Z).
 
 - [`errores_detectados.csv`](errores_detectados.csv): todo lo que la revisión automática encuentra hoy, una fila por producto y supermercado, con enlace al producto.
 - [`errores_confirmados.csv`](errores_confirmados.csv): errores revisados a mano, de dónde vienen (súper o Súper Compras) y su estado.
@@ -14,35 +14,35 @@ Actualizado automáticamente el 2026-12-20 a partir del catálogo publicado (San
 
 | Ciudad | Supermercado | Sucursal | Última captura (UTC) | Horas | Estado |
 |---|---|---|---|---:|---|
-| San Pedro Sula | La Colonia | la_colonia_sps | 2026-12-19 11:28 | 7 | Al día |
-| San Pedro Sula | Colonial | colonial_sps | 2026-12-19 11:26 | 7 | Al día |
-| San Pedro Sula | Walmart | walmart_sps | 2026-12-19 11:24 | 7 | Al día |
-| San Pedro Sula | PriceSmart | pricesmart_sps | 2026-12-19 11:18 | 7 | Al día |
-| San Pedro Sula | Los Andes | comisariato_los_andes_sps | 2026-12-19 11:19 | 7 | Al día |
-| Tegucigalpa | La Colonia | la_colonia_tgu | 2026-12-19 11:38 | 7 | Al día |
-| Tegucigalpa | Walmart | walmart_tgu_ffaa | 2026-12-19 11:30 | 7 | Al día |
-| Tegucigalpa | Walmart | walmart_tgu_el_sauce | 2026-12-19 11:37 | 7 | Al día |
-| Tegucigalpa | PriceSmart | pricesmart_tgu | 2026-12-19 11:19 | 7 | Al día |
-| Tegucigalpa | Paiz | paiz_tgu_multiplaza | 2026-12-19 18:30 | 0 | Al día |
-| Tegucigalpa | Paiz | paiz_tgu_proceres | 2026-12-19 18:35 | 0 | Al día |
+| San Pedro Sula | La Colonia | la_colonia_sps | 2026-12-20 11:27 | 0 | Al día |
+| San Pedro Sula | Colonial | colonial_sps | 2026-12-20 11:26 | 0 | Al día |
+| San Pedro Sula | Walmart | walmart_sps | 2026-12-20 11:25 | 0 | Al día |
+| San Pedro Sula | PriceSmart | pricesmart_sps | 2026-12-20 11:18 | 0 | Al día |
+| San Pedro Sula | Los Andes | comisariato_los_andes_sps | 2026-12-20 11:19 | 0 | Al día |
+| Tegucigalpa | La Colonia | la_colonia_tgu | 2026-12-20 11:36 | 0 | Al día |
+| Tegucigalpa | Walmart | walmart_tgu_ffaa | 2026-12-20 11:34 | 0 | Al día |
+| Tegucigalpa | Walmart | walmart_tgu_el_sauce | 2026-12-20 11:41 | 0 | Al día |
+| Tegucigalpa | PriceSmart | pricesmart_tgu | 2026-12-20 11:19 | 0 | Al día |
+| Tegucigalpa | Paiz | paiz_tgu_multiplaza | 2026-12-20 11:23 | 0 | Al día |
+| Tegucigalpa | Paiz | paiz_tgu_proceres | 2026-12-20 11:27 | 0 | Al día |
 
 ## Fotos de producto
 
-48,502 de 53,802 productos con foto (90 %). Las fotos v2 se publican en dos tamaños; hd = detalle real para 800 px, sd = suficiente para tarjetas, low = foto chica.
+48,388 de 53,709 productos con foto (90 %). Las fotos v2 se publican en dos tamaños; hd = detalle real para 800 px, sd = suficiente para tarjetas, low = foto chica.
 
 | Ciudad | Supermercado | Productos | Con foto | Sin foto | % | hd | sd | low |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| San Pedro Sula | Total | 30461 | 27236 | 3225 | 89 % | 20329 | 6700 | 129 |
-| San Pedro Sula | Colonial | 8199 | 6903 | 1296 | 84 % |  |  |  |
+| San Pedro Sula | Total | 30440 | 27191 | 3249 | 89 % | 20291 | 6693 | 129 |
+| San Pedro Sula | Colonial | 8206 | 6899 | 1307 | 84 % |  |  |  |
 | San Pedro Sula | Los Andes | 6359 | 6093 | 266 | 96 % |  |  |  |
-| San Pedro Sula | La Colonia | 7318 | 7074 | 244 | 97 % |  |  |  |
-| San Pedro Sula | PriceSmart | 1779 | 1446 | 333 | 81 % |  |  |  |
-| San Pedro Sula | Walmart | 13569 | 12447 | 1122 | 92 % |  |  |  |
-| Tegucigalpa | Total | 23341 | 21266 | 2075 | 91 % | 18776 | 2429 | 4 |
-| Tegucigalpa | La Colonia | 7785 | 7495 | 290 | 96 % |  |  |  |
-| Tegucigalpa | Paiz | 9335 | 8871 | 464 | 95 % |  |  |  |
-| Tegucigalpa | PriceSmart | 1818 | 1477 | 341 | 81 % |  |  |  |
-| Tegucigalpa | Walmart | 15020 | 13724 | 1296 | 91 % |  |  |  |
+| San Pedro Sula | La Colonia | 7343 | 7096 | 247 | 97 % |  |  |  |
+| San Pedro Sula | PriceSmart | 1805 | 1461 | 344 | 81 % |  |  |  |
+| San Pedro Sula | Walmart | 13484 | 12365 | 1119 | 92 % |  |  |  |
+| Tegucigalpa | Total | 23269 | 21197 | 2072 | 91 % | 18717 | 2421 | 4 |
+| Tegucigalpa | La Colonia | 7766 | 7476 | 290 | 96 % |  |  |  |
+| Tegucigalpa | Paiz | 9345 | 8869 | 476 | 95 % |  |  |  |
+| Tegucigalpa | PriceSmart | 1799 | 1461 | 338 | 81 % |  |  |  |
+| Tegucigalpa | Walmart | 14977 | 13688 | 1289 | 91 % |  |  |  |
 
 ## San Pedro Sula
 
@@ -52,19 +52,19 @@ Actualizado automáticamente el 2026-12-20 a partir del catálogo publicado (San
 | Precio por unidad: probable error | 6 | 8 | 7 | 7 | 19 | 47 |
 | Precio por unidad: revisar | 24 | 26 | 17 | 3 | 28 | 98 |
 | Medida mal escrita por el súper | 0 | 0 | 0 | 0 | 1 | 1 |
-| Sin presentación | 90 | 44 | 113 | 21 | 292 | 560 |
+| Sin presentación | 89 | 44 | 112 | 21 | 289 | 555 |
 | Corregido en la web | 7 | 5 | 1 | 2 | 5 | 20 |
 
 ## Tegucigalpa
 
 | Problema | La Colonia | Paiz | PriceSmart | Walmart | Total |
 |---|---:|---:|---:|---:|---:|
-| Peso o volumen imposible | 0 | 2 | 10 | 13 | 25 |
-| Precio por unidad: probable error | 16 | 32 | 8 | 27 | 83 |
-| Precio por unidad: revisar | 32 | 21 | 2 | 26 | 81 |
+| Peso o volumen imposible | 0 | 2 | 11 | 13 | 26 |
+| Precio por unidad: probable error | 17 | 32 | 7 | 27 | 83 |
+| Precio por unidad: revisar | 32 | 21 | 4 | 26 | 83 |
 | Medida mal escrita por el súper | 0 | 0 | 0 | 1 | 1 |
-| Sin presentación | 30 | 39 | 23 | 283 | 375 |
-| Corregido en la web | 5 | 26 | 3 | 27 | 61 |
+| Sin presentación | 30 | 39 | 23 | 280 | 372 |
+| Corregido en la web | 5 | 25 | 3 | 23 | 56 |
 
 ## Qué significa cada problema
 
