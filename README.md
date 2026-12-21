@@ -1,6 +1,6 @@
 # Errores de datos en Súper Compras
 
-Actualizado automáticamente el 2026-12-20 a partir del catálogo publicado (San Pedro Sula: 2026-12-20T11:47:48.739592Z; Tegucigalpa: 2026-12-20T11:50:04.257671Z).
+Actualizado automáticamente el 2026-12-21 a partir del catálogo publicado (San Pedro Sula: 2026-12-20T11:47:48.739592Z; Tegucigalpa: 2026-12-20T11:50:04.257671Z).
 
 - [`errores_detectados.csv`](errores_detectados.csv): todo lo que la revisión automática encuentra hoy, una fila por producto y supermercado, con enlace al producto.
 - [`errores_confirmados.csv`](errores_confirmados.csv): errores revisados a mano, de dónde vienen (súper o Súper Compras) y su estado.
