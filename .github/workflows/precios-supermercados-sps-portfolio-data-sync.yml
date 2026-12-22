@@ -396,3 +396,19 @@ jobs:
           fi
           git -C "$repository" commit -m "data: publish RPI consumer contracts from run $SOURCE_RUN_ID"
           git -C "$repository" push origin HEAD:portfolio-data
+
+  # La cadena diaria ya usa los 3 enlaces workflow_run que permite GitHub, así que la
+  # copia de Cloudflare se lanza directo. Si falla, la página oficial ya quedó al día.
+  cloudflare:
+    needs: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      actions: write
+    steps:
+      - name: Lanzar la copia de Cloudflare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/precios-supermercados-sps-pagina-cloudflare.yml/dispatches" -f ref=main
