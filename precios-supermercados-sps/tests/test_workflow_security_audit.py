@@ -133,6 +133,14 @@ DATA_QUALITY_CHECKOUTS = [
      "sparse-checkout": "precios-supermercados-sps/published/rpi/v3", "persist-credentials": "false"},
     {"ref": "calidad-datos", "path": "calidad", "fetch-depth": "1"},
 ]
+base.OFFICIAL_DATA_WORKFLOW = "precios-supermercados-sps-official-product-data.yml"
+base.EXPECTED_PERMISSIONS[base.OFFICIAL_DATA_WORKFLOW] = {"contents": "read"}
+base.EXPECTED_TRIGGERS[base.OFFICIAL_DATA_WORKFLOW] = {"workflow_dispatch"}
+OFFICIAL_DATA_CHECKOUTS = [
+    {"ref": "${{ github.sha }}", "path": "source", "persist-credentials": "false"},
+    {"ref": "portfolio-data", "path": "data", "fetch-depth": "1",
+     "sparse-checkout": "precios-supermercados-sps/published/rpi/v3", "persist-credentials": "false"},
+]
 
 
 def _checkout_identity_with_derived_workflows() -> None:
@@ -163,6 +171,10 @@ def _checkout_identity_with_derived_workflows() -> None:
             # Código de main sin credenciales; ramas de datos sólo como archivos; sólo
             # la rama `calidad-datos` conserva credenciales para su commit.
             assert [step["with"] for step in checkout_steps] == DATA_QUALITY_CHECKOUTS
+            continue
+        if path.name == base.OFFICIAL_DATA_WORKFLOW:
+            # Código de la misma revisión y catálogo público sólo como archivos, ambos sin credenciales.
+            assert [step["with"] for step in checkout_steps] == OFFICIAL_DATA_CHECKOUTS
             continue
         if path.name == base.SIZE_QUEUE_WORKFLOW:
             # Código de main sin credenciales; sólo la rama pública de la cola

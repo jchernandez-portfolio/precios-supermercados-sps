@@ -41,6 +41,10 @@ Para los códigos de la cola, `scripts/buscar_tamanos_web.py` busca el contenido
 | Re-auditoría | Lo que la IA resolvió con fotos también se consulta (`web_auditar`, 20 por corrida). Si la fuente verificada dice otro tamaño, vuelve a la cola como «Corrección de IA» (la decisión de la IA sigue hasta que una persona decida). |
 | Caché | `web-tamanos.json` en la rama `revision-tamanos`; lo no resuelto se reintenta a los 30 días. |
 
+### Datos oficiales por código de barras
+
+El workflow «Precios SPS - Datos oficiales por código de barras» (sólo a mano, sólo lectura) corre `scripts/datos_oficiales_gtin.py` en GitHub: toma los códigos del catálogo público y busca marca, producto y contenido en los volcados completos de USDA FoodData Central y Open Food Facts (con sus bases hermanas). El texto de las tiendas nunca llena un campo: sólo alarma. Deja un artifact con `datos_oficiales.csv`, `pendientes.csv` y `uniones_propuestas.csv` (tarjetas repetidas del mismo código: `unir` o `revisar`). Es una propuesta; no cambia Turso ni la página.
+
 ## Cobertura
 
 | Ciudad | Supermercados / sucursales |

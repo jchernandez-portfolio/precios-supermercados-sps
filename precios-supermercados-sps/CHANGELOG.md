@@ -5,6 +5,10 @@ número son cambios directos. El detalle de cada incidente vive en
 [`docs/PROJECT_STATE.md`](docs/PROJECT_STATE.md) y el de cada error de datos en
 [`docs/calidad/errores-confirmados.csv`](docs/calidad/errores-confirmados.csv).
 
+## 2026-12-22
+
+- Datos oficiales por código de barras: workflow manual de sólo lectura que busca marca, producto y contenido en USDA FoodData Central y Open Food Facts, sin usar el texto de las tiendas, y propone qué tarjetas repetidas unir. No escribe en Turso ni en la página.
+
 ## 2026-11-20
 
 - Walmart: si las subcategorías (`category-2`) de una categoría partida no suman su total (un producto sin subcategoría; «ropa y zapatería» en SPS falló cuatro intentos el 19-nov con `category2_total_mismatch`), la captura lee la categoría completa dos veces y exige la misma membresía exacta (`category2_facet_gap_parent_restart`); si no cabe en la ventana de búsqueda sigue fallando cerrado.
