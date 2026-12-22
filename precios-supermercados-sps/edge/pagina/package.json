@@ -1,0 +1,10 @@
+{
+  "name": "super-compras-pagina",
+  "private": true,
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

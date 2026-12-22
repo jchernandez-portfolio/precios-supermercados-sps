@@ -125,6 +125,10 @@ SIZE_QUEUE_CHECKOUTS = [
 base.PAGES_WORKFLOW = "precios-supermercados-sps-pages.yml"
 base.EXPECTED_PERMISSIONS[base.PAGES_WORKFLOW] = {"contents": "write"}
 base.EXPECTED_TRIGGERS[base.PAGES_WORKFLOW] = {"push", "workflow_dispatch"}
+base.CLOUDFLARE_PAGE_WORKFLOW = "precios-supermercados-sps-pagina-cloudflare.yml"
+base.EXPECTED_PERMISSIONS[base.CLOUDFLARE_PAGE_WORKFLOW] = {"contents": "read"}
+base.EXPECTED_TRIGGERS[base.CLOUDFLARE_PAGE_WORKFLOW] = {"workflow_dispatch"}
+base.ALLOWED_SECRET_REFERENCES[base.CLOUDFLARE_PAGE_WORKFLOW] = {"CLOUDFLARE_API_TOKEN", "R2_ACCOUNT_ID"}
 base.ARCHIVE_EVIDENCE_WORKFLOW = "precios-supermercados-sps-archive-evidence.yml"
 base.EXPECTED_PERMISSIONS[base.ARCHIVE_EVIDENCE_WORKFLOW] = {"contents": "write"}
 base.EXPECTED_TRIGGERS[base.ARCHIVE_EVIDENCE_WORKFLOW] = {"workflow_dispatch"}
@@ -695,6 +699,25 @@ def test_pages_publishes_super_compras_from_main_with_only_the_workflow_token() 
     for forbidden in ("TURSO", "pip install", "id-token", "pull_request", "vars.", "actions/deploy-pages",
                       "schedule:", "R2_"):
         assert forbidden not in raw, forbidden
+
+
+def test_cloudflare_page_is_manual_and_only_the_deploy_step_sees_the_token() -> None:
+    path = base.WORKFLOW_DIR / base.CLOUDFLARE_PAGE_WORKFLOW
+    workflow = base.load_workflow(path)
+    assert set(base.jobs(workflow)) == {"publish"}
+    publish = base.jobs(workflow)["publish"]
+    assert "github.ref == 'refs/heads/main'" in publish["if"]
+    assert publish["timeout-minutes"] == "10"
+    with_secrets = [step["name"] for step in publish["steps"] if "secrets." in str(step)]
+    assert with_secrets == ["Publicar en Cloudflare"]
+    assert "secrets." not in str({key: value for key, value in publish.items() if key != "steps"})
+    raw = path.read_text(encoding="utf-8")
+    assert "npm ci --ignore-scripts --engine-strict" in raw
+    assert "versionar_super_compras.py --stamp" in raw and "--check" in raw
+    for forbidden in ("TURSO", "R2_SECRET", "R2_ACCESS", "gh-pages", "git push", "npx --yes", "set -x"):
+        assert forbidden not in raw, forbidden
+
+
 def test_archive_evidence_only_uploads_checked_files_to_a_release() -> None:
     import json
 

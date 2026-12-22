@@ -1,0 +1,74 @@
+name: Precios SPS - Publicar página de prueba en Cloudflare
+
+# Sube una copia de `super-compras/` a Cloudflare Workers (sólo archivos estáticos).
+# Es manual y no toca GitHub Pages, que sigue siendo la página oficial. La copia pide
+# a los buscadores que no la indexen. Sólo el paso que publica recibe el token.
+# Requisitos y pasos: precios-supermercados-sps/edge/pagina/README.md
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: precios-sps-pagina-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.repository == 'jchernandez-portfolio/precios-supermercados-sps' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: precios-supermercados-sps/edge/pagina
+    steps:
+      - name: Descargar revisión inmutable
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Armar el sitio con versión única
+        env:
+          COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p sitio
+          cp -R ../../super-compras/. publico/. sitio/
+          python3 ../../scripts/versionar_super_compras.py --stamp "$COMMIT" --app-dir sitio
+          python3 ../../scripts/versionar_super_compras.py --check --app-dir sitio > "$RUNNER_TEMP/version.txt"
+
+      - name: Instalar wrangler con versiones y huellas fijas
+        run: npm ci --ignore-scripts --engine-strict
+
+      - name: Publicar en Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CUENTA: ${{ secrets.R2_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Falta el secreto CLOUDFLARE_API_TOKEN en GitHub (ver edge/pagina/README.md)"
+            exit 1
+          fi
+          CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$CUENTA" | tr -d '[:space:]')"
+          export CLOUDFLARE_ACCOUNT_ID
+          ./node_modules/.bin/wrangler deploy 2>&1 | tee "$RUNNER_TEMP/deploy.log"
+
+      - name: Comprobar que la copia abre
+        run: |
+          set -euo pipefail
+          url="$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -n 1)"
+          version="$(cat "$RUNNER_TEMP/version.txt")"
+          for _ in $(seq 1 24); do
+            if curl -fsS -m 10 -A "super-compras-prueba" "$url/" 2>/dev/null | grep -q "app.js?v=$version"; then
+              echo "Copia de prueba: $url (versión $version)" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::$url no respondió con la versión $version"
+          exit 1
