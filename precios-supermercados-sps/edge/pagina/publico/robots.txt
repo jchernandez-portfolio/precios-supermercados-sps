@@ -1,0 +1,3 @@
+# Copia de prueba: no indexar, copiar ni usar para entrenar modelos de IA.
+User-agent: *
+Disallow: /
