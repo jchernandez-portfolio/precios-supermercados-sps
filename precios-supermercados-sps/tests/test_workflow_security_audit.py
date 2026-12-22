@@ -871,3 +871,15 @@ def test_size_queue_saves_ai_decisions_only_as_the_engine() -> None:
     assert '"off_auto:auto-decisiones-web-off.json"' in save["run"]
     assert "--actor" not in save["run"] and "inputs." not in save["run"]
     assert "ANTHROPIC_API_KEY" not in str(save.get("env", {})) and "GEMINI_API_KEY" not in str(save.get("env", {}))
+
+
+def test_official_data_workflow_installs_its_pinned_dependency() -> None:
+    """La primera corrida falló sin PyYAML: los módulos del proyecto lo importan."""
+    steps = base.steps(base.load_workflow(base.WORKFLOW_DIR / base.OFFICIAL_DATA_WORKFLOW))
+    commands = [str(step.get("run", "")) for step in steps]
+    install = next(i for i, command in enumerate(commands) if "pip install" in command)
+    script = next(i for i, command in enumerate(commands) if "datos_oficiales_gtin.py" in command)
+    requirements = (Path(__file__).resolve().parents[1] / "requirements.txt").read_text(encoding="utf-8").split()
+    pinned = next(line for line in requirements if line.startswith("PyYAML=="))
+    assert install < script
+    assert pinned in commands[install]
