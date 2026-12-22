@@ -10,8 +10,8 @@ a las **11:17 UTC = 05:17 Honduras** (hora original del corte; el adelanto a
 la 01:43 sólo compensaba el retraso de GitHub y ya no hace falta).
 
 - Archivo único: `worker.mjs` (sin dependencias). Pruebas: `node --test test/worker.test.mjs`.
-- **Captura extra de la tarde (19:07 Honduras, `7 1 * * THU,FRI,SAT` en UTC):**
-  miércoles Colonial, jueves Colonial y La Colonia, viernes La Colonia. Son los
+- **Captura extra de la tarde (19:07 Honduras, `7 1 * * FRI,SAT` en UTC):**
+  jueves Colonial y La Colonia, viernes La Colonia. Son los
   días en que esas cadenas cambian precios; el Worker pide sólo esas cadenas con
   el input `cadenas` del workflow. Si falla no se reintenta: el corte de las
   05:17 la cubre.
@@ -34,7 +34,7 @@ la 01:43 sólo compensaba el retraso de GitHub y ya no hace falta).
    - Settings → Variables and Secrets → Add → tipo **Secret**, nombre
      `GITHUB_DISPATCH_TOKEN`, valor = el token del paso 1.
    - Settings → Trigger events → Add → **Cron Triggers** → `17 11 * * *`,
-     y otro → `7 1 * * THU,FRI,SAT` (captura extra de la tarde).
+     y otro → `7 1 * * FRI,SAT` (captura extra de la tarde).
    - Settings → Domains & Routes: desactivar la URL `workers.dev` (no se necesita).
    - Alternativa por línea de comandos: `npx --yes wrangler@4.125.0 deploy`
      desde esta carpeta y `npx wrangler secret put GITHUB_DISPATCH_TOKEN`.
@@ -50,7 +50,7 @@ Primero debe estar fusionado en `main` el workflow con el input `cadenas`.
 
 1. dash.cloudflare.com → Workers & Pages → `precios-sps-daily-trigger` → *Edit code*:
    reemplazar todo por el contenido de `worker.mjs` y *Deploy*. El secreto no cambia.
-2. Settings → Trigger events → Add → **Cron Triggers** → `7 1 * * THU,FRI,SAT`.
+2. Settings → Trigger events → Add → **Cron Triggers** → `7 1 * * FRI,SAT`.
 
 El orden importa: con el código anterior, ese cron lanzaría un corte completo.
 Para desactivarla basta borrar ese segundo cron.

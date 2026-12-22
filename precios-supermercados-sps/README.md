@@ -87,7 +87,7 @@ portfolio-data (catálogo estático por ciudad) → Súper Compras
 Auditoría de calidad (3 veces al día) → calidad-datos
 ```
 
-- **Disparo:** 05:17 Honduras desde un Worker de Cloudflare (`edge/daily-trigger`); si no llega, el operador arranca el corte a las 08:17. De miércoles a viernes hay una captura extra a las 19:07 sólo de La Colonia y Colonial, según el día.
+- **Disparo:** 05:17 Honduras desde un Worker de Cloudflare (`edge/daily-trigger`); si no llega, el operador arranca el corte a las 08:17. Jueves y viernes hay una captura extra a las 19:07 (jueves Colonial y La Colonia, viernes La Colonia). Si Turso bloquea las escrituras, la página se publica igual desde una copia temporal con las capturas pendientes.
 - **Reintentos:** si una cadena falla, solo esa se reintenta a las 08:17 y 12:17 (máximo tres intentos).
 - **Tamaños:** después de cada refresco se arma la cola de revisión de tamaños (`revision-tamanos`); las decisiones guardadas se aplican en el siguiente refresco y corrigen con evidencia de las fotos («X lo publica como N»).
 - **Persistencia parcial:** las cadenas aceptadas se guardan y publican aunque otra falle; la fallida queda STALE y la app muestra la fecha de su último precio.

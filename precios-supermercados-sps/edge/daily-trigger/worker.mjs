@@ -7,8 +7,8 @@
 // (la hora original del corte; la 01:43 sólo compensaba el retraso de GitHub).
 //
 // - Captura extra de la tarde (19:07 Honduras = 01:07 UTC del día siguiente):
-//   miércoles Colonial, jueves Colonial y La Colonia, viernes La Colonia. Son
-//   los días en que esas cadenas cambian precios (medido 2026-12-09 a 12-22).
+//   jueves Colonial y La Colonia, viernes La Colonia. Son los días en que esas
+//   cadenas cambian precios (medido 2026-09-09 a 12-21).
 // - Único secreto: GITHUB_DISPATCH_TOKEN, token fine-grained con permiso
 //   "Actions: Read and write" SÓLO sobre jchernandez-portfolio/precios-supermercados-sps.
 // - No expone ningún endpoint: fetch() responde 404.
@@ -21,10 +21,10 @@ export const REPO = "precios-supermercados-sps";
 export const WORKFLOW = "precios-supermercados-sps-la-colonia-mvp-update.yml";
 export const CRON = "17 11 * * *";
 // Cloudflare numera los días 1=domingo; con nombres no hay ambigüedad.
-export const EXTRA_CRON = "7 1 * * THU,FRI,SAT";
+export const EXTRA_CRON = "7 1 * * FRI,SAT";
 const EXTRA_UTC_HOUR = 1;
-// Día UTC (0=domingo) -> cadenas. 01:07 UTC del jueves es miércoles 19:07 aquí.
-const EXTRA_BY_UTC_DAY = { 4: "colonial", 5: "la_colonia_y_colonial", 6: "la_colonia" };
+// Día UTC (0=domingo) -> cadenas. 01:07 UTC del viernes es jueves 19:07 aquí.
+const EXTRA_BY_UTC_DAY = { 5: "la_colonia_y_colonial", 6: "la_colonia" };
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW}/dispatches`;
 const MAX_ATTEMPTS = 3;
 

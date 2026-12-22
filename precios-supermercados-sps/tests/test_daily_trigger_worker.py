@@ -19,7 +19,7 @@ def test_wrangler_config_runs_daily_plus_three_evenings_without_public_route() -
     config = json.loads((TRIGGER / "wrangler.json").read_text(encoding="utf-8"))
     assert config["name"] == "precios-sps-daily-trigger"
     assert config["main"] == "worker.mjs"
-    assert config["triggers"] == {"crons": ["17 11 * * *", "7 1 * * THU,FRI,SAT"]}
+    assert config["triggers"] == {"crons": ["17 11 * * *", "7 1 * * FRI,SAT"]}
     assert config["workers_dev"] is False
     assert "routes" not in config and "vars" not in config
 

@@ -1,6 +1,6 @@
 """Capturas extra de la tarde y día operativo del respaldo (2026-12-22).
 
-La Colonia cambia precios jueves y viernes, y Colonial miércoles y jueves. El
+La Colonia cambia precios jueves y viernes, y Colonial los jueves. El
 Worker pide esas cadenas a las 19:07 Honduras. Además, el respaldo de GitHub que
 llegaba pasada la medianoche ya no lanza un segundo corte completo.
 """

@@ -83,7 +83,9 @@ jobs:
           name: daily-acquisition-${{ matrix.retailer }}-${{ github.run_id }}-attempt-${{ github.run_attempt }}
           path: precios-supermercados-sps/run-artifacts/
           if-no-files-found: warn
-          retention-days: 14
+          # 90 días (máximo de GitHub en repos públicos): es la única copia completa
+          # del día y la cola para cargar Turso si estaba bloqueado.
+          retention-days: 90
 
   # Persistencia parcial (2026-10-09): corre aunque falle alguna cadena y
   # guarda sólo las aceptadas; la fallida conserva su último precio y el
