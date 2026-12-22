@@ -17,7 +17,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 from decimal import ROUND_HALF_UP, Decimal
 from difflib import SequenceMatcher
@@ -49,6 +49,7 @@ from .product_homologation import (
     resolve_presentation,
 )
 from .size_decisions import SizeDecision, match_official
+from .uniones_verificadas import UnionVerificada, uniones_vigentes
 
 # v2.8 (2026-11-12): regla de onzas en grupos GTIN (con "nunca empeorar") y la
 # onza sin convertir de esos grupos pasa a g/ml para tener precio por unidad.
@@ -2132,6 +2133,7 @@ def _resolve_gtin_members(
     size_decided: bool = False,
     size_rules: bool = False,
     size_corrected: frozenset[str] = frozenset(),
+    verified: frozenset[str] = frozenset(),
 ) -> tuple[list[ProductProfile], dict[str, set[str]], set[str]]:
     """Separa miembros comparables de los que tienen un conflicto atribuible.
 
@@ -2142,6 +2144,9 @@ def _resolve_gtin_members(
     conflictos; un empate retira a todos los empatados, porque la evidencia no
     permite atribuir el error a uno solo. Devuelve (restantes, excluidos, motivos
     de grupo cuando no es posible conservar un núcleo).
+
+    ``verified`` (``uniones_verificadas``): ofertas revisadas del mismo producto. No
+    chocan entre sí y, frente a una sin revisar, sale la que no está revisada.
     """
 
     excluded: dict[str, set[str]] = {}
@@ -2181,6 +2186,8 @@ def _resolve_gtin_members(
         pair_reasons: dict[str, set[str]] = defaultdict(set)
         for index, left in enumerate(remaining):
             for right in remaining[index + 1 :]:
+                if {left.record.source_record_id, right.record.source_record_id} <= verified:
+                    continue
                 reasons = _gtin_pair_conflicts(left, right, ounce_rule=ounce_rule, size_rules=size_rules)
                 if size_decided:
                     # El tamaño lo fijó una persona: se compara contra él más abajo.
@@ -2192,6 +2199,8 @@ def _resolve_gtin_members(
                     pair_reasons[member.record.source_record_id].update(reasons)
         if not degree:
             break
+        for source_id in verified:  # cada choque tiene al menos una oferta sin revisar
+            degree.pop(source_id, None)
         highest = max(degree.values())
         for member in remaining:
             source_id = member.record.source_record_id
@@ -2262,12 +2271,14 @@ def _decide_sizes(
     *,
     corrected_stores: frozenset[str] = frozenset(),
     contradicted_stores: frozenset[str] = frozenset(),
+    verified: frozenset[str] = frozenset(),
 ) -> tuple[tuple[list[ProductProfile], dict[str, set[str]], set[str]], dict[str, str], dict[str, PresentationSignature]]:
     """Grupo contra el oficial; las ofertas de ``corrected_stores`` toman el oficial."""
     corrected_ids = frozenset(
         member.record.source_record_id for member in members if member.record.supermarket_id in corrected_stores
     )
-    remaining, excluded, _ = _resolve_gtin_members(gtin, members, size_decided=True, size_corrected=corrected_ids)
+    remaining, excluded, _ = _resolve_gtin_members(
+        gtin, members, size_decided=True, size_corrected=corrected_ids, verified=verified)
     kept: list[ProductProfile] = []
     readings: dict[str, str] = {}
     corrections: dict[str, PresentationSignature] = {}
@@ -2371,6 +2382,51 @@ def _resolve_with_decision(
     return result, readings
 
 
+def _resolve_verified(
+    gtin: str,
+    members: list[ProductProfile],
+    decision: SizeDecision | None,
+    union: UnionVerificada,
+    before: list[ProductProfile],
+    *,
+    size_rules: bool,
+    details: dict[str, object] | None,
+) -> tuple[tuple[list[ProductProfile], dict[str, set[str]], set[str]], dict[str, str]] | None:
+    """Unión verificada con datos oficiales; ``None`` si no aplica o si empeora ``before``.
+
+    Las ofertas revisadas no chocan entre sí por el texto y toman el contenido oficial.
+    Una decisión guardada en ``size_decisions`` manda: su tamaño reemplaza al del
+    registro, "no es el mismo producto" anula la unión y una oferta cuya propia foto
+    contradice el tamaño sigue aparte. Colisión por cadena y GTIN restringido no cambian.
+    """
+    verified = union.ids(members)
+    stores = {m.record.supermarket_id for m in members if m.record.source_record_id in verified}
+    if len(stores) < 2 or (decision is not None and decision.decision != "size"):
+        return None
+    size = decision or union.decision
+    mass_volume = GML_TOLERANCE if size_rules and any(gml_keyword(member) for member in members) else None
+    plan = size_evidence_plan(members, size, mass_volume_tolerance=mass_volume)
+    contra = plan["contra"] if plan["mode"] == "empate" else plan["contradicted_stores"]
+    corrected = plan["corrected_stores"] | (stores - contra)
+    official = size.official
+    assert official is not None
+    result, readings, corrections = _decide_sizes(
+        gtin, members, official, mass_volume,
+        corrected_stores=corrected, contradicted_stores=contra, verified=verified,
+    )
+    if _chains(result[0]) < 2 or _evidence_worsens(before, result[0], contra):
+        return None
+    if details is not None:
+        details.clear()
+        details.update(plan, corrected_stores=corrected, contradicted_stores=contra)
+        details["fallback_v2_9"] = False
+        details["corrections"] = dict(corrections)
+        details["contradicted"] = frozenset(
+            source_id for source_id, reasons in result[1].items() if SIZE_EVIDENCE_CONTRADICTED in reasons
+        )
+    return result, readings
+
+
 def _resolve_ounces(
     gtin: str,
     members: list[ProductProfile],
@@ -2421,8 +2477,31 @@ def resolve_gtin_group(
     *,
     size_rules: bool = True,
     details: dict[str, object] | None = None,
+    unions: Mapping[str, UnionVerificada] | None = None,
 ) -> tuple[tuple[list[ProductProfile], dict[str, set[str]], set[str]], dict[str, str]]:
-    """Resolución vigente de un grupo GTIN (v2.10).
+    """Resolución vigente de un grupo GTIN: las reglas y, encima, las uniones verificadas.
+
+    ``unions`` (por omisión, el registro ``uniones-verificadas-v1.json``) sólo puede
+    sumar ofertas a lo que ya resuelven las reglas (``_resolve_verified``).
+    """
+    current = _resolve_by_rules(gtin, members, decision, size_rules=size_rules, details=details)
+    union = (uniones_vigentes() if unions is None else unions).get(gtin)
+    if union is None:
+        return current
+    return _resolve_verified(
+        gtin, members, decision, union, current[0][0], size_rules=size_rules, details=details,
+    ) or current
+
+
+def _resolve_by_rules(
+    gtin: str,
+    members: list[ProductProfile],
+    decision: SizeDecision | None = None,
+    *,
+    size_rules: bool = True,
+    details: dict[str, object] | None = None,
+) -> tuple[tuple[list[ProductProfile], dict[str, set[str]], set[str]], dict[str, str]]:
+    """Reglas de un grupo GTIN (v2.10).
 
     1. Regla de onzas (v2.8): si el grupo tiene alguna onza sin convertir se
        resuelve con y sin la regla; se queda la de la regla salvo que deje menos

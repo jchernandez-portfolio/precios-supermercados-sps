@@ -7,6 +7,7 @@ número son cambios directos. El detalle de cada incidente vive en
 
 ## 2026-12-22
 
+- Uniones verificadas: 125 códigos de barras cuyas ofertas estaban en tarjetas separadas (nombre en inglés contra español, otra medida) se unen con el producto y contenido del USDA. Registro versionado `uniones-verificadas-v1.json`, ligado al nombre revisado de cada súper; no cambia ningún otro código.
 - Datos oficiales por código de barras: workflow manual de sólo lectura que busca marca, producto y contenido en USDA FoodData Central y Open Food Facts, sin usar el texto de las tiendas, y propone qué tarjetas repetidas unir. No escribe en Turso ni en la página.
 
 ## 2026-11-20
