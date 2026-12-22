@@ -1,11 +1,20 @@
 name: Precios SPS - Publicar página de prueba en Cloudflare
 
-# Sube una copia de `super-compras/` a Cloudflare Workers (sólo archivos estáticos).
-# Es manual y no toca GitHub Pages, que sigue siendo la página oficial. La copia pide
-# a los buscadores que no la indexen. Sólo el paso que publica recibe el token.
+# Sube a Cloudflare Workers (sólo archivos estáticos) la app con sus precios y las
+# fotos que faltaban en R2, así la copia no depende de que el repositorio sea público.
+# Corre al cambiar la app y cuando «Sincronizar datos estáticos» publica precios nuevos.
+# No toca GitHub Pages, que sigue siendo la página oficial. La copia pide a los
+# buscadores que no la indexen. Sólo el paso que publica recibe el token.
 # Requisitos y pasos: precios-supermercados-sps/edge/pagina/README.md
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "precios-supermercados-sps/super-compras/**"
+      - "precios-supermercados-sps/edge/pagina/**"
+      - "precios-supermercados-sps/scripts/armar_pagina_cloudflare.py"
+      - ".github/workflows/precios-supermercados-sps-pagina-cloudflare.yml"
   workflow_dispatch:
 
 permissions:
@@ -22,12 +31,31 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: precios-supermercados-sps/edge/pagina
+        working-directory: source/precios-supermercados-sps/edge/pagina
     steps:
       - name: Descargar revisión inmutable
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+
+      - name: Descargar los precios publicados
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: portfolio-data
+          path: data
+          fetch-depth: 1
+          sparse-checkout: precios-supermercados-sps/published/rpi/v3
+          persist-credentials: false
+
+      - name: Descargar las fotos que aún no están en R2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: product-images
+          path: fotos
+          fetch-depth: 1
+          sparse-checkout: img
           persist-credentials: false
 
       - name: Armar el sitio con versión única
@@ -35,8 +63,9 @@ jobs:
           COMMIT: ${{ github.sha }}
         run: |
           set -euo pipefail
-          mkdir -p sitio
-          cp -R ../../super-compras/. publico/. sitio/
+          python3 ../../scripts/armar_pagina_cloudflare.py --app ../../super-compras --publico publico \
+            --datos "$GITHUB_WORKSPACE/data/precios-supermercados-sps/published/rpi/v3" \
+            --fotos "$GITHUB_WORKSPACE/fotos/img" --salida sitio | tee -a "$GITHUB_STEP_SUMMARY"
           python3 ../../scripts/versionar_super_compras.py --stamp "$COMMIT" --app-dir sitio
           python3 ../../scripts/versionar_super_compras.py --check --app-dir sitio > "$RUNNER_TEMP/version.txt"
 
@@ -64,11 +93,12 @@ jobs:
           url="$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -n 1)"
           version="$(cat "$RUNNER_TEMP/version.txt")"
           for _ in $(seq 1 24); do
-            if curl -fsS -m 10 -A "super-compras-prueba" "$url/" 2>/dev/null | grep -q "app.js?v=$version"; then
+            if curl -fsS -m 10 -A "super-compras-prueba" "$url/" 2>/dev/null | grep -q "app.js?v=$version" \
+              && curl -fsS -m 10 -A "super-compras-prueba" "$url/datos/manifest.json" 2>/dev/null | cmp -s - sitio/datos/manifest.json; then
               echo "Copia de prueba: $url (versión $version)" | tee -a "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             sleep 5
           done
-          echo "::error::$url no respondió con la versión $version"
+          echo "::error::$url no respondió con la versión $version y los precios nuevos"
           exit 1

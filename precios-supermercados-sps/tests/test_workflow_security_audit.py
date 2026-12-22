@@ -46,6 +46,8 @@ base.EXPECTED_PERMISSIONS[base.PORTFOLIO_DATA_SYNC_WORKFLOW] = {
     "contents": "write",
 }
 base.EXPECTED_TRIGGERS[base.PORTFOLIO_DATA_SYNC_WORKFLOW] = {"workflow_run"}
+# Lanzar la copia de Cloudflare al publicar precios nuevos (2026-12-22).
+base.ALLOWED_JOB_PERMISSIONS[base.PORTFOLIO_DATA_SYNC_WORKFLOW] = {"cloudflare": {"actions": "write"}}
 base.EXPECTED_TRIGGERS[base.HOMOLOGATION_REFRESH_WORKFLOW] = {
     "workflow_dispatch", "workflow_run", "push"
 }
@@ -127,7 +129,13 @@ base.EXPECTED_PERMISSIONS[base.PAGES_WORKFLOW] = {"contents": "write"}
 base.EXPECTED_TRIGGERS[base.PAGES_WORKFLOW] = {"push", "workflow_dispatch"}
 base.CLOUDFLARE_PAGE_WORKFLOW = "precios-supermercados-sps-pagina-cloudflare.yml"
 base.EXPECTED_PERMISSIONS[base.CLOUDFLARE_PAGE_WORKFLOW] = {"contents": "read"}
-base.EXPECTED_TRIGGERS[base.CLOUDFLARE_PAGE_WORKFLOW] = {"workflow_dispatch"}
+base.EXPECTED_TRIGGERS[base.CLOUDFLARE_PAGE_WORKFLOW] = {"push", "workflow_dispatch"}
+CLOUDFLARE_PAGE_CHECKOUTS = [
+    {"ref": "${{ github.sha }}", "path": "source", "persist-credentials": "false"},
+    {"ref": "portfolio-data", "path": "data", "fetch-depth": "1",
+     "sparse-checkout": "precios-supermercados-sps/published/rpi/v3", "persist-credentials": "false"},
+    {"ref": "product-images", "path": "fotos", "fetch-depth": "1", "sparse-checkout": "img", "persist-credentials": "false"},
+]
 base.ALLOWED_SECRET_REFERENCES[base.CLOUDFLARE_PAGE_WORKFLOW] = {"CLOUDFLARE_API_TOKEN", "R2_ACCOUNT_ID"}
 base.ARCHIVE_EVIDENCE_WORKFLOW = "precios-supermercados-sps-archive-evidence.yml"
 base.EXPECTED_PERMISSIONS[base.ARCHIVE_EVIDENCE_WORKFLOW] = {"contents": "write"}
@@ -179,6 +187,10 @@ def _checkout_identity_with_derived_workflows() -> None:
             # Código de main sin credenciales; ramas de datos sólo como archivos; sólo
             # la rama `calidad-datos` conserva credenciales para su commit.
             assert [step["with"] for step in checkout_steps] == DATA_QUALITY_CHECKOUTS
+            continue
+        if path.name == base.CLOUDFLARE_PAGE_WORKFLOW:
+            # Código de la misma revisión; precios y fotos públicos sólo como archivos.
+            assert [step["with"] for step in checkout_steps] == CLOUDFLARE_PAGE_CHECKOUTS
             continue
         if path.name == base.OFFICIAL_DATA_WORKFLOW:
             # Código de la misma revisión y catálogo público sólo como archivos, ambos sin credenciales.
@@ -441,7 +453,7 @@ def test_portfolio_data_sync_reuses_safe_artifact_without_turso_reads() -> None:
         }
     }
     workflow_jobs = base.jobs(workflow)
-    assert set(workflow_jobs) == {"sync"}
+    assert set(workflow_jobs) == {"sync", "cloudflare"}
     sync = workflow_jobs["sync"]
     assert sync["timeout-minutes"] == "10"
     assert "permissions" not in sync
@@ -701,7 +713,7 @@ def test_pages_publishes_super_compras_from_main_with_only_the_workflow_token() 
         assert forbidden not in raw, forbidden
 
 
-def test_cloudflare_page_is_manual_and_only_the_deploy_step_sees_the_token() -> None:
+def test_cloudflare_page_only_gives_the_token_to_the_deploy_step() -> None:
     path = base.WORKFLOW_DIR / base.CLOUDFLARE_PAGE_WORKFLOW
     workflow = base.load_workflow(path)
     assert set(base.jobs(workflow)) == {"publish"}
@@ -712,10 +724,23 @@ def test_cloudflare_page_is_manual_and_only_the_deploy_step_sees_the_token() -> 
     assert with_secrets == ["Publicar en Cloudflare"]
     assert "secrets." not in str({key: value for key, value in publish.items() if key != "steps"})
     raw = path.read_text(encoding="utf-8")
+    assert workflow["on"]["push"]["branches"] == ["main"]
     assert "npm ci --ignore-scripts --engine-strict" in raw
     assert "versionar_super_compras.py --stamp" in raw and "--check" in raw
     for forbidden in ("TURSO", "R2_SECRET", "R2_ACCESS", "gh-pages", "git push", "npx --yes", "set -x"):
         assert forbidden not in raw, forbidden
+
+
+def test_data_sync_launches_the_cloudflare_copy_without_risking_the_official_page() -> None:
+    # GitHub no encadena más de 3 workflow_run y la cadena diaria ya los usa: se lanza a mano.
+    workflow = base.load_workflow(base.WORKFLOW_DIR / base.PORTFOLIO_DATA_SYNC_WORKFLOW)
+    job = base.jobs(workflow)["cloudflare"]
+    assert job["needs"] == "sync" and job["continue-on-error"] == "true"
+    # Permiso separado: quien escribe los datos no puede lanzar workflows, ni al revés.
+    assert job["permissions"] == {"actions": "write"}
+    (step,) = job["steps"]
+    assert f"workflows/{base.CLOUDFLARE_PAGE_WORKFLOW}/dispatches" in step["run"] and "ref=main" in step["run"]
+    assert set(step["env"]) == {"GH_TOKEN"}
 
 
 def test_archive_evidence_only_uploads_checked_files_to_a_release() -> None:
