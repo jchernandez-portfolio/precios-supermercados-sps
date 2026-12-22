@@ -125,6 +125,33 @@ def pendientes(runs: list[dict]) -> list[int]:
     return [int(run["id"]) for run in reversed(cola)]
 
 
+def guardar_captura(url: str, token: str, cadena: str, raw: bytes, clave: str) -> str:
+    """Guarda una captura en su orden: ``repetida`` si ya estaba, ``aplicada`` si es nueva.
+
+    El control por producto de la persistencia sólo mira los que cambiaron; aquí se
+    rechaza la captura entera si su tienda ya tiene otra más nueva guardada.
+    """
+    snapshot = json.loads(raw)
+    nueva, posteriores = _leer(
+        url, token,
+        """SELECT (SELECT COUNT(*)=0 FROM scrape_runs WHERE scrape_run_id=?),
+                  (SELECT COUNT(*) FROM scrape_runs WHERE location_id=? AND run_status='success'
+                    AND julianday(observed_at_utc)>=julianday(?))""",
+        (clave, str(snapshot.get("location_id")), str(snapshot.get("observed_at_utc"))),
+    )[0]
+    if nueva and posteriores:
+        raise SnapshotError("snapshot_out_of_order")
+    if cadena == "los_andes":
+        resumen = los_andes.persist_snapshot(raw, database_url=url, auth_token=token, run_id=clave)
+    elif cadena == "paiz":
+        resumen = paiz.persist_snapshot(raw, database_url=url, auth_token=token, run_id=clave)
+    else:
+        resumen = generic.persist_snapshot(
+            raw, database_url=url, auth_token=token, run_id=clave, supermarket_id=cadena
+        )
+    return "repetida" if resumen["replayed"] else "aplicada"
+
+
 def aplicar(url: str, handoffs: Path, run_id: int, trabajo: Path) -> list[dict[str, str]]:
     """Aplica una corrida a la copia; una captura rechazada no frena a las demás."""
     if not url.startswith(turso_local.SCHEME):
@@ -140,15 +167,7 @@ def aplicar(url: str, handoffs: Path, run_id: int, trabajo: Path) -> list[dict[s
         clave = f"{run_id}-{sufijo}"
         raw = (trabajo / relativo).read_bytes()
         try:
-            if cadena == "los_andes":
-                resumen = los_andes.persist_snapshot(raw, database_url=url, auth_token="local", run_id=clave)
-            elif cadena == "paiz":
-                resumen = paiz.persist_snapshot(raw, database_url=url, auth_token="local", run_id=clave)
-            else:
-                resumen = generic.persist_snapshot(
-                    raw, database_url=url, auth_token="local", run_id=clave, supermarket_id=cadena
-                )
-            estado = "repetida" if resumen["replayed"] else "aplicada"
+            estado = guardar_captura(url, "local", cadena, raw, clave)
         except SnapshotError as exc:
             estado = f"omitida:{exc}"[:200]
         resultado.append({"captura": clave, "estado": estado})

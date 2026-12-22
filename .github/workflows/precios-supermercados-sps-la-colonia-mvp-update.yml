@@ -95,6 +95,9 @@ jobs:
     if: ${{ !cancelled() && (needs.acquire.result == 'success' || needs.acquire.result == 'failure') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read # lee las capturas de los días que Turso no pudo guardar
     defaults:
       run:
         working-directory: precios-supermercados-sps
@@ -205,6 +208,17 @@ jobs:
           TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
           TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
         run: python scripts/migrar_mvp_paiz.py --turso
+
+      # Cola de días bloqueados (cuota mensual de Turso): van antes que el de hoy
+      # porque el historial sólo acepta fechas en orden. Si Turso sigue bloqueado el
+      # job falla aquí y el corte de hoy se suma a la cola. Sin pendientes no escribe.
+      - name: Cargar en orden los días pendientes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+        run: python scripts/cargar_pendientes_turso.py --evidencia run-artifacts/pendientes-turso.json
 
       - name: Validar todos los destinos Turso antes de escribir
         shell: bash
