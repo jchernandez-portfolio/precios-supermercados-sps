@@ -71,6 +71,10 @@ Plan de optimización priorizado (puntos 1–3 implementados y 4 parcialmente en
 
 Con 1–4 la estimación baja a ~75–100 M/mes (15–20 % de la cuota).
 
+### Escrituras de Turso (2026-12-22)
+
+La corrida del 22-dic falló con `SQL write operations are forbidden` (`BLOCKED`): cuota de 10 M de filas escritas al mes. Medido con el motor libSQL: `INSERT INTO` tablas TEMP y cada entrada de índice cuentan como filas escritas. `incoming` (tabla + índice único) y `delta` costaban 3 filas por oferta aunque nada cambiara; del 1 al 21 de diciembre se procesaron 3.09 M ofertas ≈ 9.3 M filas, más ≈ 0.5 M de cambios reales. Desde este arreglo `incoming` recibe sólo ofertas nuevas o distintas (0 filas por oferta sin cambios). Regla: nunca cargar un snapshot completo en una tabla, tampoco TEMP. La cuota se reinicia con el mes calendario.
+
 ### Optimización Turso (2026-09-30)
 
 Cambios de la rama `rpi/turso` (sin cambiar resultados: los exportadores producen los mismos archivos byte a byte, cubierto por `tests/test_turso_rows_read_optimization.py`):

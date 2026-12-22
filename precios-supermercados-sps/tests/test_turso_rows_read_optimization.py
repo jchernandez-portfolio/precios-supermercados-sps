@@ -696,7 +696,8 @@ def _mutation_steps(raw_rows: int, *, sku_count: int | None = None):
 
 def test_cardinality_guards_follow_their_loads_and_still_fail_closed(tmp_path: Path) -> None:
     names = [name for name, _, _ in _mutation_steps(3)]
-    assert names.index("guard_incoming") == names.index("incoming_load") + 1
+    # La cardinalidad del snapshot se comprueba antes de abrir la transacción.
+    assert names.index("guard_incoming") + 1 == names.index("begin") < names.index("incoming_load")
     assert names.index("guard_delta") == names.index("delta_load") + 1
 
     db = tmp_path / "mvp.sqlite"

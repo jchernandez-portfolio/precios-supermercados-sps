@@ -233,8 +233,6 @@ def _unpriced_steps(
                     CROSS JOIN products AS p ON p.supermarket_id=?
                      AND p.source_key_type=u.source_key_type AND p.source_key=u.source_key"""
     before_commit = [
-        ("unpriced_observations_table", UNPRICED_OBSERVATIONS_TABLE_SQL, ()),
-        ("unpriced_observations_index", UNPRICED_OBSERVATIONS_INDEX_SQL, ()),
         (
             "guard_unpriced_out_of_order",
             f"""INSERT INTO guard_ok SELECT CASE WHEN EXISTS(
@@ -338,6 +336,49 @@ def _preflight(
     return {"location_id": rows[0][0], "run_status": rows[0][1], "sha": rows[0][2]}
 
 
+def _distinct_keys(incoming: str) -> int:
+    """Llaves distintas del snapshot: una repetida o perdida hace fallar guard_incoming."""
+    return len({(row["source_key_type"], row["source_key"]) for row in json.loads(incoming)})
+
+
+_PRODUCT_FIELDS = (
+    "source_catalog_product_id", "source_item_id", "reference", "ean",
+    "name", "brand", "presentation", "category",
+)
+_PRICE_FIELDS = ("current_price_minor", "reported_regular_price_minor", "is_promotion", "availability")
+
+
+def _incoming_load_sql(*, pending_unpriced: bool) -> str:
+    """Carga en incoming sólo lo nuevo o distinto a lo guardado (args: JSON, súper, súper, ubicación).
+
+    ``pending_unpriced`` conserva además las ofertas con una observación sin precio
+    pendiente de cerrar (paso mark_unpriced_priced), aunque no hayan cambiado.
+    """
+    columns = ",".join(
+        f"CAST(json_extract(value,'$.{field}') AS INTEGER) AS {field}"
+        if field in {"current_price_minor", "reported_regular_price_minor", "is_promotion"}
+        else f"json_extract(value,'$.{field}') AS {field}"
+        for field in ("source_key_type", "source_key", *_PRODUCT_FIELDS, *_PRICE_FIELDS)
+    )
+    different = " OR ".join([
+        "p.product_id IS NULL", "ph.product_id IS NULL",
+        *(f"p.{field} IS NOT i.{field}" for field in _PRODUCT_FIELDS),
+        *(f"ph.{field} IS NOT i.{field}" for field in _PRICE_FIELDS),
+    ])
+    if pending_unpriced:
+        different += """ OR EXISTS(SELECT 1 FROM catalog_unpriced_observations o
+            WHERE o.supermarket_id=p.supermarket_id AND o.location_id=ph.location_id
+              AND o.source_key_type=i.source_key_type AND o.source_key=i.source_key
+              AND o.priced_since_utc IS NULL)"""
+    return f"""INSERT INTO incoming
+        SELECT i.* FROM (SELECT {columns} FROM json_each(?)) i
+        LEFT JOIN products p ON p.supermarket_id=?
+         AND p.source_key_type=i.source_key_type AND p.source_key=i.source_key
+        LEFT JOIN price_history ph ON ph.product_id=p.product_id
+         AND ph.supermarket_id=? AND ph.location_id=? AND ph.valid_to_utc IS NULL
+        WHERE {different}"""
+
+
 def _mutation_steps(
     incoming: str,
     *,
@@ -352,15 +393,16 @@ def _mutation_steps(
     unpriced_incoming: str | None = None,
     membership_keys: list[str] | None = None,
 ) -> list[tuple[str, str, tuple[object, ...]]]:
-    # incoming se materializa e indexa una sola vez. Dentro de la transacción se
-    # materializa delta para no repetir la misma comparación current-vs-snapshot
-    # en guardas, cierre y apertura de histórico.
+    # Optimización Turso (rows written): Turso cobra también lo que se escribe en
+    # tablas TEMP y sus índices. Copiar el snapshot completo costaba 3 filas por
+    # oferta sin cambios (≈ 340 mil por corrida) y el 2026-12-22 agotó los 10 M
+    # mensuales. Por eso incoming recibe sólo las ofertas nuevas o con alguna
+    # diferencia; lo que ya está igual no se escribe en ningún lado.
     #
-    # Optimización Turso (rows read): las guardas de cardinalidad usan
-    # `changes()` del INSERT inmediatamente anterior en vez de COUNT(*) sobre la
-    # tabla recién cargada (mismo valor, sin releer N filas), y la verificación
+    # Optimización Turso (rows read): las guardas no releen el snapshot completo
+    # (las llaves recibidas se cuentan antes de enviar) y la verificación
     # final sólo busca en price_history los productos que cambiaron: los demás
-    # conservan el periodo current ya comparado en delta_load, porque close_history
+    # conservan el periodo current ya comparado en incoming_load, porque close_history
     # sólo toca `changed=1` dentro de la misma transacción.
     steps = [
         # Turso puede reutilizar la misma sesión Hrana aun después de `close`.
@@ -387,25 +429,9 @@ def _mutation_steps(
             (),
         ),
         (
-            "incoming_load",
-            """INSERT INTO incoming SELECT
-                json_extract(value,'$.source_key_type'),json_extract(value,'$.source_key'),
-                json_extract(value,'$.source_catalog_product_id'),
-                json_extract(value,'$.source_item_id'),json_extract(value,'$.reference'),
-                json_extract(value,'$.ean'),json_extract(value,'$.name'),
-                json_extract(value,'$.brand'),json_extract(value,'$.presentation'),
-                json_extract(value,'$.category'),
-                CAST(json_extract(value,'$.current_price_minor') AS INTEGER),
-                CAST(json_extract(value,'$.reported_regular_price_minor') AS INTEGER),
-                CAST(json_extract(value,'$.is_promotion') AS INTEGER),
-                json_extract(value,'$.availability') FROM json_each(?)""",
-            (incoming,),
-        ),
-        (
-            # Debe ir inmediatamente después de incoming_load.
             "guard_incoming",
-            "INSERT INTO guard_ok SELECT CASE WHEN changes()=? THEN 0 ELSE 1 END",
-            (sku_count,),
+            "INSERT INTO guard_ok SELECT CASE WHEN ?=? THEN 0 ELSE 1 END",
+            (_distinct_keys(incoming), sku_count),
         ),
         ("begin", "BEGIN IMMEDIATE", ()),
         (
@@ -415,6 +441,11 @@ def _mutation_steps(
                 WHERE supermarket_id=? AND location_id=? AND valid_to_utc IS NULL
                 GROUP BY product_id HAVING COUNT(*)>1) THEN 1 ELSE 0 END""",
             (supermarket_id, location_id),
+        ),
+        (
+            "incoming_load",
+            _incoming_load_sql(pending_unpriced=unpriced_incoming is not None),
+            (incoming, supermarket_id, supermarket_id, location_id),
         ),
         (
             "upsert_products",
@@ -476,8 +507,8 @@ def _mutation_steps(
         (
             # Debe ir inmediatamente después de delta_load.
             "guard_delta",
-            "INSERT INTO guard_ok SELECT CASE WHEN changes()=? THEN 0 ELSE 1 END",
-            (sku_count,),
+            "INSERT INTO guard_ok SELECT CASE WHEN changes()=(SELECT COUNT(*) FROM incoming) THEN 0 ELSE 1 END",
+            (),
         ),
         (
             "guard_out_of_order",
@@ -579,6 +610,12 @@ def _mutation_steps(
         )
         begin = next(i for i, step in enumerate(steps) if step[0] == "begin")
         steps[begin:begin] = before_begin
+        # incoming_load consulta las observaciones pendientes: la tabla va antes.
+        load = next(i for i, step in enumerate(steps) if step[0] == "incoming_load")
+        steps[load:load] = [
+            ("unpriced_observations_table", UNPRICED_OBSERVATIONS_TABLE_SQL, ()),
+            ("unpriced_observations_index", UNPRICED_OBSERVATIONS_INDEX_SQL, ()),
+        ]
         commit = next(i for i, step in enumerate(steps) if step[0] == "commit")
         steps[commit:commit] = before_commit
     if membership_keys is not None:
