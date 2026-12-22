@@ -26,7 +26,14 @@ def test_daily_workflow_uses_one_matrix_child_per_retailer_and_external_trigger(
                     "required": "true",
                     "default": "false",
                     "type": "boolean",
-                }
+                },
+                "cadenas": {
+                    "description": "Supermercados a capturar (todas es el corte diario; el resto son capturas extra de la tarde)",
+                    "required": "false",
+                    "default": "todas",
+                    "type": "choice",
+                    "options": ["todas", "la_colonia", "colonial", "la_colonia_y_colonial"],
+                },
             }
         },
     }
@@ -35,14 +42,10 @@ def test_daily_workflow_uses_one_matrix_child_per_retailer_and_external_trigger(
     assert set(jobs) == {"acquire", "persist"}
     acquire = jobs["acquire"]
     assert acquire["strategy"]["fail-fast"] == "false"
-    assert acquire["strategy"]["matrix"]["retailer"] == [
-        "la_colonia",
-        "los_andes",
-        "paiz",
-        "colonial",
-        "walmart",
-        "pricesmart",
-    ]
+    # Corte diario: las seis cadenas (alcances parciales en test_captura_extra_tarde).
+    assert acquire["strategy"]["matrix"]["retailer"].endswith(
+        """'["la_colonia","los_andes","paiz","colonial","walmart","pricesmart"]' ) }}"""
+    )
     assert jobs["persist"]["needs"] == "acquire"
     assert acquire["if"] == (
         "${{ github.repository == 'jchernandez-portfolio/precios-supermercados-sps' && "

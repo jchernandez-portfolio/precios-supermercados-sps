@@ -7,6 +7,7 @@ número son cambios directos. El detalle de cada incidente vive en
 
 ## 2026-12-22
 
+- Horarios por súper: el corte diario sigue a las 05:17 con las seis cadenas y se agrega una captura a las 19:07 sólo de las que cambian precios ese día (miércoles Colonial, jueves Colonial y La Colonia, viernes La Colonia). El respaldo de GitHub que llegaba pasada la medianoche ya no lanza un segundo corte completo.
 - Turso, filas escritas: el 22-dic se agotó la cuota mensual (10 M) porque cada corrida copiaba las ≈113 mil ofertas a tablas temporales, que Turso también cobra (3 filas por oferta sin cambios). Ahora sólo se copian las ofertas nuevas o distintas; el resultado guardado es idéntico.
 - Uniones verificadas: 125 códigos de barras cuyas ofertas estaban en tarjetas separadas (nombre en inglés contra español, otra medida) se unen con el producto y contenido del USDA. Registro versionado `uniones-verificadas-v1.json`, ligado al nombre revisado de cada súper; no cambia ningún otro código.
 - Datos oficiales por código de barras: workflow manual de sólo lectura que busca marca, producto y contenido en USDA FoodData Central y Open Food Facts, sin usar el texto de las tiendas, y propone qué tarjetas repetidas unir. No escribe en Turso ni en la página.

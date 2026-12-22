@@ -97,7 +97,7 @@ TODO (no implementado por riesgo semántico):
 
 ## Frecuencia de actualización
 
-La información se actualiza **una sola vez al día**:
+La información se actualiza **una vez al día** con las seis cadenas, más una captura extra a las 19:07 de miércoles a viernes para La Colonia y Colonial (ver abajo):
 
 | Paso | Veces por día |
 | --- | --- |
@@ -108,6 +108,10 @@ La información se actualiza **una sola vez al día**:
 Además, `precios-supermercados-sps-turso-weekly-integrity.yml` lee Turso una vez por semana (domingo 04:23 de Honduras, `23 10 * * 0`) para las verificaciones completas de integridad, y `precios-supermercados-sps-pricesmart-specs-weekly.yml` captura especificaciones de fichas PriceSmart una vez por semana (sábado 10:37 de Honduras, `37 16 * * 6`, después del corte para no leer PriceSmart en paralelo; ver [Especificaciones PriceSmart](#especificaciones-pricesmart-semanal-2026-10-01)). No existen otros crons de este proyecto que hagan scraping o lean Turso. Los crons de GitHub `17 11` y `30 12` que aparecían en el monorepo pertenecen al proyecto Mundial 2026 (el `17 11 * * *` del corte diario vive en Cloudflare, no en GitHub).
 
 Evidencia del esquema de recuperación (#455 + #461 + #462): entre el **12 y el 21 de septiembre** hubo **10 cortes programados aceptados seguidos**. Sólo 3 pasaron en el primer intento; 6 necesitaron la primera recuperación y 1 la segunda. El mecanismo funciona, y a la vez muestra que el intento inicial falla con frecuencia por inestabilidad de las fuentes.
+
+Captura extra de la tarde (2026-12-22, requiere actualizar el Worker en Cloudflare): comparando las capturas del 9 al 22 de diciembre, La Colonia concentra el 95 % de sus cambios de precio en jueves y viernes, y Colonial el 91 % en miércoles y jueves, siempre de día. El Worker pide a las **19:07** (`7 1 * * THU,FRI,SAT` UTC) sólo esas cadenas con el input `cadenas`. El run se titula `Captura extra - …`; el operador y las especificaciones PriceSmart lo ignoran por ese prefijo. Las dos semanas medidas son navideñas: conviene repetir la medición.
+
+Corridas dobles corregidas (2026-12-22): los crons del operador (08:17 y 12:17) llegaban a veces pasada la medianoche, no encontraban corte «de hoy» y lanzaban otro completo (8, 10-14 y 16 de diciembre). Ahora el día operativo va de 05:00 a 05:00.
 
 Recuperación vigente:
 

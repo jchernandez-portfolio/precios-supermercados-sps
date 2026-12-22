@@ -125,13 +125,20 @@ jobs:
             const hondurasNow = new Date(now.getTime() - 6 * 60 * 60 * 1000);
             const localYear = hondurasNow.getUTCFullYear();
             const localMonth = hondurasNow.getUTCMonth();
-            const localDay = hondurasNow.getUTCDate();
-            const dayStart = new Date(Date.UTC(localYear, localMonth, localDay, 6, 0, 0));
+            // El cron de GitHub llega hasta 14 h tarde. El día operativo va de 05:00
+            // a 05:00 (Honduras): pasada la medianoche se sigue revisando el corte
+            // del día anterior. Antes se daba por faltante el de hoy, que aún no
+            // tocaba, y se lanzaba un segundo corte completo (8, 10-14 y 16 dic 2026).
+            const cutHour = 5;
+            const localDay = hondurasNow.getUTCDate() - (hondurasNow.getUTCHours() < cutHour ? 1 : 0);
+            const dayStart = new Date(Date.UTC(localYear, localMonth, localDay, 6 + cutHour, 0, 0));
             const dayEnd = new Date(dayStart.getTime() + 24 * 60 * 60 * 1000);
 
             // El corte diario lo dispara el Worker de Cloudflare (workflow_dispatch,
             // 05:17); los cortes previos al 2026-10-09 eran event 'schedule'.
             const dailyEvents = new Set(['workflow_dispatch', 'schedule']);
+            // Las capturas extra de la tarde (pocas cadenas) no son el corte del día.
+            const isExtraCapture = (run) => String(run.display_title || '').startsWith('Captura extra');
             const response = await github.rest.actions.listWorkflowRuns({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -142,13 +149,18 @@ jobs:
             const todaysRuns = response.data.workflow_runs
               .filter((run) => {
                 const created = new Date(run.created_at);
-                return dailyEvents.has(run.event) && run.conclusion !== 'cancelled' && created >= dayStart && created < dayEnd;
+                return dailyEvents.has(run.event) && !isExtraCapture(run) && run.conclusion !== 'cancelled' && created >= dayStart && created < dayEnd;
               })
               .sort((left, right) => new Date(right.created_at) - new Date(left.created_at));
 
             if (todaysRuns.length === 0) {
               // Respaldo del disparo externo: sin corte hoy, se arranca ahora.
               core.info('daily_recovery_no_scheduled_run_today');
+              if (now.getTime() - dayStart.getTime() < 60 * 60 * 1000) {
+                // Entre 05:00 y 06:00 el disparo de las 05:17 puede estar por llegar.
+                core.info('daily_recovery_waiting_for_external_trigger');
+                return;
+              }
               await github.rest.actions.createWorkflowDispatch({
                 owner: context.repo.owner,
                 repo: context.repo.repo,

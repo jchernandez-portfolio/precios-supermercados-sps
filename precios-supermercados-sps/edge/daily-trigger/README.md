@@ -10,6 +10,11 @@ a las **11:17 UTC = 05:17 Honduras** (hora original del corte; el adelanto a
 la 01:43 sólo compensaba el retraso de GitHub y ya no hace falta).
 
 - Archivo único: `worker.mjs` (sin dependencias). Pruebas: `node --test test/worker.test.mjs`.
+- **Captura extra de la tarde (19:07 Honduras, `7 1 * * THU,FRI,SAT` en UTC):**
+  miércoles Colonial, jueves Colonial y La Colonia, viernes La Colonia. Son los
+  días en que esas cadenas cambian precios; el Worker pide sólo esas cadenas con
+  el input `cadenas` del workflow. Si falla no se reintenta: el corte de las
+  05:17 la cubre.
 - No expone endpoints (`fetch` → 404). Una sola llamada saliente: el dispatch a la API de GitHub.
 - Reintenta 5xx/errores de red hasta 3 veces (20 s); 4xx no se reintenta.
 - **Respaldo:** si el Worker no dispara, el workflow "Operador productivo
@@ -28,7 +33,8 @@ la 01:43 sólo compensaba el retraso de GitHub y ya no hace falta).
    - Nombre `precios-sps-daily-trigger`; pegar el contenido de `worker.mjs` y *Deploy*.
    - Settings → Variables and Secrets → Add → tipo **Secret**, nombre
      `GITHUB_DISPATCH_TOKEN`, valor = el token del paso 1.
-   - Settings → Trigger events → Add → **Cron Triggers** → `17 11 * * *`.
+   - Settings → Trigger events → Add → **Cron Triggers** → `17 11 * * *`,
+     y otro → `7 1 * * THU,FRI,SAT` (captura extra de la tarde).
    - Settings → Domains & Routes: desactivar la URL `workers.dev` (no se necesita).
    - Alternativa por línea de comandos: `npx --yes wrangler@4.125.0 deploy`
      desde esta carpeta y `npx wrangler secret put GITHUB_DISPATCH_TOKEN`.
@@ -37,6 +43,17 @@ la 01:43 sólo compensaba el retraso de GitHub y ya no hace falta).
    Actions un run de "La Colonia - Actualización MVP" con evento
    `workflow_dispatch`. Logs del Worker: `daily_trigger_dispatched` o
    `daily_trigger_failed:<status>` (401 = token inválido/vencido).
+
+## Activar la captura de la tarde en un Worker ya instalado
+
+Primero debe estar fusionado en `main` el workflow con el input `cadenas`.
+
+1. dash.cloudflare.com → Workers & Pages → `precios-sps-daily-trigger` → *Edit code*:
+   reemplazar todo por el contenido de `worker.mjs` y *Deploy*. El secreto no cambia.
+2. Settings → Trigger events → Add → **Cron Triggers** → `7 1 * * THU,FRI,SAT`.
+
+El orden importa: con el código anterior, ese cron lanzaría un corte completo.
+Para desactivarla basta borrar ese segundo cron.
 
 ## Renovación del token
 

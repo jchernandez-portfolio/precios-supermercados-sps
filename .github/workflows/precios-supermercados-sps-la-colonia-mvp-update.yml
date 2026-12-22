@@ -3,6 +3,12 @@ name: La Colonia - Actualización MVP
 # Disparo diario 05:17 America/Tegucigalpa (11:17 UTC) desde el Worker de
 # Cloudflare edge/daily-trigger (el cron de GitHub llegaba 5–9 h tarde).
 # Respaldo: el Operador productivo confiable lo arranca a las 08:17 si falta.
+#
+# Captura extra de la tarde (19:07 Honduras, mismo Worker): sólo las cadenas que
+# cambian precios ese día. Su título empieza con "Captura extra": el operador y
+# las especificaciones PriceSmart la ignoran por ese prefijo.
+run-name: ${{ (inputs.cadenas == '' || inputs.cadenas == 'todas') && 'La Colonia - Actualización MVP' || format('Captura extra - {0}', inputs.cadenas) }}
+
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +17,16 @@ on:
         required: true
         default: false
         type: boolean
+      cadenas:
+        description: Supermercados a capturar (todas es el corte diario; el resto son capturas extra de la tarde)
+        required: false
+        default: todas
+        type: choice
+        options:
+          - todas
+          - la_colonia
+          - colonial
+          - la_colonia_y_colonial
 
 permissions:
   contents: read
@@ -25,13 +41,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        retailer:
-          - la_colonia
-          - los_andes
-          - paiz
-          - colonial
-          - walmart
-          - pricesmart
+        retailer: >-
+          ${{ fromJSON(
+          inputs.cadenas == 'la_colonia' && '["la_colonia"]' ||
+          inputs.cadenas == 'colonial' && '["colonial"]' ||
+          inputs.cadenas == 'la_colonia_y_colonial' && '["la_colonia","colonial"]' ||
+          '["la_colonia","los_andes","paiz","colonial","walmart","pricesmart"]'
+          ) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     defaults:
@@ -108,6 +124,8 @@ jobs:
           merge-multiple: false
 
       - name: Ensamblar último handoff aceptado por supermercado
+        env:
+          CADENAS: ${{ inputs.cadenas }}
         run: |
           set -euo pipefail
           python scripts/ensamblar_adquisicion_diaria.py \
@@ -120,7 +138,9 @@ jobs:
           missing="$(python -c "import json; print(','.join(json.load(open('run-artifacts/acquisition-assembly.json'))['missing_retailers']))")"
           echo "DAILY_RETAILERS=${retailers}" >> "$GITHUB_ENV"
           echo "daily_retailers_accepted=${retailers}"
-          if [ -n "$missing" ]; then
+          if [ -n "$CADENAS" ] && [ "$CADENAS" != "todas" ]; then
+            echo "::notice title=Captura extra::Sólo se guardan: ${retailers}"
+          elif [ -n "$missing" ]; then
             echo "::warning title=Persistencia parcial::Cadenas sin captura aceptada hoy: ${missing} (quedan STALE hasta su reintento)"
           fi
 
