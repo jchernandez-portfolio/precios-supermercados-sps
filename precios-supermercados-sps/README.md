@@ -45,7 +45,7 @@ Para los códigos de la cola, `scripts/buscar_tamanos_web.py` busca el contenido
 
 El workflow «Precios SPS - Datos oficiales por código de barras» (sólo a mano, sólo lectura) corre `scripts/datos_oficiales_gtin.py` en GitHub: toma los códigos del catálogo público y busca marca, producto y contenido en los volcados completos de USDA FoodData Central y Open Food Facts (con sus bases hermanas). El texto de las tiendas nunca llena un campo: sólo alarma. Deja un artifact con `datos_oficiales.csv`, `pendientes.csv` y `uniones_propuestas.csv` (tarjetas repetidas del mismo código: `unir` o `revisar`). Es una propuesta; no cambia Turso ni la página.
 
-Las uniones que el dueño aprueba van en `config/homologation/uniones-verificadas-v1.json` (código, contenido oficial con su fuente y el nombre revisado de cada súper). El motor las aplica en cada refresco: esas ofertas no se separan por estar rotuladas en otro idioma o con otra medida. Si un súper cambia el nombre, esa oferta vuelve a las reglas normales; una decisión de tamaño guardada siempre manda.
+Las uniones que el dueño aprueba van en `config/homologation/uniones-verificadas-v1.json` (código, contenido oficial en g, ml o unidades con su fuente —USDA o la página del fabricante— y el nombre revisado de cada súper). El motor las aplica en cada refresco: esas ofertas no se separan por estar rotuladas en otro idioma o con otra medida. Si un súper cambia el nombre, esa oferta vuelve a las reglas normales; una decisión de tamaño guardada siempre manda.
 
 ## Cobertura
 
