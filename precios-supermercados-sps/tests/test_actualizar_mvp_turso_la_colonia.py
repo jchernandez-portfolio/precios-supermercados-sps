@@ -242,16 +242,16 @@ def test_unchanged_catalog_history_check_has_bounded_sql_work(tmp_path: Path) ->
 
     def budget() -> int:
         nonlocal instructions
-        instructions += 100
+        instructions += 1
         return int(instructions > count * 100)
 
     con = sqlite3.connect(path, isolation_level=None)
     try:
         for name, sql, args in steps:
-            if name == "close_history":
+            if name in {"delta_load", "close_history", "guard_current"}:
                 # Trabajo real de la VM; no depende de latencia del runner ni de
                 # nombres de índices en EXPLAIN. El scan correlacionado agota el límite.
-                con.set_progress_handler(budget, 100)
+                con.set_progress_handler(budget, 1)
             try:
                 con.execute(sql, args)
             finally:
