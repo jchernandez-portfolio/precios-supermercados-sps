@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 if str(ROOT / "src") not in sys.path:
     sys.path.append(str(ROOT / "src"))
 
+import turso_local  # noqa: E402
 from actualizar_mvp_sqlite_la_colonia import (  # noqa: E402
     COLONIAL_LOCATIONS,
     LOCATIONS,
@@ -94,6 +95,8 @@ def _stmt(sql: str, args: tuple[object, ...] = ()) -> dict[str, Any]:
 
 
 def _pipeline(url: str, token: str, requests: list[dict[str, Any]]) -> dict[str, Any]:
+    if url.startswith(turso_local.SCHEME):
+        return turso_local.pipeline(url, requests)
     req = urllib.request.Request(
         _http_url(url) + "/v2/pipeline",
         data=json.dumps({"requests": requests}, separators=(",", ":")).encode(),

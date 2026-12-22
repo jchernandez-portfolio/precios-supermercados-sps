@@ -96,15 +96,17 @@ jobs:
             --workflow precios-supermercados-sps-la-colonia-mvp-update.yml \
             --branch main \
             --status success \
-            --limit 1 \
-            --json databaseId,createdAt > run-artifacts/pricesmart-specs/daily-run.json
+            --limit 10 \
+            --json databaseId,createdAt,displayTitle > run-artifacts/pricesmart-specs/daily-run.json
           run_id="$(python - <<'PY'
           import json
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
 
           runs = json.loads(Path('run-artifacts/pricesmart-specs/daily-run.json').read_text(encoding='utf-8'))
-          if len(runs) != 1:
+          # Las capturas extra de la tarde no incluyen PriceSmart.
+          runs = [run for run in runs if not run['displayTitle'].startswith('Captura extra')]
+          if not runs:
               raise SystemExit('daily_successful_run_not_found')
           run = runs[0]
           created = datetime.fromisoformat(run['createdAt'].replace('Z', '+00:00'))

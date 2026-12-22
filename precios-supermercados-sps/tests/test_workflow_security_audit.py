@@ -29,7 +29,11 @@ base.EXPECTED_PERMISSIONS[base.PRODUCTION_OPERATOR_WORKFLOW] = {
     "contents": "read",
 }
 base.EXPECTED_TRIGGERS[base.PRODUCTION_OPERATOR_WORKFLOW] = {"push", "schedule"}
-base.EXPECTED_PERMISSIONS[base.SAFE_ANALYTICS_WORKFLOW] = {"contents": "read"}
+# actions: read para buscar corridas diarias que Turso no guardó (copia temporal).
+base.EXPECTED_PERMISSIONS[base.SAFE_ANALYTICS_WORKFLOW] = {"actions": "read", "contents": "read"}
+base.CAPTURE_RESCUE_WORKFLOW = "precios-supermercados-sps-rescatar-capturas.yml"
+base.EXPECTED_PERMISSIONS[base.CAPTURE_RESCUE_WORKFLOW] = {"actions": "read", "contents": "read"}
+base.EXPECTED_TRIGGERS[base.CAPTURE_RESCUE_WORKFLOW] = {"workflow_dispatch"}
 base.EXPECTED_TRIGGERS[base.SAFE_ANALYTICS_WORKFLOW] = {
     "workflow_run", "workflow_dispatch", "push"
 }
@@ -309,7 +313,7 @@ def test_production_operator_is_main_only_closed_and_least_privilege() -> None:
 def test_safe_analytics_publication_is_trusted_read_only_and_fail_closed() -> None:
     path = base.WORKFLOW_DIR / base.SAFE_ANALYTICS_WORKFLOW
     workflow = base.load_workflow(path)
-    assert workflow["permissions"] == {"contents": "read"}
+    assert workflow["permissions"] == {"actions": "read", "contents": "read"}
     assert workflow["concurrency"] == {
         "group": "precios-sps-safe-analytics-publication",
         "cancel-in-progress": "false",
@@ -328,7 +332,7 @@ def test_safe_analytics_publication_is_trusted_read_only_and_fail_closed() -> No
     workflow_jobs = base.jobs(workflow)
     assert set(workflow_jobs) == {"publish"}
     publish = workflow_jobs["publish"]
-    assert publish["timeout-minutes"] == "20"
+    assert publish["timeout-minutes"] == "45"
     assert "permissions" not in publish
     assert "environment" not in publish
     expected_if = (
@@ -336,7 +340,8 @@ def test_safe_analytics_publication_is_trusted_read_only_and_fail_closed() -> No
         "(github.event_name == 'workflow_dispatch' || "
         "(github.event_name == 'push' && github.ref == 'refs/heads/main') || "
         "(github.event_name == 'workflow_run' && "
-        "github.event.workflow_run.conclusion == 'success' && "
+        "(github.event.workflow_run.conclusion == 'success' || "
+        "github.event.workflow_run.conclusion == 'failure') && "
         "github.event.workflow_run.head_branch == 'main')) }}"
     )
     assert " ".join(str(publish["if"]).split()) == " ".join(expected_if.split())

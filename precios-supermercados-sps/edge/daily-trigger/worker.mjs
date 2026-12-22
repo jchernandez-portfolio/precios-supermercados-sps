@@ -6,6 +6,9 @@
 // el workflow diario con `workflow_dispatch` a las 11:17 UTC = 05:17 Honduras
 // (la hora original del corte; la 01:43 sólo compensaba el retraso de GitHub).
 //
+// - Captura extra de la tarde (19:07 Honduras = 01:07 UTC del día siguiente):
+//   jueves Colonial y La Colonia, viernes La Colonia. Son los días en que esas
+//   cadenas cambian precios (medido 2026-09-09 a 12-21).
 // - Único secreto: GITHUB_DISPATCH_TOKEN, token fine-grained con permiso
 //   "Actions: Read and write" SÓLO sobre jchernandez-portfolio/precios-supermercados-sps.
 // - No expone ningún endpoint: fetch() responde 404.
@@ -17,16 +20,33 @@ export const OWNER = "jchernandez-portfolio";
 export const REPO = "precios-supermercados-sps";
 export const WORKFLOW = "precios-supermercados-sps-la-colonia-mvp-update.yml";
 export const CRON = "17 11 * * *";
+// Cloudflare numera los días 1=domingo; con nombres no hay ambigüedad.
+export const EXTRA_CRON = "7 1 * * FRI,SAT";
+const EXTRA_UTC_HOUR = 1;
+// Día UTC (0=domingo) -> cadenas. 01:07 UTC del viernes es jueves 19:07 aquí.
+const EXTRA_BY_UTC_DAY = { 5: "la_colonia_y_colonial", 6: "la_colonia" };
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW}/dispatches`;
 const MAX_ATTEMPTS = 3;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export async function dispatchDaily(env, { fetchImpl = fetch, wait = sleep, retryDelayMs = 20000 } = {}) {
+// "todas" = corte diario; otra cadena = captura extra; null = no toca nada.
+export function retailersFor(scheduledTime) {
+  const when = new Date(scheduledTime);
+  if (when.getUTCHours() !== EXTRA_UTC_HOUR) return "todas";
+  return EXTRA_BY_UTC_DAY[when.getUTCDay()] ?? null;
+}
+
+export async function dispatchDaily(
+  env,
+  { retailers = "todas", fetchImpl = fetch, wait = sleep, retryDelayMs = 20000 } = {},
+) {
   const token = env && env.GITHUB_DISPATCH_TOKEN;
   if (typeof token !== "string" || token.trim() === "") {
     throw new Error("daily_trigger_token_missing");
   }
+  const inputs = { live_read_only_authorized: "true" };
+  if (retailers !== "todas") inputs.cadenas = retailers;
   let lastStatus = "none";
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     let response;
@@ -40,7 +60,7 @@ export async function dispatchDaily(env, { fetchImpl = fetch, wait = sleep, retr
           "user-agent": "precios-sps-daily-trigger",
           "x-github-api-version": "2022-11-28",
         },
-        body: JSON.stringify({ ref: "main", inputs: { live_read_only_authorized: "true" } }),
+        body: JSON.stringify({ ref: "main", inputs }),
       });
     } catch (error) {
       lastStatus = "network_error";
@@ -60,8 +80,14 @@ export async function dispatchDaily(env, { fetchImpl = fetch, wait = sleep, retr
 
 export default {
   async scheduled(controller, env, ctx) {
-    const work = dispatchDaily(env).then(
-      (result) => console.log(JSON.stringify({ event: "daily_trigger_dispatched", cron: controller.cron, ...result })),
+    const retailers = retailersFor(controller.scheduledTime);
+    if (retailers === null) {
+      console.log(JSON.stringify({ event: "daily_trigger_skipped", cron: controller.cron }));
+      return;
+    }
+    const work = dispatchDaily(env, { retailers }).then(
+      (result) =>
+        console.log(JSON.stringify({ event: "daily_trigger_dispatched", cron: controller.cron, retailers, ...result })),
       (error) => {
         console.error(JSON.stringify({ event: "daily_trigger_failed", cron: controller.cron, error: String(error.message || error) }));
         throw error;

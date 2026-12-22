@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import worker, { CRON, dispatchDaily, OWNER, REPO, WORKFLOW } from "../worker.mjs";
+import worker, { CRON, dispatchDaily, EXTRA_CRON, OWNER, REPO, retailersFor, WORKFLOW } from "../worker.mjs";
 
 const noWait = async () => {};
 
@@ -46,6 +46,19 @@ test("does not retry client errors and reports the status", async () => {
 
 test("fails closed without a token", async () => {
   await assert.rejects(dispatchDaily({}, { fetchImpl: async () => new Response(null, { status: 204 }) }), /token_missing/);
+});
+
+test("requests only the retailers that change prices on each evening", async () => {
+  // 01:07 UTC = 19:07 Honduras del día anterior.
+  assert.equal(retailersFor(Date.parse("2027-01-07T01:07:00Z")), null); // miércoles
+  assert.equal(retailersFor(Date.parse("2027-01-08T01:07:00Z")), "la_colonia_y_colonial"); // jueves
+  assert.equal(retailersFor(Date.parse("2027-01-09T01:07:00Z")), "la_colonia"); // viernes
+  assert.equal(retailersFor(Date.parse("2027-01-10T01:07:00Z")), null);
+  assert.equal(retailersFor(Date.parse("2027-01-08T11:17:00Z")), "todas");
+  assert.equal(EXTRA_CRON, "7 1 * * FRI,SAT");
+  const { impl, calls } = fakeFetch([204]);
+  await dispatchDaily({ GITHUB_DISPATCH_TOKEN: "tok" }, { retailers: "colonial", fetchImpl: impl, wait: noWait });
+  assert.deepEqual(JSON.parse(calls[0].init.body).inputs, { live_read_only_authorized: "true", cadenas: "colonial" });
 });
 
 test("exposes no public endpoint and runs at 11:17 UTC (05:17 Honduras)", async () => {

@@ -15,11 +15,11 @@ import pytest
 TRIGGER = Path(__file__).resolve().parents[1] / "edge" / "daily-trigger"
 
 
-def test_wrangler_config_runs_once_a_day_at_0743_utc_without_public_route() -> None:
+def test_wrangler_config_runs_daily_plus_three_evenings_without_public_route() -> None:
     config = json.loads((TRIGGER / "wrangler.json").read_text(encoding="utf-8"))
     assert config["name"] == "precios-sps-daily-trigger"
     assert config["main"] == "worker.mjs"
-    assert config["triggers"] == {"crons": ["17 11 * * *"]}
+    assert config["triggers"] == {"crons": ["17 11 * * *", "7 1 * * FRI,SAT"]}
     assert config["workers_dev"] is False
     assert "routes" not in config and "vars" not in config
 

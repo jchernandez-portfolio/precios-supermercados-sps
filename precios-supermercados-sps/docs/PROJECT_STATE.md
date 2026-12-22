@@ -97,7 +97,7 @@ TODO (no implementado por riesgo semántico):
 
 ## Frecuencia de actualización
 
-La información se actualiza **una sola vez al día**:
+La información se actualiza **una vez al día** con las seis cadenas, más una captura extra a las 19:07 los jueves (Colonial y La Colonia) y viernes (La Colonia; ver abajo):
 
 | Paso | Veces por día |
 | --- | --- |
@@ -108,6 +108,12 @@ La información se actualiza **una sola vez al día**:
 Además, `precios-supermercados-sps-turso-weekly-integrity.yml` lee Turso una vez por semana (domingo 04:23 de Honduras, `23 10 * * 0`) para las verificaciones completas de integridad, y `precios-supermercados-sps-pricesmart-specs-weekly.yml` captura especificaciones de fichas PriceSmart una vez por semana (sábado 10:37 de Honduras, `37 16 * * 6`, después del corte para no leer PriceSmart en paralelo; ver [Especificaciones PriceSmart](#especificaciones-pricesmart-semanal-2026-10-01)). No existen otros crons de este proyecto que hagan scraping o lean Turso. Los crons de GitHub `17 11` y `30 12` que aparecían en el monorepo pertenecen al proyecto Mundial 2026 (el `17 11 * * *` del corte diario vive en Cloudflare, no en GitHub).
 
 Evidencia del esquema de recuperación (#455 + #461 + #462): entre el **12 y el 21 de septiembre** hubo **10 cortes programados aceptados seguidos**. Sólo 3 pasaron en el primer intento; 6 necesitaron la primera recuperación y 1 la segunda. El mecanismo funciona, y a la vez muestra que el intento inicial falla con frecuencia por inestabilidad de las fuentes.
+
+Captura extra de la tarde (2026-12-22, requiere actualizar el Worker en Cloudflare): en 15 semanas (9 de septiembre a 21 de diciembre) La Colonia cambia precios sobre todo jueves y viernes (80 % fuera de temporada, 98 % en temporada alta) y Colonial los jueves (83 % y 41 %); el miércoles de Colonial sólo aparece en temporada navideña, por eso no se agrega. El Worker pide a las **19:07** (`7 1 * * FRI,SAT` UTC) sólo esas cadenas con el input `cadenas`: jueves Colonial y La Colonia, viernes La Colonia. El run se titula `Captura extra - …`; el operador y las especificaciones PriceSmart lo ignoran por ese prefijo. Hay pocos días comparables fuera de temporada: conviene repetir la medición a fines de febrero.
+
+Publicación sin depender de las escrituras de Turso (2026-12-22): Turso bloqueó escrituras a fin de mes el 27–31 de octubre, el 28–29 de noviembre y desde el 22 de diciembre, y la página quedaba con precios viejos. Ahora «Publicar analítica segura» busca las corridas diarias posteriores a la última guardada (`scripts/preparar_copia_local.py`). Si hay alguna pendiente, copia Turso a un SQLite temporal del runner (sólo lectura), aplica las capturas en orden con el mismo código de persistencia (`scripts/turso_local.py` responde el protocolo de Turso desde el archivo), refresca la homologación sobre la copia y exporta desde ahí. La copia se descarta con el runner y nunca se sube como artifact. Cargar esos días a Turso cuando se desbloquee es un paso aparte.
+
+Corridas dobles corregidas (2026-12-22): los crons del operador (08:17 y 12:17) llegaban a veces pasada la medianoche, no encontraban corte «de hoy» y lanzaban otro completo (8, 10-14 y 16 de diciembre). Ahora el día operativo va de 05:00 a 05:00.
 
 Recuperación vigente:
 
