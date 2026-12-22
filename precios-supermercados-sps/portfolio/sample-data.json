@@ -1,7 +1,7 @@
 {
   "comparison_policy": "fail_closed_strong_identity_and_commercial_consistency",
   "currency": "HNL",
-  "published_at_utc": "2026-12-21T12:08:56Z",
+  "published_at_utc": "2026-12-22T11:44:36Z",
   "row_count": 10,
   "rows": [
     {
@@ -347,8 +347,8 @@
     }
   ],
   "selection_rule": "highest_absolute_savings_within_safe_common_comparable_universe",
-  "source_as_of": "2026-12-21T12:05:33.644138Z",
-  "source_head_sha": "aba85ccc4ce9ae5cbe14ce9549f113ce7690d90e",
+  "source_as_of": "2026-12-22T11:38:39.825907Z",
+  "source_head_sha": "d332c99a3695bbe8f20cbfe8fb41430e2c9c6d0c",
   "source_schema": "rpi-consumer-mart/v2",
-  "source_workflow_run_id": 50796674925
+  "source_workflow_run_id": 51047791229
 }
