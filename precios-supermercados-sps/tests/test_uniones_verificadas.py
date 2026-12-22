@@ -94,12 +94,27 @@ def test_los_perfiles_quedan_listos_para_comparar() -> None:
     assert len({row.canonical_product_id for row in rows}) == 1
 
 
+def test_tambien_une_productos_que_se_venden_por_unidades(tmp_path: Path) -> None:
+    """Rasuradoras, pañales o bolsitas de té: el contenido oficial se cuenta en unidades."""
+    nombres = {"colonial": "GILLETTE Rasuradora UltraGrip8UN", "la_colonia": "Prestobarba Gillette Ultragrip 3 8Un",
+               "walmart": "Máquina de Afeitar Desechable Prestobarba Ultragrip3 - 8 Uds"}
+    path = tmp_path / "uniones.json"
+    path.write_text(json.dumps({"schema": "rpi-uniones-verificadas/v1", "aprobado_por": "human:x", "aprobado_utc": "x",
+                                "uniones": [{"gtin": MOSTAZA, "marca": "Gillette", "producto": "Ultragrip 3",
+                                             "valor": "8", "unidad": "unit", "fuente": "https://gillette.com.mx/",
+                                             "ofertas": nombres}]}), encoding="utf-8")
+    assert quedan(nombres, unions={}) != set(nombres)
+    assert quedan(nombres, unions=leer_uniones(path)) == set(nombres)
+
+
 def test_registro_del_repositorio_es_valido() -> None:
     uniones = leer_uniones(DEFAULT_PATH)
-    assert len(uniones) == 125
+    assert len(uniones) == 298
     # Revisadas y descartadas: pepperoni original/de pavo, galleta simple/ajonjolí, etc.
     assert not {"00037600398855", "00059290573732", "00041449301976", "00051500040065",
                 "00068437389082", "00036200219294"} & set(uniones)
+    # Segunda tanda: caja sola/paquete de 2, otro aroma, otra línea, tinte/retocador.
+    assert not {"00016000435094", "00037000800699", "07509552889598", "08901526566068"} & set(uniones)
 
 
 @pytest.mark.parametrize("cambio", [

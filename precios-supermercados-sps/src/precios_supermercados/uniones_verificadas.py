@@ -3,8 +3,9 @@
 Dos súper pueden vender el mismo código y rotularlo distinto ("Yellow mustard 14oz"
 contra "Mostaza Clásica 14 Oz"): el motor no lo puede saber por el texto y los deja en
 tarjetas separadas. ``config/homologation/uniones-verificadas-v1.json`` lista los
-códigos cuyo producto y contenido confirma una fuente independiente (USDA FoodData
-Central) y que una persona revisó.
+códigos cuyo producto y contenido confirma una fuente oficial (USDA FoodData Central o la
+página del fabricante con ese código) y que el dueño aprobó. El contenido va en g, ml o
+unidades (``unit``: pañales, rasuradoras, bolsitas de té).
 
 La aprobación cubre exactamente lo revisado: código + súper + nombre publicado. Si un
 súper cambia el nombre, esa oferta vuelve a las reglas normales. Módulo puro (sin red).
@@ -47,7 +48,7 @@ def _union(row: object, author: str, approved_at: str) -> UnionVerificada:
     if not isinstance(row, Mapping) or set(row) != _FIELDS:
         raise UnionVerificadaError("union_campos_invalidos")
     gtin = str(row["gtin"])
-    if row["unidad"] not in {"g", "ml"} or not str(row["fuente"]).startswith("https://"):
+    if row["unidad"] not in {"g", "ml", "unit"} or not str(row["fuente"]).startswith("https://"):
         raise UnionVerificadaError(f"union_dato_oficial_invalido:{gtin}")
     offers = row["ofertas"]
     if not isinstance(offers, Mapping) or len(offers) < 2 or not set(offers) <= set(EVIDENCE_STORES) \
