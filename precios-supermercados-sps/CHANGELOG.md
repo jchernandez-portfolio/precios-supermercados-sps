@@ -7,6 +7,7 @@ número son cambios directos. El detalle de cada incidente vive en
 
 ## 2026-12-22
 
+- Días que Turso no pudo guardar: el corte diario los carga solo, en orden y antes de guardar el suyo (`cargar_pendientes_turso.py`). Si Turso sigue bloqueado se detiene y el corte de hoy se suma a la cola; repetir la carga no cambia nada. Una captura nunca entra si su tienda ya tiene otra más nueva. Ensayo con 8 días reales y un bloqueo a mitad de corrida: base idéntica a la que nunca se bloqueó.
 - Copia de prueba de Súper Compras en Cloudflare: workflow manual que sube los mismos archivos de la app a un Worker de sólo archivos (`edge/pagina`), con pedido de no indexar. GitHub Pages sigue siendo la página oficial y los datos se siguen leyendo de `portfolio-data`.
 - La página se actualiza aunque Turso bloquee las escrituras: si la última corrida diaria no se guardó, la publicación copia Turso a un SQLite temporal, le aplica en orden las capturas pendientes y publica desde ahí. No escribe en Turso. Las capturas diarias se conservan 90 días en vez de 14 y hay un workflow manual para rescatar las que están por vencer.
 - Horarios por súper: el corte diario sigue a las 05:17 con las seis cadenas y se agrega una captura a las 19:07 sólo de las que cambian precios ese día (jueves Colonial y La Colonia, viernes La Colonia). El respaldo de GitHub que llegaba pasada la medianoche ya no lanza un segundo corte completo.

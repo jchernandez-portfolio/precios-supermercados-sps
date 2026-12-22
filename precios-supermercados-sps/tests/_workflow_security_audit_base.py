@@ -80,6 +80,10 @@ ALLOWED_JOB_PERMISSIONS = {
     HOMOLOGATION_REFRESH_WORKFLOW: {
         "daily-gate": {"actions": "read"},
     },
+    # El corte diario lee las capturas de los días que Turso no pudo guardar (2026-12-22).
+    MVP_UPDATE_WORKFLOW: {
+        "persist": {"contents": "read", "actions": "read"},
+    },
 }
 
 EXPECTED_TRIGGERS = {
