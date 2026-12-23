@@ -45,9 +45,10 @@ for linea in get("/robots.txt").splitlines():
         ultimo = k
 print("robots leído; reglas:", len(REGLAS))
 muestra = []
-for pagina in (1, 9, 18, 27, 36):
+for pagina in range(1, 38):
     p = json.loads(get(f"/products.json?limit=250&page={pagina}"))["products"]
-    muestra += p[:: max(1, len(p) // 8)][:8]
+    malos = [x for x in p if canonicalize_gtin(str(x["variants"][0].get("sku") or "").strip()) is None][:3]
+    muestra += malos + [x for x in p[:: max(1, len(p) // 7)] if x not in malos][:7]
 r, campos = Counter(), set()
 for n, p in enumerate(muestra):
     v = json.loads(get(f"/products/{p['handle']}.js"))["variants"]
@@ -64,18 +65,18 @@ for n, p in enumerate(muestra):
         r["sku válido"] += sv
         r["sku no válido"] += not sv
         r["sku no válido pero barcode válido"] += bv and not sv
-    if n < 4:
+    if n < 2:
         y = json.loads(get(f"/products/{p['handle']}.json"))["product"]["variants"]
         r["json: campo presente"] += sum("barcode" in x for x in y)
         r["json: con valor"] += sum(bool(x.get("barcode")) for x in y)
         h = get(f"/products/{p['handle']}")
         for w in ("barcode", "gtin", "ean13", "metafield", "application/ld+json"):
             r["html " + w] += len(re.findall(re.escape(w), h, re.I))
+        i = h.find(str(v[0]["sku"]))
+        while i >= 0:
+            print("contexto:", re.sub(r"\d", "#", re.sub(r"\s+", " ", h[max(0, i - 90):i + 30])))
+            i = h.find(str(v[0]["sku"]), i + 1)
         r["html: sku visible"] += bool(v[0].get("sku")) and str(v[0]["sku"]) in h
 print("campos .js:", sorted(campos))
 for k, n in r.items():
     print(k, n)
-inicio = get("/")
-for ruta in sorted(set(re.findall(r'src="(?:https?:)?//supercolonial\.com(/cdn/shop/t/\d+/assets/(?:firebase-\w+|script|main|global|test|head|plugins|lc-components)\.js[^"]*)"', inicio))):
-    js = get(ruta)
-    print("js", ruta.split("/")[-1].split("?")[0], {w: len(re.findall(w, js, re.I)) for w in ("barcode", "gtin", r"\bean\b", "codigo", "sku")})
