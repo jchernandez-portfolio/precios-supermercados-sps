@@ -28,6 +28,11 @@ repositorio** (es público): lo comprobado va a la base de datos (ver abajo). Aq
 
 Corte: catálogo del 22-dic-2026. El detalle está en las reglas 13 y 19 de `product-identity-standard-v1.md`.
 
+- **Colonial, revisado a fondo el 23-dic-2026.** `products.json`, que es lo que lee la captura diaria, no incluye el campo
+  `barcode`; por eso no servía para saber si existía. Está en la ficha de cada producto (`/products/<nombre>.js`): en 332
+  fichas de todo el catálogo viene siempre vacío. Tampoco hay otro código en la página, las descripciones ni los
+  programas propios del sitio que se leyeron. El código está en el `sku`: 8,469 de 9,181 son GS1 válidos (al azar sería
+  cerca del 10 %) y 4,090 son iguales a uno que publica Walmart, Paiz o La Colonia.
 - Que el último dígito sea correcto **no prueba nada en Comisariato**: lo calcula el programa.
 - Un código derivado o reconstruido queda respaldado si otra cadena o una fuente oficial tiene el mismo. De los 5,533 que
   sólo aparecen en Colonial o sólo en Comisariato, 1,785 están en una fuente oficial y **3,748 siguen sin respaldo**.

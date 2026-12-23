@@ -61,7 +61,8 @@ def declared_barcode(value: object) -> str | None:
 def gtin_from_sku(value: object) -> str | None:
     """SKU Colonial aceptado como GTIN (aprobado 2026-10-01) sólo si es GS1 válido.
 
-    La captura completa 2026-08-30 tiene ``barcode=null`` en las 9,205 variantes y
+    ``products.json`` no incluye ``barcode``; la ficha ``.js`` sí, siempre vacío
+    (332 fichas, 2026-12-23). En la captura completa 2026-08-30 (9,205 variantes)
     el código UPC/EAN vive en ``sku``: 8,501 SKU pasan el check digit (al azar
     pasaría ~10%). Se acepta sólo un SKU recortado, todo dígitos, de longitud
     8/12/13/14 y con check digit válido; cualquier otro SKU nunca produce GTIN.
