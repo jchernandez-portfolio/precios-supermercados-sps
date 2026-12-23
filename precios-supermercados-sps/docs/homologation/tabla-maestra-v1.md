@@ -20,8 +20,8 @@ repositorio** (es público): se entrega aparte. Aquí van las reglas, el avance 
 
 - Página o tienda oficial de la marca que muestre el código de barras.
 - USDA FoodData Central, openFDA y NIH (EE. UU.).
-- Listas de gobiernos estatales de EE. UU.: WIC (Minnesota, Oregón, Nebraska, Utah, California y
-  Carolina del Norte) y licores de Iowa.
+- Listas de gobiernos: WIC (Minnesota, Oregón, Nebraska, Utah, California y Carolina del Norte) y licores
+  de Iowa (EE. UU.), Columbia Británica y Quebec (Canadá).
 
 Open Food Facts es de la comunidad: orienta, pero no verifica.
 
@@ -41,12 +41,12 @@ Open Food Facts es de la comunidad: orienta, pero no verifica.
 
 | Estado | Códigos | En 2 o más cadenas |
 | --- | ---: | ---: |
-| Verificado | 4,130 | 1,103 |
-| Para agregar, completo | 131 | 2 |
-| Para agregar, sin tamaño | 17 | 0 |
-| Por confirmar, con tamaño | 1,837 | 868 |
-| Por confirmar, sin tamaño | 3,260 | 1,588 |
-| Sin datos oficiales | 16,132 | 3,139 |
+| Verificado | 4,310 | 1,151 |
+| Para agregar, completo | 136 | 2 |
+| Para agregar, sin tamaño | 15 | 0 |
+| Por confirmar, con tamaño | 1,800 | 851 |
+| Por confirmar, sin tamaño | 3,268 | 1,594 |
+| Sin datos oficiales | 15,978 | 3,102 |
 | **Total** | **25,507** | **6,700** |
 
 ### Resultado de la fase 1
@@ -64,28 +64,39 @@ Ningún código cambió de estado: la fase corrige cómo está escrito, no lo qu
 Un mismo código puede estar en varias filas. De los completos, 4,438 cuentan como 1 unidad porque se venden por
 pieza y la tabla no decía otra cantidad.
 
-Pendientes: 21,246. Las fuentes masivas (USDA, openFDA, NIH, Open Food Facts) ya se cruzaron con los
+Pendientes: 21,061. Las fuentes masivas (USDA, openFDA, NIH, Open Food Facts) ya se cruzaron con los
 25,507 códigos. La búsqueda marca por marca fue la que empezó por los que están en varias cadenas.
 
 Verificados según el origen del código: EE. UU. y Canadá 32 %, México 9 %, Centroamérica casi 0 %. Las
 marcas de la región casi nunca publican el código de barras; por eso ahí hace falta otra vía.
 
-## Plan para los 21,246 pendientes
+### Avance de la fase 3 (23-dic-2026)
+
+183 códigos nuevos con fuente oficial, leyendo los sitios de las marcas y dos listas de licores de Canadá. A otros
+2 que ya la tenían se les completó el tamaño.
+
+- **Publican código y contenido:** Kraft Heinz, Nivea, Curitas, Trust, Pedigree México, Clorox (EE. UU.), Finish,
+  Armor All, Chef Craft, Four Paws, Olay, Tesa y las listas de licores de Columbia Británica y Quebec.
+- **Publican el código, pero no el contenido:** Koleston, Wet n Wild, Glad, Herbal Essences y Smirnoff. Siguen por
+  confirmar.
+- La mayoría de los sitios leídos no muestra el código de barras o rechaza la lectura automática. No se insiste.
+
+## Plan para los 21,061 pendientes
 
 Cubre todos los códigos, estén en una cadena o en varias. Cada pendiente cae en uno de estos grupos:
 
 | Grupo | Códigos |
 | --- | ---: |
 | Marcas propias de Walmart | 2,576 |
-| Otras marcas, en 2 o más cadenas | 5,595 |
-| Otras marcas, en una sola cadena | 13,058 |
-| Para agregar, sin tamaño | 17 |
+| Otras marcas, en 2 o más cadenas | 5,547 |
+| Otras marcas, en una sola cadena | 12,923 |
+| Para agregar, sin tamaño | 15 |
 
 | Fase | Qué se hace | Alcance | Estado |
 | --- | --- | --- | --- |
 | 1 | **Estandarizar todo:** misma forma de escribir marca, producto, contenido y categoría; unidades donde corresponde; detectar marcas duplicadas y renglones vacíos. Lo no verificado queda marcado. | 25,507 | Hecha el 23-dic-2026 |
-| 2 | **Marcas propias de Walmart** (Mainstays, Great Value, Equate, Suli y otras): el dueño de la marca es la cadena, así que su ficha sería la fuente oficial, sólo para esas marcas. | 2,576 | Requiere aprobación del dueño |
-| 3 | **Empresa por empresa**, de la que más pendientes tiene a la que menos, sin importar en cuántas cadenas esté. Las 200 primeras reúnen cerca del 45 % y las 500 primeras cerca del 64 % de lo que no es marca propia de Walmart. | 18,653 | Avanzada en parte |
+| 2 | **Marcas propias de Walmart** (Mainstays, Great Value, Equate, Suli y otras): el dueño de la marca es la cadena, así que su ficha sería la fuente oficial, sólo para esas marcas. | 2,576 | Se dejó para después (decisión del dueño, 23-dic-2026) |
+| 3 | **Empresa por empresa**, de la que más pendientes tiene a la que menos, sin importar en cuántas cadenas esté. Las 200 primeras reúnen cerca del 45 % y las 500 primeras cerca del 64 % de lo que no es marca propia de Walmart. | 18,470 | En curso |
 | 4 | **GS1 (Verified by GS1):** prueba a mano con 30 códigos. Tope de 30 consultas al día; antes de usarlo en serio hay que leer sus condiciones completas. Sería sólo para comprobar, sin copiar sus textos. | 30 | En manos del dueño |
 | 5 | **Lo que quede:** decidir si la etiqueta del empaque cuenta como fuente oficial. Contactar fabricantes es la última opción. | Por medir | Requiere decisión |
 | 6 | **Mantenimiento:** códigos nuevos del catálogo entran estandarizados y las fuentes oficiales se vuelven a cruzar; sólo se guardan cambios, con historial. | Continuo | Pendiente |
