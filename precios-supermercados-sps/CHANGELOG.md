@@ -5,6 +5,10 @@ número son cambios directos. El detalle de cada incidente vive en
 [`docs/PROJECT_STATE.md`](docs/PROJECT_STATE.md) y el de cada error de datos en
 [`docs/calidad/errores-confirmados.csv`](docs/calidad/errores-confirmados.csv).
 
+## 2026-12-23
+
+- Documentación de la tabla maestra: reglas, fuentes oficiales aceptadas, avance (4,130 de 25,507 verificados) y plan para los 21,246 pendientes, en una o en varias cadenas (`docs/homologation/tabla-maestra-v1.md`).
+
 ## 2026-12-22
 
 - Copia de Cloudflare con sus propios datos: `armar_pagina_cloudflare.py` mete en el sitio los precios de las dos ciudades (huella comprobada) y las 77 fotos que aún venían de GitHub. Se publica sola al cambiar la app y al publicar precios nuevos, desde un trabajo aparte que sólo puede lanzar workflows; si falla, la página oficial no se afecta.

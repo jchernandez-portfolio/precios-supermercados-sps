@@ -1,0 +1,79 @@
+# Tabla maestra por código de barras
+
+Un renglón por código de barras con marca, producto y contenido escritos siempre igual. Sirve para que
+el mismo producto no salga repetido y para comparar lo que de verdad es igual. La tabla **no vive en este
+repositorio** (es público): se entrega aparte. Aquí van las reglas, el avance y el plan.
+
+## Reglas
+
+1. Sin código de barras no entra. Un código es un renglón; Walmart y Paiz cuentan como una cadena.
+2. **Verificado** exige una fuente oficial que muestre juntos el código, el producto y el contenido.
+   Que varias cadenas coincidan no basta.
+3. El nombre y la descripción que escriben las tiendas nunca son la verdad: sólo ayudan a ubicar el
+   producto y avisan cuando algo no cuadra.
+4. **Estandarizar no es verificar.** Todos los códigos deben quedar con el mismo formato; sólo los que
+   tienen respaldo oficial se marcan como verificados.
+5. Si la página de la marca confirma producto y contenido pero no el código, queda por confirmar.
+6. No se paga por datos, no se lee la foto como método y no se salta ningún bloqueo de un sitio.
+
+### Fuentes que cuentan como oficiales
+
+- Página o tienda oficial de la marca que muestre el código de barras.
+- USDA FoodData Central, openFDA y NIH (EE. UU.).
+- Listas de gobiernos estatales de EE. UU.: WIC (Minnesota, Oregón, Nebraska, Utah, California y
+  Carolina del Norte) y licores de Iowa.
+
+Open Food Facts es de la comunidad: orienta, pero no verifica.
+
+### Formato estándar
+
+- **Marca:** una sola forma de escribirla. **Producto:** tipo, variante y marca, en español.
+- **Contenido:** gramos o mililitros. Lo que se vende por pieza (pañales, rasuradoras, bolsitas de té,
+  artículos del hogar, ropa) va en unidades; ahí no "falta" el peso.
+
+## Avance (catálogo del 22-dic-2026, corte del 23-dic)
+
+| Estado | Códigos | En 2 o más cadenas |
+| --- | ---: | ---: |
+| Verificado | 4,130 | 1,103 |
+| Para agregar, completo | 131 | 2 |
+| Para agregar, sin tamaño | 17 | 0 |
+| Por confirmar, con tamaño | 1,837 | 868 |
+| Por confirmar, sin tamaño | 3,260 | 1,588 |
+| Sin datos oficiales | 16,132 | 3,139 |
+| **Total** | **25,507** | **6,700** |
+
+Pendientes: 21,246. Las fuentes masivas (USDA, openFDA, NIH, Open Food Facts) ya se cruzaron con los
+25,507 códigos. La búsqueda marca por marca fue la que empezó por los que están en varias cadenas.
+
+Verificados según el origen del código: EE. UU. y Canadá 32 %, México 9 %, Centroamérica casi 0 %. Las
+marcas de la región casi nunca publican el código de barras; por eso ahí hace falta otra vía.
+
+## Plan para los 21,246 pendientes
+
+Cubre todos los códigos, estén en una cadena o en varias. Cada pendiente cae en uno de estos grupos:
+
+| Grupo | Códigos |
+| --- | ---: |
+| Marcas propias de Walmart | 2,576 |
+| Otras marcas, en 2 o más cadenas | 5,595 |
+| Otras marcas, en una sola cadena | 13,058 |
+| Para agregar, sin tamaño | 17 |
+
+| Fase | Qué se hace | Alcance | Estado |
+| --- | --- | --- | --- |
+| 1 | **Estandarizar todo:** misma forma de escribir marca, producto, contenido y categoría; unidades donde corresponde; detectar marcas duplicadas y renglones vacíos (1,036 sin marca o sin nombre). Lo no verificado queda marcado. | 25,507 | Pendiente |
+| 2 | **Marcas propias de Walmart** (Mainstays, Great Value, Equate, Suli y otras): el dueño de la marca es la cadena, así que su ficha sería la fuente oficial, sólo para esas marcas. | 2,576 | Requiere aprobación del dueño |
+| 3 | **Empresa por empresa**, de la que más pendientes tiene a la que menos, sin importar en cuántas cadenas esté. Las 200 primeras reúnen cerca del 45 % y las 500 primeras cerca del 64 % de lo que no es marca propia de Walmart. | 18,653 | Avanzada en parte |
+| 4 | **GS1 (Verified by GS1):** prueba a mano con 30 códigos. Tope de 30 consultas al día; antes de usarlo en serio hay que leer sus condiciones completas. Sería sólo para comprobar, sin copiar sus textos. | 30 | En manos del dueño |
+| 5 | **Lo que quede:** decidir si la etiqueta del empaque cuenta como fuente oficial. Contactar fabricantes es la última opción. | Por medir | Requiere decisión |
+| 6 | **Mantenimiento:** códigos nuevos del catálogo entran estandarizados y las fuentes oficiales se vuelven a cruzar; sólo se guardan cambios, con historial. | Continuo | Pendiente |
+
+La meta de estandarizar el 100 % es alcanzable. Verificar el 100 % gratis no se puede prometer: depende
+de que exista una fuente oficial con el código. Cada fase se mide y se reporta antes de seguir.
+
+## Cómo llega a la página
+
+Los códigos repetidos ya revisados se unen con `config/homologation/uniones-verificadas-v1.json` (309 al
+23-dic-2026), que el motor aplica en cada refresco de homologación. Los nombres de la tabla todavía no se
+muestran en la página.
