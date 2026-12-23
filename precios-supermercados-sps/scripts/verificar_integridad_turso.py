@@ -42,6 +42,8 @@ OPTIONAL_COUNTED_TABLES = (
     "size_offer_evidence",
     "verified_products",
     "verified_product_changes",
+    "matched_products",
+    "matched_product_changes",
     "capture_membership",
 )
 DUPLICATE_OPEN_PERIODS_SQL = (

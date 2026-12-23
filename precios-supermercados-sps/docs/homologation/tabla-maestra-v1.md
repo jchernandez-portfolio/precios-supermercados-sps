@@ -23,7 +23,8 @@ repositorio** (es público): lo comprobado va a la base de datos (ver abajo). Aq
 - Listas de gobiernos: WIC (Minnesota, Oregón, Nebraska, Utah, California y Carolina del Norte) y licores
   de Iowa (EE. UU.), Columbia Británica y Quebec (Canadá).
 
-Open Food Facts es de la comunidad: orienta, pero no verifica.
+Open Food Facts es de la comunidad: orienta, pero no verifica. GS1 (consulta gratis) no sirve para esto: en cinco
+marcas de la región sólo mostró la empresa dueña del código, sin producto ni contenido.
 
 ### Formato estándar
 
@@ -118,6 +119,20 @@ fuente oficial pero les falta el tamaño. Lo que está por confirmar no entra.
 - **Pendiente:** la primera carga. Turso tiene bloqueadas las escrituras hasta que empiece enero de 2027 y cargar
   necesita el permiso del dueño. Escribe unas 4,500 filas; el tope mensual es de 10 millones.
 - La página todavía no lee esta tabla.
+
+### Coincidencias no oficiales (`matched_products`)
+
+Tabla aparte para códigos repetidos **sin fuente oficial** en los que coinciden tres cosas: el contenido que dicen dos o
+más cadenas, el del archivo maestro y el de Open Food Facts (o sus sitios hermanos de belleza, mascotas y hogar). El
+dueño aprobó el 23-dic-2026 trabajar 448; 415 pasaron también la revisión de nombre y marca y 33 siguen por confirmar.
+
+- **No son verificados** y no suman en el avance. En productos que sí tienen contenido oficial, la combinación acertó en
+  226 de 227; el nombre y la marca no tienen esa medición.
+- Un código con fuente oficial no entra, y si estaba sale en la siguiente carga de esta tabla. Quien lea ambas debe
+  preferir `verified_products`. El valor anterior queda en `matched_product_changes`.
+- Usa la misma carga manual: el campo `schema` del archivo decide la tabla y cada una rechaza los datos de la otra.
+- **Pendiente:** cargar los 415, después de los verificados y con otro permiso del dueño.
+- Open Food Facts tiene licencia abierta (ODbL): si estos datos se publican, hay que citar la fuente.
 
 ## Cómo llega a la página
 
