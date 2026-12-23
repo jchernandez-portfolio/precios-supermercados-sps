@@ -109,10 +109,14 @@ def test_tambien_une_productos_que_se_venden_por_unidades(tmp_path: Path) -> Non
 
 def test_registro_del_repositorio_es_valido() -> None:
     uniones = leer_uniones(DEFAULT_PATH)
-    assert len(uniones) == 298
+    assert len(uniones) == 309
     # Revisadas y descartadas: pepperoni original/de pavo, galleta simple/ajonjolí, etc.
     assert not {"00037600398855", "00059290573732", "00041449301976", "00051500040065",
                 "00068437389082", "00036200219294"} & set(uniones)
+    # Tercera tanda: tés por bolsitas, y contenido de listas oficiales de EE. UU. (Iowa, California).
+    assert (uniones["00072310001671"].decision.net_content_value, uniones["00072310001671"].decision.net_content_unit) \
+        == (Decimal(20), "unit")
+    assert uniones["00665072630144"].decision.net_content_value == Decimal(397)
     # Segunda tanda: caja sola/paquete de 2, otro aroma, otra línea, tinte/retocador.
     assert not {"00016000435094", "00037000800699", "07509552889598", "08901526566068"} & set(uniones)
 
