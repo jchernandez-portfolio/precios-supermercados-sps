@@ -1,0 +1,126 @@
+# Tabla maestra por código de barras
+
+Un renglón por código de barras con marca, producto y contenido escritos siempre igual. Sirve para que
+el mismo producto no salga repetido y para comparar lo que de verdad es igual. La tabla **no vive en este
+repositorio** (es público): lo comprobado va a la base de datos (ver abajo). Aquí van las reglas, el avance y el plan.
+
+## Reglas
+
+1. Sin código de barras no entra. Un código es un renglón; Walmart y Paiz cuentan como una cadena.
+2. **Verificado** exige una fuente oficial que muestre juntos el código, el producto y el contenido.
+   Que varias cadenas coincidan no basta.
+3. El nombre y la descripción que escriben las tiendas nunca son la verdad: sólo ayudan a ubicar el
+   producto y avisan cuando algo no cuadra.
+4. **Estandarizar no es verificar.** Todos los códigos deben quedar con el mismo formato; sólo los que
+   tienen respaldo oficial se marcan como verificados.
+5. Si la página de la marca confirma producto y contenido pero no el código, queda por confirmar.
+6. No se paga por datos, no se lee la foto como método y no se salta ningún bloqueo de un sitio.
+
+### Fuentes que cuentan como oficiales
+
+- Página o tienda oficial de la marca que muestre el código de barras.
+- USDA FoodData Central, openFDA y NIH (EE. UU.).
+- Listas de gobiernos: WIC (Minnesota, Oregón, Nebraska, Utah, California y Carolina del Norte) y licores
+  de Iowa (EE. UU.), Columbia Británica y Quebec (Canadá).
+
+Open Food Facts es de la comunidad: orienta, pero no verifica.
+
+### Formato estándar
+
+- **Marca:** una sola forma de escribirla. **Producto:** tipo, variante y marca, en español.
+- **Contenido:** gramos o mililitros. Lo que se vende por pieza (pañales, rasuradoras, bolsitas de té,
+  artículos del hogar, ropa) va en unidades; ahí no "falta" el peso.
+- **Palabras:** un solo término por tipo de producto (Pasta Dental, Gel de Baño, Ketchup, Bombillo, Rasuradora,
+  Toallas Sanitarias, Aromatizante, Camiseta). En plural lo que viene en cantidad (Galletas, Pañales). Sin tamaños
+  ni paréntesis en el nombre.
+- **Origen del nombre:** cada renglón dice si salió de una fuente oficial, de una sin confirmar o de la tabla
+  anterior, que casi siempre lo tomó del texto de la tienda.
+- **Marca por identificar** reemplaza a "Genérico" cuando no se sabe la marca.
+
+## Avance (catálogo del 22-dic-2026, corte del 23-dic)
+
+| Estado | Códigos | En 2 o más cadenas |
+| --- | ---: | ---: |
+| Verificado | 4,310 | 1,151 |
+| Para agregar, completo | 136 | 2 |
+| Para agregar, sin tamaño | 15 | 0 |
+| Por confirmar, con tamaño | 1,800 | 851 |
+| Por confirmar, sin tamaño | 3,268 | 1,594 |
+| Sin datos oficiales | 15,978 | 3,102 |
+| **Total** | **25,507** | **6,700** |
+
+### Resultado de la fase 1
+
+Ningún código cambió de estado: la fase corrige cómo está escrito, no lo que está comprobado.
+
+| Dato | Códigos |
+| --- | ---: |
+| Con marca, producto y contenido | 23,401 |
+| Sin contenido conocido | 1,864 |
+| Sin marca o con marca por identificar | 1,297 |
+| Sin nombre (no se llenan con el texto de las tiendas) | 1,018 |
+| Mismo nombre y contenido con distinto código, sin unir | 778 en 338 grupos |
+
+Un mismo código puede estar en varias filas. De los completos, 4,438 cuentan como 1 unidad porque se venden por
+pieza y la tabla no decía otra cantidad.
+
+Pendientes: 21,061. Las fuentes masivas (USDA, openFDA, NIH, Open Food Facts) ya se cruzaron con los
+25,507 códigos. La búsqueda marca por marca fue la que empezó por los que están en varias cadenas.
+
+Verificados según el origen del código: EE. UU. y Canadá 32 %, México 9 %, Centroamérica casi 0 %. Las
+marcas de la región casi nunca publican el código de barras; por eso ahí hace falta otra vía.
+
+### Avance de la fase 3 (23-dic-2026)
+
+183 códigos nuevos con fuente oficial, leyendo los sitios de las marcas y dos listas de licores de Canadá. A otros
+2 que ya la tenían se les completó el tamaño.
+
+- **Publican código y contenido:** Kraft Heinz, Nivea, Curitas, Trust, Pedigree México, Clorox (EE. UU.), Finish,
+  Armor All, Chef Craft, Four Paws, Olay, Tesa y las listas de licores de Columbia Británica y Quebec.
+- **Publican el código, pero no el contenido:** Koleston, Wet n Wild, Glad, Herbal Essences y Smirnoff. Siguen por
+  confirmar.
+- La mayoría de los sitios leídos no muestra el código de barras o rechaza la lectura automática. No se insiste.
+
+## Plan para los 21,061 pendientes
+
+Cubre todos los códigos, estén en una cadena o en varias. Cada pendiente cae en uno de estos grupos:
+
+| Grupo | Códigos |
+| --- | ---: |
+| Marcas propias de Walmart | 2,576 |
+| Otras marcas, en 2 o más cadenas | 5,547 |
+| Otras marcas, en una sola cadena | 12,923 |
+| Para agregar, sin tamaño | 15 |
+
+| Fase | Qué se hace | Alcance | Estado |
+| --- | --- | --- | --- |
+| 1 | **Estandarizar todo:** misma forma de escribir marca, producto, contenido y categoría; unidades donde corresponde; detectar marcas duplicadas y renglones vacíos. Lo no verificado queda marcado. | 25,507 | Hecha el 23-dic-2026 |
+| 2 | **Marcas propias de Walmart** (Mainstays, Great Value, Equate, Suli y otras): el dueño de la marca es la cadena, así que su ficha sería la fuente oficial, sólo para esas marcas. | 2,576 | Se dejó para después (decisión del dueño, 23-dic-2026) |
+| 3 | **Empresa por empresa**, de la que más pendientes tiene a la que menos, sin importar en cuántas cadenas esté. Las 200 primeras reúnen cerca del 45 % y las 500 primeras cerca del 64 % de lo que no es marca propia de Walmart. | 18,470 | En curso |
+| 4 | **GS1 (Verified by GS1):** prueba a mano con 30 códigos. Tope de 30 consultas al día; antes de usarlo en serio hay que leer sus condiciones completas. Sería sólo para comprobar, sin copiar sus textos. | 30 | En manos del dueño |
+| 5 | **Lo que quede:** decidir si la etiqueta del empaque cuenta como fuente oficial. Contactar fabricantes es la última opción. | Por medir | Requiere decisión |
+| 6 | **Mantenimiento:** códigos nuevos del catálogo entran estandarizados y las fuentes oficiales se vuelven a cruzar; sólo se guardan cambios, con historial. | Continuo | Pendiente |
+
+La meta de estandarizar el 100 % es alcanzable. Verificar el 100 % gratis no se puede prometer: depende
+de que exista una fuente oficial con el código. Cada fase se mide y se reporta antes de seguir.
+
+## Dónde se guarda
+
+Tabla `verified_products` en Turso: un renglón por código de barras, **sólo con lo que tiene fuente oficial** y
+está completo (marca, producto y contenido). Al 23-dic-2026 son 4,455 códigos listos para cargar; otros 6 tienen
+fuente oficial pero les falta el tamaño. Lo que está por confirmar no entra.
+
+- Cada carga compara y escribe **sólo lo que cambió**. El valor anterior queda en `verified_product_changes`.
+- Quitar códigos exige pedirlo expresamente; si el archivo viene incompleto, la carga se niega.
+- La carga es manual: workflow `precios-supermercados-sps-verified-products.yml` (sin marcar «guardar» sólo compara).
+  El archivo es privado: adjunto de una entrega en borrador, `productos-verificados`. **Nunca publicar ese
+  borrador**. En los registros sólo salen cantidades.
+- **Pendiente:** la primera carga. Turso tiene bloqueadas las escrituras hasta que empiece enero de 2027 y cargar
+  necesita el permiso del dueño. Escribe unas 4,500 filas; el tope mensual es de 10 millones.
+- La página todavía no lee esta tabla.
+
+## Cómo llega a la página
+
+Los códigos repetidos ya revisados se unen con `config/homologation/uniones-verificadas-v1.json` (309 al
+23-dic-2026), que el motor aplica en cada refresco de homologación. Los nombres de la tabla todavía no se
+muestran en la página.

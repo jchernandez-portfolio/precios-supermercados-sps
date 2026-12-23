@@ -183,6 +183,7 @@ PRECIOS_SPS_EVIDENCIA=descargar PYTHONPATH=precios-supermercados-sps/src pytest 
 - Arquitectura: [`docs/arquitectura.md`](docs/arquitectura.md)
 - Calidad de datos: [`docs/calidad/README.md`](docs/calidad/README.md)
 - Comparabilidad: [`docs/COMPARATOR-METHODOLOGY.md`](docs/COMPARATOR-METHODOLOGY.md)
+- Tabla maestra por código de barras (reglas, avance y plan): [`docs/homologation/tabla-maestra-v1.md`](docs/homologation/tabla-maestra-v1.md)
 - Identidad de producto: [`docs/homologation/product-identity-standard-v1.md`](docs/homologation/product-identity-standard-v1.md)
 - Catálogo y marts: [`docs/RPI-DATA-MART-DICTIONARY.md`](docs/RPI-DATA-MART-DICTIONARY.md)
 - Fotos: [`docs/super-compras-fotos.md`](docs/super-compras-fotos.md)

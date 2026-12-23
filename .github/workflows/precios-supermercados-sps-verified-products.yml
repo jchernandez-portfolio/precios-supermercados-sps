@@ -1,0 +1,87 @@
+name: Precios SPS - Guardar productos verificados
+
+# Guarda en Turso (`verified_products`) los productos con fuente oficial. Sólo manual.
+# El repositorio es público y el archivo es privado: vive como adjunto de una entrega
+# en BORRADOR (sólo la ven quienes pueden escribir en el repo) y aquí nunca se imprime
+# ni se sube como artifact. Leer borradores exige `contents: write`; ese token sólo lo
+# recibe el paso que descarga. La huella SHA-256 fija cuál archivo se aprobó.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: "Huella SHA-256 del archivo aprobado"
+        required: true
+        type: string
+      guardar:
+        description: "Guardar en la base (sin marcar: sólo compara)"
+        required: false
+        default: false
+        type: boolean
+      permitir_retiros:
+        description: "Permitir quitar códigos que ya no vienen en el archivo"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: precios-sps-verified-products
+  cancel-in-progress: false
+
+jobs:
+  save:
+    if: >-
+      ${{ github.repository == 'jchernandez-portfolio/precios-supermercados-sps' &&
+          github.ref == 'refs/heads/main' &&
+          (github.actor == 'Jchernand3z19' || github.actor == 'novawebstudio-HN') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: precios-supermercados-sps
+    env:
+      PYTHONPATH: ${{ github.workspace }}/precios-supermercados-sps/src
+    steps:
+      - name: Descargar revisión inmutable
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Configurar Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias fijadas
+        run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
+
+      - name: Descargar el archivo privado del borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          asset="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq \
+            '[.[] | select(.draft and .name == "productos-verificados") | .assets[] | select(.name == "productos-verificados.json.gz") | .id] | if length == 1 then .[0] else error("borrador_no_unico") end')"
+          gh api -H "Accept: application/octet-stream" \
+            "repos/$GITHUB_REPOSITORY/releases/assets/$asset" > "$RUNNER_TEMP/productos-verificados.json.gz"
+
+      - name: Comparar y guardar sólo lo que cambió
+        env:
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+          ARCHIVO_SHA256: ${{ inputs.sha256 }}
+          GUARDAR: ${{ inputs.guardar }}
+          PERMITIR_RETIROS: ${{ inputs.permitir_retiros }}
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ "$GUARDAR" = "true" ]; then extra+=(--apply); fi
+          if [ "$PERMITIR_RETIROS" = "true" ]; then extra+=(--allow-removals); fi
+          python scripts/guardar_productos_verificados.py --turso \
+            --file "$RUNNER_TEMP/productos-verificados.json.gz" --sha256 "$ARCHIVO_SHA256" "${extra[@]}"

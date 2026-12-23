@@ -96,6 +96,13 @@ dueño, `docs/calidad/ofertas-no-vistas.md`), 3,913 fotos heredadas TGU por veri
 títulos duplicados VTEX, implementar las 4 propuestas de #79, borrar ramas `rpi/*` ya
 fusionadas (requiere permiso del dueño), probar el escáner en un iPhone/Android reales.
 
+## Tabla maestra (dic-2026, prioridad actual)
+
+Leer `docs/homologation/tabla-maestra-v1.md` antes de tocarla: reglas, fuentes aceptadas, avance y
+plan por fases. Lo esencial: sin código de barras no entra; verificado sólo con fuente oficial; el
+texto de las tiendas nunca es la verdad; estandarizar ≠ verificar. Fase 1 hecha (23-dic-2026). La tabla no se sube al
+repositorio (es público).
+
 ## Objetivo: Claude lee las imágenes, Gemini es respaldo
 
 - **Modo SESIÓN** (suscripción): Claude Code revisa fotos por tandas; el usuario aprueba

@@ -1,0 +1,173 @@
+"""Productos con fuente oficial, uno por código de barras (``verified_products``).
+
+Sólo entra lo comprobado: la página de la marca o una base de gobierno muestra
+juntos el código, el producto y el contenido. Lo que está por confirmar no se
+guarda. Se comparan huellas y se escriben únicamente las filas que cambiaron; el
+valor anterior queda en ``verified_product_changes``. El archivo de entrada es
+privado: nunca se versiona ni se imprime. Ver ``docs/homologation/tabla-maestra-v1.md``.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from collections.abc import Mapping, Sequence
+from datetime import date
+from decimal import Decimal, InvalidOperation
+
+from .identifiers import canonicalize_gtin
+from .product_master import MasterStore
+
+SCHEMA = "rpi-verified-products/v1"
+TABLE_NAME = "verified_products"
+CHANGES_TABLE = "verified_product_changes"
+UNITS = ("g", "ml", "unit")
+# Open Food Facts es de la comunidad y las tiendas no son fuente: no existen aquí.
+SOURCE_KINDS = ("brand_site", "usda", "government")
+CHUNK = 500
+MAX_PRODUCTS = 100_000
+
+_REQUIRED_TEXT = ("brand", "product_name", "category", "source_name")
+FIELDS = (
+    "canonical_gtin", "brand", "product_name", "net_content_value", "net_content_unit", "pack_count", "category",
+    "source_kind", "source_name", "source_size", "source_url", "verified_on",
+)
+TABLE_SQL = f"""CREATE TABLE IF NOT EXISTS {TABLE_NAME} (
+  canonical_gtin TEXT PRIMARY KEY CHECK(length(canonical_gtin)=14),
+  brand TEXT NOT NULL, product_name TEXT NOT NULL,
+  net_content_value TEXT NOT NULL, net_content_unit TEXT NOT NULL CHECK(net_content_unit IN ('g','ml','unit')),
+  pack_count INTEGER NOT NULL CHECK(pack_count>=1), category TEXT NOT NULL,
+  source_kind TEXT NOT NULL CHECK(source_kind IN ('brand_site','usda','government')),
+  source_name TEXT NOT NULL, source_size TEXT NOT NULL, source_url TEXT NOT NULL, verified_on TEXT NOT NULL,
+  row_hash TEXT NOT NULL, created_at_utc TEXT NOT NULL, updated_at_utc TEXT NOT NULL
+) WITHOUT ROWID"""
+CHANGES_SQL = f"""CREATE TABLE IF NOT EXISTS {CHANGES_TABLE} (
+  canonical_gtin TEXT NOT NULL, changed_at_utc TEXT NOT NULL,
+  action TEXT NOT NULL CHECK(action IN ('changed','removed')), previous_json TEXT NOT NULL,
+  PRIMARY KEY(canonical_gtin, changed_at_utc)
+) WITHOUT ROWID"""
+_KEYS = "(SELECT value FROM json_each(?))"
+_PREVIOUS = "json_object(" + ",".join(f"'{name}',{name}" for name in FIELDS) + ")"
+HISTORY_SQL = (
+    f"INSERT INTO {CHANGES_TABLE}(canonical_gtin,changed_at_utc,action,previous_json) "
+    f"SELECT canonical_gtin,?,?,{_PREVIOUS} FROM {TABLE_NAME} WHERE canonical_gtin IN {_KEYS}"
+)
+DELETE_SQL = f"DELETE FROM {TABLE_NAME} WHERE canonical_gtin IN {_KEYS}"
+_STORED = (*FIELDS, "row_hash")
+UPSERT_SQL = (
+    f"INSERT INTO {TABLE_NAME}({','.join(_STORED)},created_at_utc,updated_at_utc) SELECT "
+    + ",".join(f"json_extract(value,'$.{name}')" for name in _STORED)
+    + ",?,? FROM json_each(?) WHERE true ON CONFLICT(canonical_gtin) DO UPDATE SET "
+    + ",".join(f"{name}=excluded.{name}" for name in (*_STORED[1:], "updated_at_utc"))
+)
+_VALUE_RE = re.compile(r"\d{1,9}(?:\.\d{1,3})?")
+
+Product = dict[str, object]
+
+
+class VerifiedProductsError(ValueError):
+    """El archivo no cumple el contrato; nada se guarda."""
+
+
+def _text(value: object) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def _product(item: object, position: int) -> Product:
+    def fail(reason: str) -> VerifiedProductsError:
+        # Sin el código ni el nombre: el registro de Actions es público.
+        return VerifiedProductsError(f"verified_product_invalid:{position}:{reason}")
+
+    if not isinstance(item, Mapping) or set(item) != set(FIELDS):
+        raise fail("fields")
+    gtin = item["canonical_gtin"]
+    if not isinstance(gtin, str) or canonicalize_gtin(gtin) != gtin:
+        raise fail("canonical_gtin")
+    for name in _REQUIRED_TEXT:
+        value = item[name]
+        if not isinstance(value, str) or not value.strip() or value != value.strip():
+            raise fail(name)
+    value = item["net_content_value"]
+    try:
+        positive = isinstance(value, str) and _VALUE_RE.fullmatch(value) is not None and Decimal(value) > 0
+    except InvalidOperation:  # pragma: no cover - la expresión ya lo impide
+        positive = False
+    if not positive:
+        raise fail("net_content_value")
+    if item["net_content_unit"] not in UNITS:
+        raise fail("net_content_unit")
+    pack = item["pack_count"]
+    if type(pack) is not int or pack < 1:
+        raise fail("pack_count")
+    if item["source_kind"] not in SOURCE_KINDS:
+        raise fail("source_kind")
+    if not isinstance(item["source_size"], str):
+        raise fail("source_size")
+    url = item["source_url"]
+    if not isinstance(url, str) or not re.fullmatch(r"https://[^\s/]+\S*", url):
+        raise fail("source_url")
+    try:
+        day = item["verified_on"]
+        if not isinstance(day, str) or date.fromisoformat(day).isoformat() != day:
+            raise ValueError
+    except ValueError as error:
+        raise fail("verified_on") from error
+    product = {name: item[name] for name in FIELDS}
+    product["row_hash"] = hashlib.sha256(_text(product).encode()).hexdigest()
+    return product
+
+
+def parse(text: str) -> list[Product]:
+    try:
+        document = json.loads(text)
+    except ValueError as error:
+        raise VerifiedProductsError("verified_products_json_invalid") from error
+    items = document.get("products") if isinstance(document, dict) else None
+    if not isinstance(items, list) or document.get("schema") != SCHEMA:
+        raise VerifiedProductsError("verified_products_schema_invalid")
+    if not 0 < len(items) <= MAX_PRODUCTS:
+        raise VerifiedProductsError("verified_products_count_invalid")
+    products = [_product(item, position) for position, item in enumerate(items)]
+    if len({product["canonical_gtin"] for product in products}) != len(products):
+        raise VerifiedProductsError("verified_products_repeated_gtin")
+    return products
+
+
+def _chunks(values: Sequence[object]) -> list[Sequence[object]]:
+    return [values[start : start + CHUNK] for start in range(0, len(values), CHUNK)]
+
+
+def sync(
+    store: MasterStore, products: Sequence[Product], *, now: str, apply: bool = False, allow_removals: bool = False
+) -> dict[str, object]:
+    """Deja la tabla igual al archivo escribiendo sólo lo distinto.
+
+    Cada lote de hasta 500 filas es una transacción; si uno falla, repetir la
+    corrida continúa donde quedó, porque lo ya guardado sale igual.
+    """
+    exists = store.query("SELECT name FROM sqlite_master WHERE type='table' AND name=?", (TABLE_NAME,))
+    current = dict(store.query(f"SELECT canonical_gtin,row_hash FROM {TABLE_NAME}")) if exists else {}
+    new = [product for product in products if product["canonical_gtin"] not in current]
+    changed = [
+        product for product in products
+        if product["canonical_gtin"] in current and current[product["canonical_gtin"]] != product["row_hash"]
+    ]
+    removed = sorted(set(current) - {product["canonical_gtin"] for product in products})
+    result: dict[str, object] = {
+        "products": len(products), "new": len(new), "changed": len(changed), "removed": len(removed),
+        "unchanged": len(products) - len(new) - len(changed), "dry_run": not apply, "written": False,
+    }
+    if removed and not allow_removals:
+        return {**result, "refused": "verified_products_would_remove_rows"}
+    if not apply or not (new or changed or removed):
+        return result
+    batches: list[list[tuple[str, str, tuple[object, ...]]]] = []
+    for chunk in _chunks([*new, *changed]):
+        before = _text([product["canonical_gtin"] for product in chunk if product["canonical_gtin"] in current])
+        batches.append([("history", HISTORY_SQL, (now, "changed", before)), ("upsert", UPSERT_SQL, (now, now, _text(chunk)))])
+    for chunk in _chunks(removed):
+        batches.append([("history", HISTORY_SQL, (now, "removed", _text(chunk))), ("delete", DELETE_SQL, (_text(chunk),))])
+    for index, steps in enumerate(batches):
+        schema = [("create_table", TABLE_SQL, ()), ("create_changes", CHANGES_SQL, ())] if index == 0 else []
+        store.write([("begin", "BEGIN IMMEDIATE", ()), *schema, *steps, ("commit", "COMMIT", ())])
+    return {**result, "written": True}
