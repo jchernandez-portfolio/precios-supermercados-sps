@@ -1,7 +1,7 @@
 {
  "schema": "rpi-uniones-verificadas/v1",
  "aprobado_por": "human:dueno",
- "aprobado_utc": "2026-12-22T23:22:00Z",
+ "aprobado_utc": "2026-12-23T04:12:00Z",
  "uniones": [
   {"gtin": "00011210000018", "marca": "TABASCO", "producto": "ORIGINAL FLAVOR PEPPER SAUCE", "valor": "59.15", "unidad": "ml", "fuente": "https://fdc.nal.usda.gov/food-search?query=11210000018", "ofertas": {"colonial": "TABASCO Salsa Picant Orig 59ml", "comisariato_los_andes": "Tabasco chile original 2z", "la_colonia": "Salsa Picante Tabasco 2 Oz"}},
   {"gtin": "00013000001212", "marca": "HEINZ", "producto": "HEINZ TOMATO KETCHUP VALUE SIZE, 64 OZ", "valor": "1814.37", "unidad": "g", "fuente": "https://fdc.nal.usda.gov/food-search?query=13000001212", "ofertas": {"comisariato_los_andes": "Heinz ketchup 64 oz", "paiz": "Salsa de Tomate Kétchup Heinz Botella - 1.8 kg", "walmart": "Salsa de Tomate Kétchup Heinz Botella - 1.8 kg"}},
