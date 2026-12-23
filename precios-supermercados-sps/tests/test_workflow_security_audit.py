@@ -114,7 +114,6 @@ base.ALLOWED_SECRET_REFERENCES[base.SIZE_DECISIONS_WORKFLOW] = {
 base.VERIFIED_PRODUCTS_WORKFLOW = "precios-supermercados-sps-verified-products.yml"
 base.EXPECTED_PERMISSIONS[base.VERIFIED_PRODUCTS_WORKFLOW] = {"contents": "read"}
 base.EXPECTED_TRIGGERS[base.VERIFIED_PRODUCTS_WORKFLOW] = {"workflow_dispatch"}
-base.ALLOWED_JOB_PERMISSIONS[base.VERIFIED_PRODUCTS_WORKFLOW] = {"save": {"contents": "write"}}
 base.ALLOWED_SECRET_REFERENCES[base.VERIFIED_PRODUCTS_WORKFLOW] = {
     base.TURSO_DATABASE_URL_SECRET,
     base.TURSO_AUTH_TOKEN_SECRET,
@@ -820,7 +819,7 @@ def test_identity_audit_is_manual_read_only_and_leaves_an_artifact() -> None:
             assert statement not in script.upper(), (name, statement)
 
 
-def test_verified_products_workflow_is_owner_only_and_keeps_the_file_private() -> None:
+def test_verified_products_workflow_is_owner_only_and_never_prints_the_data() -> None:
     path = base.WORKFLOW_DIR / base.VERIFIED_PRODUCTS_WORKFLOW
     workflow = base.load_workflow(path)
     job = base.jobs(workflow)["save"]
@@ -828,12 +827,11 @@ def test_verified_products_workflow_is_owner_only_and_keeps_the_file_private() -
     assert "(github.actor == 'Jchernand3z19' || github.actor == 'novawebstudio-HN')" in job["if"]
     assert job["if"].count("github.actor ==") == 2
     steps = base.steps(workflow)
-    # El repo es público: el archivo no sale como artifact ni se imprime, y sólo se acepta un borrador.
-    assert "upload-artifact" not in str(steps)
-    (download,) = [step for step in steps if "GH_TOKEN" in str(step.get("env", {}))]
-    assert "select(.draft and" in download["run"] and "TURSO" not in str(download["env"])
+    # El repo es público y Actions imprime `env` y los comandos: `datos` sólo se lee del archivo del evento.
+    raw = path.read_text(encoding="utf-8")
+    assert "inputs.datos" not in raw and "toJSON" not in raw and "upload-artifact" not in raw
     (save,) = [step for step in steps if "TURSO_AUTH_TOKEN" in str(step.get("env", {}))]
-    assert "guardar_productos_verificados.py --turso" in save["run"] and "--sha256" in save["run"]
+    assert 'guardar_productos_verificados.py --turso --event "$GITHUB_EVENT_PATH"' in save["run"]
     assert all("inputs." not in str(step.get("run", "")) for step in steps)
     assert 'if [ "$GUARDAR" = "true" ]; then extra+=(--apply); fi' in save["run"]
 
