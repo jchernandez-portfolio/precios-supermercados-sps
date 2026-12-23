@@ -111,10 +111,10 @@ está completo (marca, producto y contenido). Al 23-dic-2026 son 4,455 códigos 
 fuente oficial pero les falta el tamaño. Lo que está por confirmar no entra.
 
 - Cada carga compara y escribe **sólo lo que cambió**. El valor anterior queda en `verified_product_changes`.
-- Quitar códigos exige pedirlo expresamente; si el archivo viene incompleto, la carga se niega.
+- Cada envío es una parte y sólo toca los códigos que nombra; quitar uno exige pedirlo expresamente.
 - La carga es manual: workflow `precios-supermercados-sps-verified-products.yml` (sin marcar «guardar» sólo compara).
-  El archivo es privado: adjunto de una entrega en borrador, `productos-verificados`. **Nunca publicar ese
-  borrador**. En los registros sólo salen cantidades.
+  Los datos viven en un repositorio privado del dueño y viajan por partes como entrada de esa corrida: nunca se
+  imprimen y en los registros sólo salen cantidades. Las partes van de una en una.
 - **Pendiente:** la primera carga. Turso tiene bloqueadas las escrituras hasta que empiece enero de 2027 y cargar
   necesita el permiso del dueño. Escribe unas 4,500 filas; el tope mensual es de 10 millones.
 - La página todavía no lee esta tabla.

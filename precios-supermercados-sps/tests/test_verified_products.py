@@ -1,8 +1,8 @@
 """Tabla ``verified_products``: sólo datos con fuente oficial, sólo cambios, con historial."""
 from __future__ import annotations
 
+import base64
 import gzip
-import hashlib
 import json
 import sqlite3
 import sys
@@ -33,8 +33,8 @@ def row(gtin: str = A, **changes: object) -> dict[str, object]:
     return {**base, **changes}
 
 
-def payload(*rows: dict[str, object]) -> str:
-    return json.dumps({"schema": vp.SCHEMA, "products": list(rows)})
+def payload(*rows: dict[str, object], remove: tuple[str, ...] = ()) -> str:
+    return json.dumps({"schema": vp.SCHEMA, "products": list(rows), "remove": list(remove)})
 
 
 @pytest.fixture
@@ -75,15 +75,20 @@ def test_change_updates_only_that_row_and_keeps_the_previous_value(store: SQLite
     assert created.fetchone() == (T1,)
 
 
-def test_missing_codes_are_refused_unless_allowed_and_then_kept_in_history(store: SQLiteMasterStore) -> None:
+def test_a_part_never_touches_codes_it_does_not_name(store: SQLiteMasterStore) -> None:
+    vp.sync(store, vp.parse(payload(row(A))), now=T1, apply=True)
+    result = vp.sync(store, vp.parse(payload(row(B))), now=T2, apply=True)
+    assert (result["new"], result["removed"]) == (1, 0)
+    assert sorted(r[0] for r in saved(store)) == sorted([A, B])
+
+
+def test_removal_is_explicit_and_kept_in_history(store: SQLiteMasterStore) -> None:
     vp.sync(store, vp.parse(payload(row(A), row(B))), now=T1, apply=True)
-    only_a = vp.parse(payload(row(A)))
-    refused = vp.sync(store, only_a, now=T2, apply=True)
-    assert (refused["refused"], refused["written"]) == ("verified_products_would_remove_rows", False)
-    assert len(saved(store)) == 2
-    assert vp.sync(store, only_a, now=T2, apply=True, allow_removals=True)["removed"] == 1
+    part = vp.parse(payload(remove=(B, C)))  # C no está: no hace nada
+    assert vp.sync(store, part, now=T2, apply=True)["removed"] == 1
     assert [r[0] for r in saved(store)] == [A]
     assert [(r[0], r[2]) for r in saved(store, vp.CHANGES_TABLE)] == [(B, "removed")]
+    assert vp.sync(store, part, now=T2, apply=True)["written"] is False
 
 
 def test_failure_leaves_everything_as_it_was(store: SQLiteMasterStore) -> None:
@@ -110,7 +115,7 @@ def test_uncertain_or_malformed_data_never_enters(bad: dict[str, object]) -> Non
 
 
 def test_repeated_or_empty_files_are_refused() -> None:
-    for text in (payload(row(), row()), payload(), "{}", "x"):
+    for text in (payload(row(), row()), payload(), payload(row(), remove=(A,)), payload(remove=("1",)), "{}", "x"):
         with pytest.raises(vp.VerifiedProductsError):
             vp.parse(text)
 
@@ -121,14 +126,16 @@ def test_daily_guard_and_weekly_check_know_the_tables() -> None:
         assert table in integrity.OPTIONAL_COUNTED_TABLES
 
 
-def test_cli_checks_the_file_hash_and_prints_only_counts(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    source, database = tmp_path / "v.json.gz", tmp_path / "t.sqlite"
-    source.write_bytes(gzip.compress(payload(row()).encode()))
+def test_cli_reads_the_event_input_and_prints_only_counts(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    event, database = tmp_path / "event.json", tmp_path / "t.sqlite"
     sqlite3.connect(database).close()
-    digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    base = ["--sqlite", str(database), "--file", str(source), "--apply", "--sha256"]
-    assert cli.main([*base, "0" * 64]) == 1
-    assert cli.main([*base, digest]) == 0
+    base = ["--sqlite", str(database), "--event", str(event), "--apply"]
+    for bad in ("", "%%%", base64.b64encode(b"no es gzip").decode()):
+        event.write_text(json.dumps({"inputs": {"datos": bad}}))
+        assert cli.main(base) == 1
+    data = base64.b64encode(gzip.compress(payload(row()).encode())).decode()
+    event.write_text(json.dumps({"inputs": {"datos": data}}))
+    assert cli.main(base) == 0
     output = capsys.readouterr().out
     assert '"new": 1' in output
     assert A not in output and "Producto Marca" not in output  # el registro de Actions es público

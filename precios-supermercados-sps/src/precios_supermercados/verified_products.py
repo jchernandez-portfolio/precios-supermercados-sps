@@ -3,8 +3,9 @@
 Sólo entra lo comprobado: la página de la marca o una base de gobierno muestra
 juntos el código, el producto y el contenido. Lo que está por confirmar no se
 guarda. Se comparan huellas y se escriben únicamente las filas que cambiaron; el
-valor anterior queda en ``verified_product_changes``. El archivo de entrada es
-privado: nunca se versiona ni se imprime. Ver ``docs/homologation/tabla-maestra-v1.md``.
+valor anterior queda en ``verified_product_changes``. Los datos de entrada son
+privados: nunca se versionan ni se imprimen. Pueden venir en partes: una parte sólo
+toca los códigos que nombra y quitar uno exige pedirlo en ``remove``. Ver ``docs/homologation/tabla-maestra-v1.md``.
 """
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ import hashlib
 import json
 import re
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
@@ -65,8 +67,14 @@ _VALUE_RE = re.compile(r"\d{1,9}(?:\.\d{1,3})?")
 Product = dict[str, object]
 
 
+@dataclass(frozen=True, slots=True)
+class Part:
+    products: tuple[Product, ...]
+    remove: tuple[str, ...]
+
+
 class VerifiedProductsError(ValueError):
-    """El archivo no cumple el contrato; nada se guarda."""
+    """Los datos no cumplen el contrato; nada se guarda."""
 
 
 def _text(value: object) -> str:
@@ -117,34 +125,37 @@ def _product(item: object, position: int) -> Product:
     return product
 
 
-def parse(text: str) -> list[Product]:
+def parse(text: str) -> Part:
     try:
         document = json.loads(text)
     except ValueError as error:
         raise VerifiedProductsError("verified_products_json_invalid") from error
-    items = document.get("products") if isinstance(document, dict) else None
-    if not isinstance(items, list) or document.get("schema") != SCHEMA:
+    if not isinstance(document, dict) or set(document) != {"schema", "products", "remove"}:
         raise VerifiedProductsError("verified_products_schema_invalid")
-    if not 0 < len(items) <= MAX_PRODUCTS:
+    items, remove = document["products"], document["remove"]
+    if document["schema"] != SCHEMA or not isinstance(items, list) or not isinstance(remove, list):
+        raise VerifiedProductsError("verified_products_schema_invalid")
+    if not 0 < len(items) + len(remove) <= MAX_PRODUCTS:
         raise VerifiedProductsError("verified_products_count_invalid")
-    products = [_product(item, position) for position, item in enumerate(items)]
-    if len({product["canonical_gtin"] for product in products}) != len(products):
+    products = tuple(_product(item, position) for position, item in enumerate(items))
+    if any(not isinstance(gtin, str) or canonicalize_gtin(gtin) != gtin for gtin in remove):
+        raise VerifiedProductsError("verified_products_remove_invalid")
+    if len({product["canonical_gtin"] for product in products} | set(remove)) != len(items) + len(remove):
         raise VerifiedProductsError("verified_products_repeated_gtin")
-    return products
+    return Part(products, tuple(remove))
 
 
 def _chunks(values: Sequence[object]) -> list[Sequence[object]]:
     return [values[start : start + CHUNK] for start in range(0, len(values), CHUNK)]
 
 
-def sync(
-    store: MasterStore, products: Sequence[Product], *, now: str, apply: bool = False, allow_removals: bool = False
-) -> dict[str, object]:
-    """Deja la tabla igual al archivo escribiendo sólo lo distinto.
+def sync(store: MasterStore, part: Part, *, now: str, apply: bool = False) -> dict[str, object]:
+    """Aplica una parte escribiendo sólo lo distinto.
 
     Cada lote de hasta 500 filas es una transacción; si uno falla, repetir la
     corrida continúa donde quedó, porque lo ya guardado sale igual.
     """
+    products = part.products
     exists = store.query("SELECT name FROM sqlite_master WHERE type='table' AND name=?", (TABLE_NAME,))
     current = dict(store.query(f"SELECT canonical_gtin,row_hash FROM {TABLE_NAME}")) if exists else {}
     new = [product for product in products if product["canonical_gtin"] not in current]
@@ -152,13 +163,11 @@ def sync(
         product for product in products
         if product["canonical_gtin"] in current and current[product["canonical_gtin"]] != product["row_hash"]
     ]
-    removed = sorted(set(current) - {product["canonical_gtin"] for product in products})
+    removed = sorted(set(current) & set(part.remove))
     result: dict[str, object] = {
         "products": len(products), "new": len(new), "changed": len(changed), "removed": len(removed),
         "unchanged": len(products) - len(new) - len(changed), "dry_run": not apply, "written": False,
     }
-    if removed and not allow_removals:
-        return {**result, "refused": "verified_products_would_remove_rows"}
     if not apply or not (new or changed or removed):
         return result
     batches: list[list[tuple[str, str, tuple[object, ...]]]] = []
