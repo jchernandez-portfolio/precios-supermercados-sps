@@ -2,7 +2,7 @@
 
 Un renglón por código de barras con marca, producto y contenido escritos siempre igual. Sirve para que
 el mismo producto no salga repetido y para comparar lo que de verdad es igual. La tabla **no vive en este
-repositorio** (es público): se entrega aparte. Aquí van las reglas, el avance y el plan.
+repositorio** (es público): lo comprobado va a la base de datos (ver abajo). Aquí van las reglas, el avance y el plan.
 
 ## Reglas
 
@@ -103,6 +103,21 @@ Cubre todos los códigos, estén en una cadena o en varias. Cada pendiente cae e
 
 La meta de estandarizar el 100 % es alcanzable. Verificar el 100 % gratis no se puede prometer: depende
 de que exista una fuente oficial con el código. Cada fase se mide y se reporta antes de seguir.
+
+## Dónde se guarda
+
+Tabla `verified_products` en Turso: un renglón por código de barras, **sólo con lo que tiene fuente oficial** y
+está completo (marca, producto y contenido). Al 23-dic-2026 son 4,455 códigos listos para cargar; otros 6 tienen
+fuente oficial pero les falta el tamaño. Lo que está por confirmar no entra.
+
+- Cada carga compara y escribe **sólo lo que cambió**. El valor anterior queda en `verified_product_changes`.
+- Quitar códigos exige pedirlo expresamente; si el archivo viene incompleto, la carga se niega.
+- La carga es manual: workflow `precios-supermercados-sps-verified-products.yml` (sin marcar «guardar» sólo compara).
+  El archivo es privado: adjunto de una entrega en borrador, `productos-verificados`. **Nunca publicar ese
+  borrador**. En los registros sólo salen cantidades.
+- **Pendiente:** la primera carga. Turso tiene bloqueadas las escrituras hasta que empiece enero de 2027 y cargar
+  necesita el permiso del dueño. Escribe unas 4,500 filas; el tope mensual es de 10 millones.
+- La página todavía no lee esta tabla.
 
 ## Cómo llega a la página
 

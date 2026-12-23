@@ -45,6 +45,8 @@ EXPECTED_TABLES = {"supermarkets", "locations", "products", "price_history", "sc
 # con su evidencia de foto por oferta (size_offer_evidence, motor v2.10)
 # y membresía de la última captura aceptada por contexto (capture_membership,
 # ofertas no vistas; la crea esta persistencia sólo con el interruptor activo).
+# También los productos con fuente oficial y su historial (verified_products,
+# verified_product_changes; los escribe sólo scripts/guardar_productos_verificados.py).
 OPTIONAL_DERIVED_TABLES = {
     "product_homologation_profiles",
     "master_products",
@@ -56,6 +58,8 @@ OPTIONAL_DERIVED_TABLES = {
     "pricesmart_product_specs",
     "size_decisions",
     "size_offer_evidence",
+    "verified_products",
+    "verified_product_changes",
     capture_membership.TABLE_NAME,
 }
 

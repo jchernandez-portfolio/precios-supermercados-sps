@@ -40,6 +40,8 @@ OPTIONAL_COUNTED_TABLES = (
     "pricesmart_product_specs",
     "size_decisions",
     "size_offer_evidence",
+    "verified_products",
+    "verified_product_changes",
     "capture_membership",
 )
 DUPLICATE_OPEN_PERIODS_SQL = (
