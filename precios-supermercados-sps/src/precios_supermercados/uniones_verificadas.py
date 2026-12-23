@@ -3,9 +3,10 @@
 Dos súper pueden vender el mismo código y rotularlo distinto ("Yellow mustard 14oz"
 contra "Mostaza Clásica 14 Oz"): el motor no lo puede saber por el texto y los deja en
 tarjetas separadas. ``config/homologation/uniones-verificadas-v1.json`` lista los
-códigos cuyo producto y contenido confirma una fuente oficial (USDA FoodData Central o la
-página del fabricante con ese código) y que el dueño aprobó. El contenido va en g, ml o
-unidades (``unit``: pañales, rasuradoras, bolsitas de té).
+códigos cuyo producto y contenido confirma una fuente oficial (USDA FoodData Central, la
+página del fabricante con ese código o la lista de un gobierno estatal de EE. UU.) y que el
+dueño aprobó. El contenido va en g, ml o unidades (``unit``: pañales, rasuradoras, bolsitas
+de té).
 
 La aprobación cubre exactamente lo revisado: código + súper + nombre publicado. Si un
 súper cambia el nombre, esa oferta vuelve a las reglas normales. Módulo puro (sin red).
