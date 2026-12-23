@@ -1,0 +1,21 @@
+name: TMP - Revisar código de barras de Colonial
+on:
+  push:
+    branches: [claude/cool-hamilton-49sj25]
+    paths: [".github/workflows/tmp-revisar-colonial.yml"]
+permissions:
+  contents: read
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: pip install --quiet requests==$(python3 -c "import re,glob;t=''.join(open(f).read() for f in glob.glob('precios-supermercados-sps/requirements*.txt'));print(re.search(r'requests==([\d.]+)',t)[1])")
+      - run: python3 scripts/revisar_codigo_colonial.py
+        working-directory: precios-supermercados-sps
+        env:
+          PYTHONPATH: src
+          PYTHONUNBUFFERED: "1"
