@@ -16,6 +16,22 @@ repositorio** (es público): lo comprobado va a la base de datos (ver abajo). Aq
 5. Si la página de la marca confirma producto y contenido pero no el código, queda por confirmar.
 6. No se paga por datos, no se lee la foto como método y no se salta ningún bloqueo de un sitio.
 
+### De dónde sale cada código de barras
+
+| Cadena | De dónde se toma | Programa | Códigos | Sólo ahí |
+| --- | --- | --- | ---: | ---: |
+| Walmart y Paiz | **Publicado:** campo `ean` del producto en walmart.com.hn y paiz.com.hn | `scrapers/walmart.py`, `scrapers/paiz.py` | 14,542 | 9,796 |
+| La Colonia | **Publicado:** campo `ean` del producto en lacolonia.com | `scrapers/la_colonia.py` | 8,269 | 3,478 |
+| Colonial | **Derivado:** su campo `barcode` viene vacío; se usa el `sku` sólo si es un código GS1 válido | `scrapers/colonial.py` | 7,471 | 2,849 |
+| Comisariato Los Andes | **Reconstruido:** su `code` trae el código sin el último dígito; el programa lo calcula | `scrapers/comisariato_los_andes.py` | 5,630 | 2,684 |
+| PriceSmart | No publica código de barras; sus productos no aportan códigos | `scrapers/pricesmart.py` | — | — |
+
+Corte: catálogo del 22-dic-2026. El detalle está en las reglas 13 y 19 de `product-identity-standard-v1.md`.
+
+- Que el último dígito sea correcto **no prueba nada en Comisariato**: lo calcula el programa.
+- Un código derivado o reconstruido queda respaldado si otra cadena o una fuente oficial tiene el mismo. De los 5,533 que
+  sólo aparecen en Colonial o sólo en Comisariato, 1,785 están en una fuente oficial y **3,748 siguen sin respaldo**.
+
 ### Fuentes que cuentan como oficiales
 
 - Página o tienda oficial de la marca que muestre el código de barras.
