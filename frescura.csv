@@ -659,3 +659,14 @@ fecha,ciudad,supermercado,sucursal,ultima_captura,horas_de_atraso,estado
 2026-12-22,Tegucigalpa,PriceSmart,pricesmart_tgu,2026-12-22T11:19:04Z,7,Al día
 2026-12-22,Tegucigalpa,Paiz,paiz_tgu_multiplaza,2026-12-22T11:22:15Z,7,Al día
 2026-12-22,Tegucigalpa,Paiz,paiz_tgu_proceres,2026-12-22T11:26:10Z,7,Al día
+2026-12-23,San Pedro Sula,La Colonia,la_colonia_sps,2026-12-22T11:27:27Z,11,Al día
+2026-12-23,San Pedro Sula,Colonial,colonial_sps,2026-12-22T11:26:20Z,11,Al día
+2026-12-23,San Pedro Sula,Walmart,walmart_sps,2026-12-22T11:23:40Z,11,Al día
+2026-12-23,San Pedro Sula,PriceSmart,pricesmart_sps,2026-12-22T11:18:36Z,11,Al día
+2026-12-23,San Pedro Sula,Los Andes,comisariato_los_andes_sps,2026-12-22T11:19:23.449333Z,11,Al día
+2026-12-23,Tegucigalpa,La Colonia,la_colonia_tgu,2026-12-22T11:37:08Z,11,Al día
+2026-12-23,Tegucigalpa,Walmart,walmart_tgu_ffaa,2026-12-22T11:29:26Z,11,Al día
+2026-12-23,Tegucigalpa,Walmart,walmart_tgu_el_sauce,2026-12-22T11:35:50Z,11,Al día
+2026-12-23,Tegucigalpa,PriceSmart,pricesmart_tgu,2026-12-22T11:19:04Z,11,Al día
+2026-12-23,Tegucigalpa,Paiz,paiz_tgu_multiplaza,2026-12-22T11:22:15Z,11,Al día
+2026-12-23,Tegucigalpa,Paiz,paiz_tgu_proceres,2026-12-22T11:26:10Z,11,Al día
