@@ -8,6 +8,7 @@ número son cambios directos. El detalle de cada incidente vive en
 ## 2026-12-23
 
 - Documentación de la tabla maestra: reglas, fuentes oficiales aceptadas, avance (4,130 de 25,507 verificados) y plan para los 21,246 pendientes, en una o en varias cadenas (`docs/homologation/tabla-maestra-v1.md`).
+- Tabla maestra, fase 1 terminada: los 25,507 códigos quedan con el mismo formato; 23,401 tienen marca, producto y contenido. No cambia lo verificado (4,130).
 
 ## 2026-12-22
 

@@ -100,7 +100,7 @@ fusionadas (requiere permiso del dueño), probar el escáner en un iPhone/Androi
 
 Leer `docs/homologation/tabla-maestra-v1.md` antes de tocarla: reglas, fuentes aceptadas, avance y
 plan por fases. Lo esencial: sin código de barras no entra; verificado sólo con fuente oficial; el
-texto de las tiendas nunca es la verdad; estandarizar ≠ verificar. La tabla no se sube al
+texto de las tiendas nunca es la verdad; estandarizar ≠ verificar. Fase 1 hecha (23-dic-2026). La tabla no se sube al
 repositorio (es público).
 
 ## Objetivo: Claude lee las imágenes, Gemini es respaldo

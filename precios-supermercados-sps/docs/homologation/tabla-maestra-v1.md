@@ -30,6 +30,12 @@ Open Food Facts es de la comunidad: orienta, pero no verifica.
 - **Marca:** una sola forma de escribirla. **Producto:** tipo, variante y marca, en español.
 - **Contenido:** gramos o mililitros. Lo que se vende por pieza (pañales, rasuradoras, bolsitas de té,
   artículos del hogar, ropa) va en unidades; ahí no "falta" el peso.
+- **Palabras:** un solo término por tipo de producto (Pasta Dental, Gel de Baño, Ketchup, Bombillo, Rasuradora,
+  Toallas Sanitarias, Aromatizante, Camiseta). En plural lo que viene en cantidad (Galletas, Pañales). Sin tamaños
+  ni paréntesis en el nombre.
+- **Origen del nombre:** cada renglón dice si salió de una fuente oficial, de una sin confirmar o de la tabla
+  anterior, que casi siempre lo tomó del texto de la tienda.
+- **Marca por identificar** reemplaza a "Genérico" cuando no se sabe la marca.
 
 ## Avance (catálogo del 22-dic-2026, corte del 23-dic)
 
@@ -42,6 +48,21 @@ Open Food Facts es de la comunidad: orienta, pero no verifica.
 | Por confirmar, sin tamaño | 3,260 | 1,588 |
 | Sin datos oficiales | 16,132 | 3,139 |
 | **Total** | **25,507** | **6,700** |
+
+### Resultado de la fase 1
+
+Ningún código cambió de estado: la fase corrige cómo está escrito, no lo que está comprobado.
+
+| Dato | Códigos |
+| --- | ---: |
+| Con marca, producto y contenido | 23,401 |
+| Sin contenido conocido | 1,864 |
+| Sin marca o con marca por identificar | 1,297 |
+| Sin nombre (no se llenan con el texto de las tiendas) | 1,018 |
+| Mismo nombre y contenido con distinto código, sin unir | 778 en 338 grupos |
+
+Un mismo código puede estar en varias filas. De los completos, 4,438 cuentan como 1 unidad porque se venden por
+pieza y la tabla no decía otra cantidad.
 
 Pendientes: 21,246. Las fuentes masivas (USDA, openFDA, NIH, Open Food Facts) ya se cruzaron con los
 25,507 códigos. La búsqueda marca por marca fue la que empezó por los que están en varias cadenas.
@@ -62,7 +83,7 @@ Cubre todos los códigos, estén en una cadena o en varias. Cada pendiente cae e
 
 | Fase | Qué se hace | Alcance | Estado |
 | --- | --- | --- | --- |
-| 1 | **Estandarizar todo:** misma forma de escribir marca, producto, contenido y categoría; unidades donde corresponde; detectar marcas duplicadas y renglones vacíos (1,036 sin marca o sin nombre). Lo no verificado queda marcado. | 25,507 | Pendiente |
+| 1 | **Estandarizar todo:** misma forma de escribir marca, producto, contenido y categoría; unidades donde corresponde; detectar marcas duplicadas y renglones vacíos. Lo no verificado queda marcado. | 25,507 | Hecha el 23-dic-2026 |
 | 2 | **Marcas propias de Walmart** (Mainstays, Great Value, Equate, Suli y otras): el dueño de la marca es la cadena, así que su ficha sería la fuente oficial, sólo para esas marcas. | 2,576 | Requiere aprobación del dueño |
 | 3 | **Empresa por empresa**, de la que más pendientes tiene a la que menos, sin importar en cuántas cadenas esté. Las 200 primeras reúnen cerca del 45 % y las 500 primeras cerca del 64 % de lo que no es marca propia de Walmart. | 18,653 | Avanzada en parte |
 | 4 | **GS1 (Verified by GS1):** prueba a mano con 30 códigos. Tope de 30 consultas al día; antes de usarlo en serio hay que leer sus condiciones completas. Sería sólo para comprobar, sin copiar sus textos. | 30 | En manos del dueño |
