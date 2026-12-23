@@ -11,6 +11,7 @@ número son cambios directos. El detalle de cada incidente vive en
 - Tabla maestra, fase 1 terminada: los 25,507 códigos quedan con el mismo formato; 23,401 tienen marca, producto y contenido. No cambia lo verificado (4,130).
 - Tabla maestra, fase 3 en curso: 183 códigos nuevos con fuente oficial, sacados de páginas de las marcas y listas de licores de Canadá; 4,310 de 25,507 verificados.
 - Tabla `verified_products` para guardar en la base sólo los productos con fuente oficial, con historial de cambios (`verified_product_changes`) y carga manual. Sin cargar todavía: Turso bloquea escrituras hasta enero.
+- Tabla `matched_products` (con historial `matched_product_changes`) para los códigos sin fuente oficial en que coinciden dos o más cadenas, el archivo maestro y Open Food Facts. Va aparte de `verified_products`: el archivo decide la tabla, cada una rechaza los datos de la otra y un código oficial nunca entra. Sin cargar todavía.
 
 ## 2026-12-22
 

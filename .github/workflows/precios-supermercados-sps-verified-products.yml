@@ -1,6 +1,7 @@
 name: Precios SPS - Guardar productos verificados
 
-# Guarda en Turso (`verified_products`) los productos con fuente oficial. Sólo manual.
+# Guarda en Turso los productos con fuente oficial (`verified_products`) o, aparte, las
+# coincidencias no oficiales (`matched_products`); lo decide el archivo. Sólo manual.
 # El repositorio es público y los datos son privados: llegan en la entrada `datos` y el
 # script los lee del archivo del evento. Nunca pasan por `env` ni por el comando (Actions
 # los imprimiría) ni se suben como artifact. Cada envío es una parte (tope de GitHub:
