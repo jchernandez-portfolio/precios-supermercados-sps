@@ -119,10 +119,11 @@ def main():
     p.add_argument("codigos", type=Path)
     p.add_argument("salida", type=Path)
     p.add_argument("--limite", type=int)
+    p.add_argument("--desde", type=int, default=0, help="cuántos códigos del inicio ya se buscaron antes")
     p.add_argument("--minutos", type=int, default=300)
     a = p.parse_args()
     clave = limpia_clave(os.environ.get("EAN_DB_JWT", ""))
-    codigos = [c["consulta"] for c in json.loads(gzip.decompress(a.codigos.read_bytes()))["codigos"]]
+    codigos = [c["consulta"] for c in json.loads(gzip.decompress(a.codigos.read_bytes()))["codigos"]][a.desde:]
     salida = a.salida
     r = buscar(codigos, salida, cliente(clave), limite=a.limite, hasta=time.monotonic() + a.minutos * 60)
     print(r, "| avance:", len(leidos(salida)), "de", len(codigos))

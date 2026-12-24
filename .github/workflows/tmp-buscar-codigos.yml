@@ -16,7 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     env:
-      LIMITE: "20"
+      DESDE: "20"
+      LIMITE: "3000"
       PYTHONPATH: ${{ github.workspace }}/precios-supermercados-sps/src
       PYTHONUNBUFFERED: "1"
     steps:
@@ -34,7 +35,7 @@ jobs:
       - name: Buscar
         env:
           EAN_DB_JWT: ${{ secrets.EAN_DB_JWT }}
-        run: python3 precios-supermercados-sps/scripts/buscar_codigos.py "$RUNNER_TEMP/codigos.json.gz" "$RUNNER_TEMP/respuestas.jsonl" --limite "$LIMITE"
+        run: python3 precios-supermercados-sps/scripts/buscar_codigos.py "$RUNNER_TEMP/codigos.json.gz" "$RUNNER_TEMP/respuestas.jsonl" --desde "$DESDE" --limite "$LIMITE"
       - name: Cifrar
         if: always()
         run: |
