@@ -1,42 +1,9 @@
 {
   "comparison_policy": "fail_closed_strong_identity_and_commercial_consistency",
   "currency": "HNL",
-  "published_at_utc": "2026-12-24T20:19:30Z",
+  "published_at_utc": "2026-12-24T23:24:37Z",
   "row_count": 10,
   "rows": [
-    {
-      "best_price": "272.20",
-      "best_supermarket_id": "la_colonia",
-      "canonical_gtin": "00085000020456",
-      "canonical_product_id": "prod_gtin_00085000020456",
-      "highest_price": "343.20",
-      "offers": [
-        {
-          "current_price": "272.20",
-          "is_best_price": true,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Barefoot",
-          "source_category": "Bebidas",
-          "source_name": "Vino Barefoot Pink Moscato de 750ML Vino Barefoot Pink Moscato 750 mL",
-          "source_presentation": "750 mL",
-          "source_record_id": "la_colonia:7168",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "343.20",
-          "is_best_price": false,
-          "location_id": "walmart_sps",
-          "source_brand": "BAREFOOT",
-          "source_category": "Bebidas",
-          "source_name": "Vino Barefoot Pink Moscato - 750ml",
-          "source_presentation": null,
-          "source_record_id": "walmart:61379",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "71.00",
-      "savings_vs_highest_pct": "20.69"
-    },
     {
       "best_price": "180.00",
       "best_supermarket_id": "walmart",
@@ -333,6 +300,39 @@
       ],
       "savings_vs_highest": "22.25",
       "savings_vs_highest_pct": "5.07"
+    },
+    {
+      "best_price": "175.20",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "00099176231813",
+      "canonical_product_id": "prod_gtin_00099176231813",
+      "highest_price": "196.95",
+      "offers": [
+        {
+          "current_price": "196.95",
+          "is_best_price": false,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Suavitel",
+          "source_category": "Limpieza",
+          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera 1.9 L",
+          "source_presentation": "1.9 L",
+          "source_record_id": "la_colonia:3868",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "175.20",
+          "is_best_price": true,
+          "location_id": "walmart_sps",
+          "source_brand": "SUAVITEL",
+          "source_category": "Limpieza",
+          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera -1.9 L",
+          "source_presentation": null,
+          "source_record_id": "walmart:23045",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "21.75",
+      "savings_vs_highest_pct": "11.04"
     }
   ],
   "schema": "precios-sps-safe-portfolio-sample/v1",
@@ -347,8 +347,8 @@
     }
   ],
   "selection_rule": "highest_absolute_savings_within_safe_common_comparable_universe",
-  "source_as_of": "2026-12-24T20:16:25.649343Z",
+  "source_as_of": "2026-12-24T23:21:53.595354Z",
   "source_head_sha": "08f280e60ec3b154cb9ca0bb95a568ecb756a8b8",
   "source_schema": "rpi-consumer-mart/v2",
-  "source_workflow_run_id": 51659041536
+  "source_workflow_run_id": 51684918512
 }
