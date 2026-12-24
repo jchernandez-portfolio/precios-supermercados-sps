@@ -1,5 +1,5 @@
 name: TMP - Buscar códigos en EAN-DB
-# Temporal. El repositorio es público: la clave sólo vive en Secrets, en pantalla salen conteos
+# Temporal (2). El repositorio es público: la clave sólo vive en Secrets, en pantalla salen conteos
 # y el resultado se sube cifrado; sólo lo abre quien tiene la llave privada.
 on:
   push:

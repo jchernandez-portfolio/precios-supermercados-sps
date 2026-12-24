@@ -55,7 +55,7 @@ class Buscar(unittest.TestCase):
         self.assertEqual([x["codigo"] for x in self.filas()], ["a"])
 
     def test_clave_mala_es_un_error(self):
-        with self.assertRaises(buscar.ErrorDeServicio):
+        with self.assertRaisesRegex(buscar.ErrorDeServicio, "JWT expired"):
             self.corre(["a"], Falso({"a": [CLAVE]}))
         self.assertFalse(self.salida.exists() and self.filas())
 
@@ -82,6 +82,18 @@ class Buscar(unittest.TestCase):
             f.write('{"codigo": "b", "fe')
         self.corre(["a", "b"], Falso({"b": [NO]}))
         self.assertEqual([x["codigo"] for x in self.filas()], ["a", "b"])
+
+
+class Clave(unittest.TestCase):
+    def test_quita_lo_que_se_pega_de_mas(self):
+        self.assertEqual(buscar.limpia_clave(' "Bearer aa.b\nb.c c"\n'), "aa.bb.cc")
+
+    def test_una_clave_sin_forma_de_clave_se_rechaza_sin_mostrarla(self):
+        for mala in ("", "abc", "a.b", "a..c", "á.b.c"):
+            with self.assertRaises(SystemExit) as e:
+                buscar.limpia_clave(mala)
+            if mala:
+                self.assertNotIn(mala, str(e.exception))
 
 
 class Lista(unittest.TestCase):

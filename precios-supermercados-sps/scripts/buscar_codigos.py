@@ -8,6 +8,7 @@ import argparse
 import gzip
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -26,6 +27,16 @@ class ErrorDeServicio(RuntimeError):
 class _SinRedirigir(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k):
         return None  # la clave no debe viajar a otro sitio
+
+
+def limpia_clave(texto):
+    """Quita comillas, espacios y "Bearer" pegados de más; nunca muestra la clave."""
+    clave = "".join(texto.replace('"', "").replace("'", "").split()).removeprefix("Bearer")
+    if not clave:
+        raise SystemExit("Falta el secreto EAN_DB_JWT")
+    if not re.fullmatch(r"[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+){2}", clave):
+        raise SystemExit("EAN_DB_JWT no tiene forma de clave de EAN-DB: deben ser tres partes unidas por puntos")
+    return clave
 
 
 def cliente(clave):
@@ -91,7 +102,8 @@ def buscar(codigos, salida, api, *, espera=time.sleep, hoy=None, limite=None, ha
                 break
             producto = datos.get("product") if estado == 200 else None
             if estado not in (200, 400, 404) or (estado == 200 and not isinstance(producto, dict)):
-                raise ErrorDeServicio(f"EAN-DB respondió {estado}; me detuve en {sum(n.values())} códigos nuevos")
+                motivo = str((datos.get("error") or {}).get("description") or "sin detalle")[:120]
+                raise ErrorDeServicio(f"EAN-DB respondió {estado} ({motivo}); me detuve en {sum(n.values())} códigos nuevos")
             f.write(json.dumps({"codigo": codigo, "fecha": hoy, "estado": estado, "producto": producto},
                                ensure_ascii=False, separators=(", ", ": ")) + "\n")
             f.flush()
@@ -109,9 +121,7 @@ def main():
     p.add_argument("--limite", type=int)
     p.add_argument("--minutos", type=int, default=300)
     a = p.parse_args()
-    clave = os.environ.get("EAN_DB_JWT", "").strip()
-    if not clave:
-        raise SystemExit("Falta el secreto EAN_DB_JWT")
+    clave = limpia_clave(os.environ.get("EAN_DB_JWT", ""))
     codigos = [c["consulta"] for c in json.loads(gzip.decompress(a.codigos.read_bytes()))["codigos"]]
     salida = a.salida
     r = buscar(codigos, salida, cliente(clave), limite=a.limite, hasta=time.monotonic() + a.minutos * 60)
