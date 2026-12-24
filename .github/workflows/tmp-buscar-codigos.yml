@@ -1,0 +1,76 @@
+name: TMP - Buscar códigos en EAN-DB
+# Temporal. El repositorio es público: la clave sólo vive en Secrets, en pantalla salen conteos
+# y el resultado se sube cifrado; sólo lo abre quien tiene la llave privada.
+on:
+  push:
+    branches: [claude/cool-hamilton-49sj25]
+    paths: [".github/workflows/tmp-buscar-codigos.yml"]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: tmp-buscar-codigos
+  cancel-in-progress: false
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      LIMITE: "20"
+      PYTHONPATH: ${{ github.workspace }}/precios-supermercados-sps/src
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Armar la lista con las capturas del 23-dic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for a in la_colonia:1 walmart:1 paiz:2 colonial:1 los_andes:1; do
+            gh run download 51318969415 -R "$GITHUB_REPOSITORY" -n "daily-acquisition-${a%:*}-51318969415-attempt-${a#*:}" -D "$RUNNER_TEMP/capturas/${a%:*}"
+          done
+          python3 precios-supermercados-sps/scripts/lista_codigos.py "$RUNNER_TEMP/capturas" "$RUNNER_TEMP/codigos.json.gz"
+      - name: Buscar
+        env:
+          EAN_DB_JWT: ${{ secrets.EAN_DB_JWT }}
+        run: python3 precios-supermercados-sps/scripts/buscar_codigos.py "$RUNNER_TEMP/codigos.json.gz" "$RUNNER_TEMP/respuestas.jsonl" --limite "$LIMITE"
+      - name: Cifrar
+        if: always()
+        run: |
+          [ -s "$RUNNER_TEMP/respuestas.jsonl" ] || exit 0
+          cat > "$RUNNER_TEMP/publica.pem" <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIECzCCAnOgAwIBAgIUNmkREyymeHUAKcFuf1DB4vfGjY0wDQYJKoZIhvcNAQEL
+          BQAwFTETMBEGA1UEAwwKcmVzcHVlc3RhczAeFw0yNjEyMjQxNjU1MTNaFw0yNzAy
+          MjIxNjU1MTNaMBUxEzARBgNVBAMMCnJlc3B1ZXN0YXMwggGiMA0GCSqGSIb3DQEB
+          AQUAA4IBjwAwggGKAoIBgQClNhiQ1YyI+8wkrW/H9ESY+Yq8qOsZA2lAVBOSlLbY
+          2F8483kqdGlw889pzz0fRoZ/p9zgs3tWjOF1K3c7ihKEGMNHGImyWbsalZH9E1i+
+          Pqc/uTrS+N2n5AyMwSj+wteJu/ChA/uAbji39Ch1nChjXup8JI4FytjWmsK6n77/
+          e7hJzuF/OJaxUr/Kx6LDNI00/vwp+YGMlHg0Yur9npVBGO7LIvMYTJbq/8IGxEcm
+          AQpbaJB0kTIKVP2LgXViwHFqJj77UV9PtXMahipCyTOg23bh/eHkFvugJyd4ilmy
+          pTUE34OLIwkzksH+6P2McBlS83zyapZmcmo5CpxKsi5+EsSnsqKsaqYIy/qyUH8l
+          /3oCs0/sFVjXElCfTYJ2+uDI8u6u0u9UWzeaL1UrVcG6Dk7wIhWHxoDi+SLkVMV7
+          ujrmI2i/tmgk1TtQ4l2IJ9ih3cNI6Qi0UzwX+jqQ8tSShwE6X7PGMMGeaA0ft9TS
+          NlsoqRIgC/eUsZTC5BZ5wC8CAwEAAaNTMFEwHQYDVR0OBBYEFNd5hFMW12nee/dC
+          0bK8wpzJPhtrMB8GA1UdIwQYMBaAFNd5hFMW12nee/dC0bK8wpzJPhtrMA8GA1Ud
+          EwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBAIdv+ccwPDKZbJLahBU/V1M0
+          pkT0QZ5gUWGI6gQ5xv0DeguZ8+v4VUdhiM+prrVEkX6bRs3DWx2zqrU4+V1EEyJb
+          mr7B5YdrqFluo8eXOOsyLutSoCPQQ4QQJ1IKhzXHGuxtviuXEp0eexgbP6B0weNU
+          V5BNc+lObjtInlOQbLSvvzY4oZVAnUr4aRaUCaXyWcCCDAVijwUjN3ekox0C4oin
+          oBurs9KMRb1fMqdZ2jCUpU/Y98ya2x54jTwbCAc6jGcRBGDvMKR8Rxg4D92VKdl2
+          RFZ7O5jxO8ChSchvLra/5nksJJDP50M/54ueJg5sKausYaVeXiGYBVbjZz8IcnFb
+          9ng1zkhiF9XBNcr9CsuLTQr/w3W/gBBWGKd/UiOPGy8w7pLRL2TiUQi93DFRpEpi
+          +FCZLDiRvw+29xjJkqNK31WS+t8lji5enrucl3j2VjgiUEcvFZ6aauaFzD2ThbJ3
+          PfuPwkp1un1Uoo309ula5fkcrJPq9u2uPx8f9O9J+w==
+          -----END CERTIFICATE-----
+          PEM
+          gzip -9 "$RUNNER_TEMP/respuestas.jsonl"
+          openssl cms -encrypt -binary -aes256 -outform DER -in "$RUNNER_TEMP/respuestas.jsonl.gz" -out "$RUNNER_TEMP/respuestas.cms" "$RUNNER_TEMP/publica.pem"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4.6.2
+        if: always()
+        with:
+          name: respuestas-cifradas
+          path: ${{ runner.temp }}/respuestas.cms
+          if-no-files-found: ignore
+          retention-days: 7
