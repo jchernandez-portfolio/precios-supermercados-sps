@@ -703,14 +703,14 @@ fecha,ciudad,supermercado,sucursal,ultima_captura,horas_de_atraso,estado
 2026-12-26,Tegucigalpa,PriceSmart,pricesmart_tgu,2026-12-25T11:19:04Z,35,Al día
 2026-12-26,Tegucigalpa,Paiz,paiz_tgu_multiplaza,2026-12-26T18:57:35Z,3,Al día
 2026-12-26,Tegucigalpa,Paiz,paiz_tgu_proceres,2026-12-26T19:02:04Z,3,Al día
-2026-12-27,San Pedro Sula,La Colonia,la_colonia_sps,2026-12-27T11:28:10Z,0,Al día
-2026-12-27,San Pedro Sula,Colonial,colonial_sps,2026-12-27T11:25:43Z,0,Al día
-2026-12-27,San Pedro Sula,Walmart,walmart_sps,2026-12-27T11:25:05Z,0,Al día
-2026-12-27,San Pedro Sula,PriceSmart,pricesmart_sps,2026-12-27T11:17:59Z,0,Al día
-2026-12-27,San Pedro Sula,Los Andes,comisariato_los_andes_sps,2026-12-27T11:18:36.459109Z,0,Al día
-2026-12-27,Tegucigalpa,La Colonia,la_colonia_tgu,2026-12-27T11:38:37Z,0,Al día
-2026-12-27,Tegucigalpa,Walmart,walmart_tgu_ffaa,2026-12-27T11:32:22Z,0,Al día
-2026-12-27,Tegucigalpa,Walmart,walmart_tgu_el_sauce,2026-12-27T11:39:56Z,0,Al día
-2026-12-27,Tegucigalpa,PriceSmart,pricesmart_tgu,2026-12-27T11:18:28Z,0,Al día
-2026-12-27,Tegucigalpa,Paiz,paiz_tgu_multiplaza,2026-12-26T18:57:35Z,16,Al día
-2026-12-27,Tegucigalpa,Paiz,paiz_tgu_proceres,2026-12-26T19:02:04Z,16,Al día
+2026-12-27,San Pedro Sula,La Colonia,la_colonia_sps,2026-12-27T11:28:10Z,10,Al día
+2026-12-27,San Pedro Sula,Colonial,colonial_sps,2026-12-27T11:25:43Z,11,Al día
+2026-12-27,San Pedro Sula,Walmart,walmart_sps,2026-12-27T11:25:05Z,11,Al día
+2026-12-27,San Pedro Sula,PriceSmart,pricesmart_sps,2026-12-27T11:17:59Z,11,Al día
+2026-12-27,San Pedro Sula,Los Andes,comisariato_los_andes_sps,2026-12-27T11:18:36.459109Z,11,Al día
+2026-12-27,Tegucigalpa,La Colonia,la_colonia_tgu,2026-12-27T11:38:37Z,10,Al día
+2026-12-27,Tegucigalpa,Walmart,walmart_tgu_ffaa,2026-12-27T11:32:22Z,10,Al día
+2026-12-27,Tegucigalpa,Walmart,walmart_tgu_el_sauce,2026-12-27T11:39:56Z,10,Al día
+2026-12-27,Tegucigalpa,PriceSmart,pricesmart_tgu,2026-12-27T11:18:28Z,11,Al día
+2026-12-27,Tegucigalpa,Paiz,paiz_tgu_multiplaza,2026-12-27T18:57:15Z,3,Al día
+2026-12-27,Tegucigalpa,Paiz,paiz_tgu_proceres,2026-12-27T19:01:21Z,3,Al día
