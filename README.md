@@ -1,6 +1,6 @@
 # Errores de datos en Súper Compras
 
-Actualizado automáticamente el 2026-12-28 a partir del catálogo publicado (San Pedro Sula: 2026-12-28T11:49:53.588011Z; Tegucigalpa: 2026-12-28T11:51:52.215613Z).
+Actualizado automáticamente el 2026-12-29 a partir del catálogo publicado (San Pedro Sula: 2026-12-29T02:01:40.819751Z; Tegucigalpa: 2026-12-29T02:03:24.071559Z).
 
 - [`errores_detectados.csv`](errores_detectados.csv): todo lo que la revisión automática encuentra hoy, una fila por producto y supermercado, con enlace al producto.
 - [`errores_confirmados.csv`](errores_confirmados.csv): errores revisados a mano, de dónde vienen (súper o Súper Compras) y su estado.
@@ -14,17 +14,17 @@ Actualizado automáticamente el 2026-12-28 a partir del catálogo publicado (San
 
 | Ciudad | Supermercado | Sucursal | Última captura (UTC) | Horas | Estado |
 |---|---|---|---|---:|---|
-| San Pedro Sula | La Colonia | la_colonia_sps | 2026-12-28 11:27 | 0 | Al día |
-| San Pedro Sula | Colonial | colonial_sps | 2026-12-28 11:25 | 0 | Al día |
-| San Pedro Sula | Walmart | walmart_sps | 2026-12-28 11:24 | 0 | Al día |
-| San Pedro Sula | PriceSmart | pricesmart_sps | 2026-12-28 11:17 | 0 | Al día |
-| San Pedro Sula | Los Andes | comisariato_los_andes_sps | 2026-12-28 11:19 | 0 | Al día |
-| Tegucigalpa | La Colonia | la_colonia_tgu | 2026-12-28 11:38 | 0 | Al día |
-| Tegucigalpa | Walmart | walmart_tgu_ffaa | 2026-12-28 11:32 | 0 | Al día |
-| Tegucigalpa | Walmart | walmart_tgu_el_sauce | 2026-12-28 11:39 | 0 | Al día |
-| Tegucigalpa | PriceSmart | pricesmart_tgu | 2026-12-28 11:18 | 0 | Al día |
-| Tegucigalpa | Paiz | paiz_tgu_multiplaza | 2026-12-28 11:22 | 0 | Al día |
-| Tegucigalpa | Paiz | paiz_tgu_proceres | 2026-12-28 11:27 | 0 | Al día |
+| San Pedro Sula | La Colonia | la_colonia_sps | 2026-12-28 11:27 | 14 | Al día |
+| San Pedro Sula | Colonial | colonial_sps | 2026-12-28 11:25 | 14 | Al día |
+| San Pedro Sula | Walmart | walmart_sps | 2026-12-28 11:24 | 14 | Al día |
+| San Pedro Sula | PriceSmart | pricesmart_sps | 2026-12-28 11:17 | 14 | Al día |
+| San Pedro Sula | Los Andes | comisariato_los_andes_sps | 2026-12-28 11:19 | 14 | Al día |
+| Tegucigalpa | La Colonia | la_colonia_tgu | 2026-12-28 11:38 | 14 | Al día |
+| Tegucigalpa | Walmart | walmart_tgu_ffaa | 2026-12-28 11:32 | 14 | Al día |
+| Tegucigalpa | Walmart | walmart_tgu_el_sauce | 2026-12-28 11:39 | 14 | Al día |
+| Tegucigalpa | PriceSmart | pricesmart_tgu | 2026-12-28 11:18 | 14 | Al día |
+| Tegucigalpa | Paiz | paiz_tgu_multiplaza | 2026-12-28 11:22 | 14 | Al día |
+| Tegucigalpa | Paiz | paiz_tgu_proceres | 2026-12-28 11:27 | 14 | Al día |
 
 ## Fotos de producto
 
