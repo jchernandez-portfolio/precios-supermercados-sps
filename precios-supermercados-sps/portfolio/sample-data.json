@@ -1,7 +1,7 @@
 {
   "comparison_policy": "fail_closed_strong_identity_and_commercial_consistency",
   "currency": "HNL",
-  "published_at_utc": "2026-12-29T23:53:41Z",
+  "published_at_utc": "2026-12-30T12:00:54Z",
   "row_count": 10,
   "rows": [
     {
@@ -302,37 +302,37 @@
       "savings_vs_highest_pct": "5.07"
     },
     {
-      "best_price": "175.20",
+      "best_price": "307.90",
       "best_supermarket_id": "walmart",
-      "canonical_gtin": "00099176231813",
-      "canonical_product_id": "prod_gtin_00099176231813",
-      "highest_price": "196.95",
+      "canonical_gtin": "08007150902774",
+      "canonical_product_id": "prod_gtin_08007150902774",
+      "highest_price": "329.95",
       "offers": [
         {
-          "current_price": "196.95",
+          "current_price": "329.95",
           "is_best_price": false,
           "location_id": "la_colonia_sps",
-          "source_brand": "Suavitel",
-          "source_category": "Limpieza",
-          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera 1.9 L",
-          "source_presentation": "1.9 L",
-          "source_record_id": "la_colonia:3868",
+          "source_brand": "Olitalia",
+          "source_category": "Alimentos",
+          "source_name": "Aceite De Oliva Olitalia Extra Virgen 500 Ml",
+          "source_presentation": "500 Ml",
+          "source_record_id": "la_colonia:7039",
           "supermarket_id": "la_colonia"
         },
         {
-          "current_price": "175.20",
+          "current_price": "307.90",
           "is_best_price": true,
           "location_id": "walmart_sps",
-          "source_brand": "SUAVITEL",
-          "source_category": "Limpieza",
-          "source_name": "Suavizante de Telas Suavitel Complete Fresca Primavera -1.9 L",
+          "source_brand": "OLITALIA",
+          "source_category": "Alimentos",
+          "source_name": "Aceite de Oliva Olitalia Extra Virgen - 500 ml",
           "source_presentation": null,
-          "source_record_id": "walmart:23045",
+          "source_record_id": "walmart:20268",
           "supermarket_id": "walmart"
         }
       ],
-      "savings_vs_highest": "21.75",
-      "savings_vs_highest_pct": "11.04"
+      "savings_vs_highest": "22.05",
+      "savings_vs_highest_pct": "6.68"
     }
   ],
   "schema": "precios-sps-safe-portfolio-sample/v1",
@@ -347,8 +347,8 @@
     }
   ],
   "selection_rule": "highest_absolute_savings_within_safe_common_comparable_universe",
-  "source_as_of": "2026-12-29T23:48:50.631963Z",
+  "source_as_of": "2026-12-30T11:56:14.134517Z",
   "source_head_sha": "08f280e60ec3b154cb9ca0bb95a568ecb756a8b8",
   "source_schema": "rpi-consumer-mart/v2",
-  "source_workflow_run_id": 52638530678
+  "source_workflow_run_id": 52743222617
 }
