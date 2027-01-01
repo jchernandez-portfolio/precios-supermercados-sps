@@ -1,7 +1,7 @@
 {
   "comparison_policy": "fail_closed_strong_identity_and_commercial_consistency",
   "currency": "HNL",
-  "published_at_utc": "2026-12-31T23:47:58Z",
+  "published_at_utc": "2027-01-01T11:59:50Z",
   "row_count": 10,
   "rows": [
     {
@@ -137,6 +137,39 @@
       "savings_vs_highest_pct": "16.65"
     },
     {
+      "best_price": "281.90",
+      "best_supermarket_id": "walmart",
+      "canonical_gtin": "07610113025239",
+      "canonical_product_id": "prod_gtin_07610113025239",
+      "highest_price": "315.95",
+      "offers": [
+        {
+          "current_price": "315.95",
+          "is_best_price": false,
+          "location_id": "la_colonia_sps",
+          "source_brand": "Bacardi",
+          "source_category": "Bebidas",
+          "source_name": "Ron Bacardí Spiced 700 Ml",
+          "source_presentation": "700 Ml",
+          "source_record_id": "la_colonia:6301",
+          "supermarket_id": "la_colonia"
+        },
+        {
+          "current_price": "281.90",
+          "is_best_price": true,
+          "location_id": "walmart_sps",
+          "source_brand": "BACARDI",
+          "source_category": "Bebidas",
+          "source_name": "Ron Bacardi Spiced - 700 ml",
+          "source_presentation": null,
+          "source_record_id": "walmart:27279",
+          "supermarket_id": "walmart"
+        }
+      ],
+      "savings_vs_highest": "34.05",
+      "savings_vs_highest_pct": "10.78"
+    },
+    {
       "best_price": "498.80",
       "best_supermarket_id": "walmart",
       "canonical_gtin": "00657738000156",
@@ -168,39 +201,6 @@
       ],
       "savings_vs_highest": "31.15",
       "savings_vs_highest_pct": "5.88"
-    },
-    {
-      "best_price": "160.76",
-      "best_supermarket_id": "la_colonia",
-      "canonical_gtin": "07421001641338",
-      "canonical_product_id": "prod_gtin_07421001641338",
-      "highest_price": "190.00",
-      "offers": [
-        {
-          "current_price": "160.76",
-          "is_best_price": true,
-          "location_id": "la_colonia_sps",
-          "source_brand": "Limpiox",
-          "source_category": "Limpieza",
-          "source_name": "Desinfectante Limpiox Lavanda 5 Lt",
-          "source_presentation": "5 Lt",
-          "source_record_id": "la_colonia:4848",
-          "supermarket_id": "la_colonia"
-        },
-        {
-          "current_price": "190.00",
-          "is_best_price": false,
-          "location_id": "walmart_sps",
-          "source_brand": "LIMPIOX",
-          "source_category": "Limpieza",
-          "source_name": "Desinfectante Limpiox Lavanda - 5000 ml",
-          "source_presentation": null,
-          "source_record_id": "walmart:31901",
-          "supermarket_id": "walmart"
-        }
-      ],
-      "savings_vs_highest": "29.24",
-      "savings_vs_highest_pct": "15.39"
     },
     {
       "best_price": "234.05",
@@ -347,8 +347,8 @@
     }
   ],
   "selection_rule": "highest_absolute_savings_within_safe_common_comparable_universe",
-  "source_as_of": "2026-12-31T23:45:03.561004Z",
+  "source_as_of": "2027-01-01T11:55:06.134543Z",
   "source_head_sha": "08f280e60ec3b154cb9ca0bb95a568ecb756a8b8",
   "source_schema": "rpi-consumer-mart/v2",
-  "source_workflow_run_id": 53056598297
+  "source_workflow_run_id": 53134835048
 }
