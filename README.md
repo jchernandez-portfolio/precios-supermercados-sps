@@ -1,6 +1,6 @@
 # Errores de datos en Súper Compras
 
-Actualizado automáticamente el 2027-01-01 a partir del catálogo publicado (San Pedro Sula: 2027-01-01T11:55:16.611329Z; Tegucigalpa: 2027-01-01T11:57:40.449989Z).
+Actualizado automáticamente el 2027-01-02 a partir del catálogo publicado (San Pedro Sula: 2027-01-01T21:41:41.381369Z; Tegucigalpa: 2027-01-01T21:44:18.970253Z).
 
 - [`errores_detectados.csv`](errores_detectados.csv): todo lo que la revisión automática encuentra hoy, una fila por producto y supermercado, con enlace al producto.
 - [`errores_confirmados.csv`](errores_confirmados.csv): errores revisados a mano, de dónde vienen (súper o Súper Compras) y su estado.
@@ -14,21 +14,21 @@ Actualizado automáticamente el 2027-01-01 a partir del catálogo publicado (San
 
 | Ciudad | Supermercado | Sucursal | Última captura (UTC) | Horas | Estado |
 |---|---|---|---|---:|---|
-| San Pedro Sula | La Colonia | la_colonia_sps | 2027-01-01 11:29 | 0 | Al día |
-| San Pedro Sula | Colonial | colonial_sps | 2027-01-01 11:25 | 0 | Al día |
-| San Pedro Sula | Walmart | walmart_sps | 2027-01-01 11:24 | 0 | Al día |
-| San Pedro Sula | PriceSmart | pricesmart_sps | 2027-01-01 11:18 | 0 | Al día |
-| San Pedro Sula | Los Andes | comisariato_los_andes_sps | 2027-01-01 11:18 | 0 | Al día |
-| Tegucigalpa | La Colonia | la_colonia_tgu | 2027-01-01 11:40 | 0 | Al día |
-| Tegucigalpa | Walmart | walmart_tgu_ffaa | 2027-01-01 11:30 | 0 | Al día |
-| Tegucigalpa | Walmart | walmart_tgu_el_sauce | 2027-01-01 11:37 | 0 | Al día |
-| Tegucigalpa | PriceSmart | pricesmart_tgu | 2027-01-01 11:18 | 0 | Al día |
-| Tegucigalpa | Paiz | paiz_tgu_multiplaza | 2026-12-31 11:22 | 24 | Al día |
-| Tegucigalpa | Paiz | paiz_tgu_proceres | 2026-12-31 11:27 | 24 | Al día |
+| San Pedro Sula | La Colonia | la_colonia_sps | 2027-01-01 11:29 | 10 | Al día |
+| San Pedro Sula | Colonial | colonial_sps | 2027-01-01 11:25 | 10 | Al día |
+| San Pedro Sula | Walmart | walmart_sps | 2027-01-01 11:24 | 10 | Al día |
+| San Pedro Sula | PriceSmart | pricesmart_sps | 2027-01-01 11:18 | 10 | Al día |
+| San Pedro Sula | Los Andes | comisariato_los_andes_sps | 2027-01-01 11:18 | 10 | Al día |
+| Tegucigalpa | La Colonia | la_colonia_tgu | 2027-01-01 11:40 | 10 | Al día |
+| Tegucigalpa | Walmart | walmart_tgu_ffaa | 2027-01-01 11:30 | 10 | Al día |
+| Tegucigalpa | Walmart | walmart_tgu_el_sauce | 2027-01-01 11:37 | 10 | Al día |
+| Tegucigalpa | PriceSmart | pricesmart_tgu | 2027-01-01 11:18 | 10 | Al día |
+| Tegucigalpa | Paiz | paiz_tgu_multiplaza | 2027-01-01 21:25 | 0 | Al día |
+| Tegucigalpa | Paiz | paiz_tgu_proceres | 2027-01-01 21:30 | 0 | Al día |
 
 ## Fotos de producto
 
-40,143 de 45,920 productos con foto (87 %). Las fotos v2 se publican en dos tamaños; hd = detalle real para 800 px, sd = suficiente para tarjetas, low = foto chica.
+40,135 de 45,912 productos con foto (87 %). Las fotos v2 se publican en dos tamaños; hd = detalle real para 800 px, sd = suficiente para tarjetas, low = foto chica.
 
 | Ciudad | Supermercado | Productos | Con foto | Sin foto | % | hd | sd | low |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -38,10 +38,10 @@ Actualizado automáticamente el 2027-01-01 a partir del catálogo publicado (San
 | San Pedro Sula | La Colonia | 7297 | 6889 | 408 | 94 % |  |  |  |
 | San Pedro Sula | PriceSmart | 1752 | 1400 | 352 | 80 % |  |  |  |
 | San Pedro Sula | Walmart | 12593 | 11233 | 1360 | 89 % |  |  |  |
-| Tegucigalpa | Total | 16906 | 14775 | 2131 | 87 % | 13741 | 984 | 1 |
-| Tegucigalpa | Paiz | 9104 | 8586 | 518 | 94 % |  |  |  |
+| Tegucigalpa | Total | 16898 | 14767 | 2131 | 87 % | 13734 | 983 | 1 |
+| Tegucigalpa | Paiz | 9105 | 8586 | 519 | 94 % |  |  |  |
 | Tegucigalpa | PriceSmart | 1731 | 1381 | 350 | 80 % |  |  |  |
-| Tegucigalpa | Walmart | 14024 | 12438 | 1586 | 89 % |  |  |  |
+| Tegucigalpa | Walmart | 14024 | 12436 | 1588 | 89 % |  |  |  |
 
 ## San Pedro Sula
 
@@ -59,11 +59,11 @@ Actualizado automáticamente el 2027-01-01 a partir del catálogo publicado (San
 | Problema | Paiz | PriceSmart | Walmart | Total |
 |---|---:|---:|---:|---:|
 | Peso o volumen imposible | 2 | 10 | 12 | 24 |
-| Precio por unidad: probable error | 32 | 8 | 29 | 69 |
-| Precio por unidad: revisar | 19 | 3 | 24 | 46 |
+| Precio por unidad: probable error | 33 | 8 | 29 | 70 |
+| Precio por unidad: revisar | 18 | 3 | 24 | 45 |
 | Medida mal escrita por el súper | 0 | 0 | 1 | 1 |
 | Sin presentación | 28 | 25 | 233 | 286 |
-| Corregido en la web | 28 | 2 | 26 | 56 |
+| Corregido en la web | 27 | 2 | 26 | 55 |
 
 ## Qué significa cada problema
 

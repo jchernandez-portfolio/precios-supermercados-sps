@@ -769,3 +769,14 @@ fecha,ciudad,supermercado,sucursal,ultima_captura,horas_de_atraso,estado
 2027-01-01,Tegucigalpa,PriceSmart,pricesmart_tgu,2027-01-01T11:18:37Z,0,Al día
 2027-01-01,Tegucigalpa,Paiz,paiz_tgu_multiplaza,2026-12-31T11:22:24Z,24,Al día
 2027-01-01,Tegucigalpa,Paiz,paiz_tgu_proceres,2026-12-31T11:27:12Z,24,Al día
+2027-01-02,San Pedro Sula,La Colonia,la_colonia_sps,2027-01-01T11:29:01Z,10,Al día
+2027-01-02,San Pedro Sula,Colonial,colonial_sps,2027-01-01T11:25:48Z,10,Al día
+2027-01-02,San Pedro Sula,Walmart,walmart_sps,2027-01-01T11:24:27Z,10,Al día
+2027-01-02,San Pedro Sula,PriceSmart,pricesmart_sps,2027-01-01T11:18:10Z,10,Al día
+2027-01-02,San Pedro Sula,Los Andes,comisariato_los_andes_sps,2027-01-01T11:18:52.988063Z,10,Al día
+2027-01-02,Tegucigalpa,La Colonia,la_colonia_tgu,2027-01-01T11:40:15Z,10,Al día
+2027-01-02,Tegucigalpa,Walmart,walmart_tgu_ffaa,2027-01-01T11:30:48Z,10,Al día
+2027-01-02,Tegucigalpa,Walmart,walmart_tgu_el_sauce,2027-01-01T11:37:12Z,10,Al día
+2027-01-02,Tegucigalpa,PriceSmart,pricesmart_tgu,2027-01-01T11:18:37Z,10,Al día
+2027-01-02,Tegucigalpa,Paiz,paiz_tgu_multiplaza,2027-01-01T21:25:11Z,0,Al día
+2027-01-02,Tegucigalpa,Paiz,paiz_tgu_proceres,2027-01-01T21:30:00Z,0,Al día
